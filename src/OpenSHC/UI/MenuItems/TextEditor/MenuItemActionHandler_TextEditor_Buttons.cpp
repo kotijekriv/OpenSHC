@@ -512,8 +512,9 @@ namespace UI {
                 }
                 case OpenSHC::Text::Enums::HTT_COLOUR:
                 case OpenSHC::Text::Enums::HTT_LINKCOLOUR: {
-                    int const hotspot = DAT_TextEditorState::instance.activeHelpHotspotIndex;
+                    // the text pointer is read before the cursor index (the other order loses the match)
                     WCHAR* const text = DAT_TextEditorState::instance.DAT_PointerToTemporaryTextMemory;
+                    int const hotspot = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     text[hotspot + 1]
                         = (WCHAR)MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::getPrevHelpColorEntryIndex,
                             DAT_TextEditorState::ptr)(text[hotspot + 1]);
@@ -550,8 +551,9 @@ namespace UI {
                 }
                 case OpenSHC::Text::Enums::HTT_COLOUR:
                 case OpenSHC::Text::Enums::HTT_LINKCOLOUR: {
-                    int const hotspot = DAT_TextEditorState::instance.activeHelpHotspotIndex;
+                    // in this order, as above
                     WCHAR* const text = DAT_TextEditorState::instance.DAT_PointerToTemporaryTextMemory;
+                    int const hotspot = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     text[hotspot + 1]
                         = (WCHAR)MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::getNextHelpColorEntryIndex,
                             DAT_TextEditorState::ptr)(text[hotspot + 1]);
