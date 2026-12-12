@@ -538,8 +538,12 @@ namespace Map {
                         this->units[_validTargetID].field_0x39a = 1;
                         return TRUE;
                     }
-                    /* -1 when shooting up at the target, 0 when level with it */
-                    this->units[unitID].jugglerCount = (_shooterTotalHeight >= _targetTotalHeight - 70) - 1;
+                    // 0 when level with the target, -1 when shooting up at it
+                    if (_shooterTotalHeight >= _targetTotalHeight - 70) {
+                        this->units[unitID].jugglerCount = 0;
+                    } else {
+                        this->units[unitID].jugglerCount = -1;
+                    }
                     this->units[_validTargetID].field_0x39a = 1;
                     return TRUE;
                 }
