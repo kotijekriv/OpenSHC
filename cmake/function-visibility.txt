@@ -135,6 +135,9 @@ OpenSHC::Map::TileMapState::useLevelBrush
     OpenSHC::Map::TileMapState::getTileForBrush
 OpenSHC::Map::TileMapState::useTerrainHeightBrush
     OpenSHC::Map::TileMapState::getTileForBrush
+OpenSHC::Map::WildlifeState::updateWildlife
+    OpenSHC::Map::WildlifeState::floodFillField13FromCell
+    OpenSHC::Map::WildlifeState::floodFillField20FromCell
 OpenSHC::UI::HoveredState::Constructor_HoveredState
     OpenSHC::UI::HoveredState::clearHoveredState
 OpenSHC::Map::Units::UpdateBurningMan
