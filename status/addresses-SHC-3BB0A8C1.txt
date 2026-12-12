@@ -16877,7 +16877,7 @@ SHC_3BB0A8C1_0x0044B890 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0044BCA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0044BCE0 | 86.2% | Reimplemented, heavy register mismatch, likely to a failure to reimplement one of the original loops
+SHC_3BB0A8C1_0x0044BCE0 | 88.2% | Register allocation differs: edi and ebp are swapped throughout (the original keeps the -1 in edi and the priority list's count in ebp), and one reload of a stack slot is a register copy in ours
 
 SHC_3BB0A8C1_0x0044BE40 | 0.0% | Pending
 
@@ -18759,7 +18759,7 @@ SHC_3BB0A8C1_0x0045F580 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045F5B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0045FDC0 | 70.1% | Reimplemented, but heavy structural mismatch, seems functional
+SHC_3BB0A8C1_0x0045FDC0 | 70.4% | Asm differs: the locals take different stack slots throughout, the token index is in ebx in the original and in edx in ours, and some stores and increments are scheduled the other way round; seems functional
 
 SHC_3BB0A8C1_0x0045FEC0 | 0.0% | Pending
 
@@ -21433,7 +21433,7 @@ SHC_3BB0A8C1_0x00472D60 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00472DD0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00472EF0 | 58.7% | Severe Register Issues, seem functional, but can not be considered done
+SHC_3BB0A8C1_0x00472EF0 | 59.4% | Severe Register Issues, seem functional, but can not be considered done
 
 SHC_3BB0A8C1_0x00473300 | 100.0% | Reimplemented
 
@@ -22033,7 +22033,7 @@ SHC_3BB0A8C1_0x00477EA0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00477EC0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00477EE0 | 87.5% | Reimplemented, heavy stack reorder mismatch, logic should be sound; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
+SHC_3BB0A8C1_0x00477EE0 | 90.6% | Asm differs: three locals' stack slots are rotated (the find handle and two flags), and the second FindFirstFileA's -1 is kept in ecx for the exception state store, where the original uses immediates; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
 
 SHC_3BB0A8C1_0x00478010 | 0.0% | Pending
 
