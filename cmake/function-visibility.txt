@@ -35,6 +35,8 @@ OpenSHC::Map::Buildings::BuildingsState::findParticularBuilding
     OpenSHC::Map::Buildings::BuildingsState::setupBuildingEntrancesOffset
 OpenSHC::Map::Buildings::BuildingsState::findAccessibleAreaNearBuildingLocation
     OpenSHC::Map::Buildings::BuildingsState::setupBuildingEntrancesOffset
+OpenSHC::Map::Buildings::BuildingsState::computeBuildingEntranceFlagsForOrientations
+    OpenSHC::Map::Buildings::BuildingsState::setupBuildingEntrancesOffset
 OpenSHC::Map::Buildings::BuildingsState::addResourceToStockpile
     OpenSHC::Map::Buildings::BuildingsState::extendResourceCountdownForPlayerBuildingsOfType
 OpenSHC::Map::Buildings::BuildingsState::addResourceToGranary
