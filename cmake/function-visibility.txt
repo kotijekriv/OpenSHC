@@ -45,6 +45,8 @@ OpenSHC::Map::Buildings::BuildingsState::addResourceToArmory
     OpenSHC::Map::Buildings::BuildingsState::getArmoryIDIfSpaceLeft
 OpenSHC::Map::Buildings::BuildingsState::processResourceLoss
     OpenSHC::Map::Buildings::BuildingsState::getBuildingStorageTypeForResourceType
+OpenSHC::Map::Buildings::BuildingsState::processResourceGain
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingStorageTypeForResourceType
 OpenSHC::Map::Buildings::UpdateIronMine
     OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
 OpenSHC::Map::Buildings::BuildingsState::destroyBuildingAndLinkedDuplicates
