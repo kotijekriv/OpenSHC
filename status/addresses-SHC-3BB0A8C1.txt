@@ -67649,7 +67649,7 @@ SHC_3BB0A8C1_0x0057E158 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0057E160 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0057E170 | 0.0% | Pending
+SHC_3BB0A8C1_0x0057E170 | 100.0% | Reimplemented, only the AIL_shutdown import thunk differs (it jumps through the import directly)
 
 SHC_3BB0A8C1_0x0057E180 | 0.0% | Pending
 
