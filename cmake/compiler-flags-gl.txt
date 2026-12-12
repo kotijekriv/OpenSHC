@@ -191,7 +191,6 @@ src/OpenSHC/Map/Buildings/BuildingsState/applyGateOrDrawbridgeOpenCloseChange.cp
 src/OpenSHC/Map/Buildings/BuildingsState/resourceGainForKillingPitAndPitchDitch.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/countPlayerResources.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/processPlacementResourceLossForBuildingType.cpp
-src/OpenSHC/Map/Buildings/BuildingsState/updateGateDrawBridgeOpenCloseLogic.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/processResourceGain.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/findFirstBuildingOfType.cpp
 src/OpenSHC/Map/Units/UnitsState/canAUnitClimb.cpp
