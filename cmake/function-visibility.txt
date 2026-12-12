@@ -53,6 +53,8 @@ OpenSHC::Map::Buildings::BuildingsState::destroyBuildingAndLinkedDuplicates
     OpenSHC::Map::Buildings::BuildingsState::destroySignpostData
 OpenSHC::Map::Buildings::BuildingsState::buildingIsAccessible
     OpenSHC::Map::Buildings::BuildingsState::getBuildingHeightForBuildingID
+OpenSHC::Map::Buildings::BuildingsState::determineBuildingEntranceFromKeepArea
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingHeightForBuildingID
 OpenSHC::UI::MenuItems::BuildMenu::MenuItemActionHandler_BuildMenu_UnitActionButtons
     OpenSHC::UI::Helpers::SetTribesPatrolButtonPressed
 OpenSHC::UI::Drawing::TextureRenderCore::renderInterfaceOrBuildingOccupationArea
