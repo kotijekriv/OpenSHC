@@ -41,8 +41,8 @@ namespace Map {
             int _untargetedTargetID = 0;
             int _untargetedShotDistance = 0;
             int _microXUnit = this->units[unitID].microXPosition;
-            int _unitTotalHeight = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
             int _microYUnit = this->units[unitID].microYPosition;
+            int _unitTotalHeight = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
             switch (this->units[unitID].unitType) {
             case OpenSHC::Map::Units::UT_E_XBOW:
                 _entityType = OpenSHC::Map::Entities::ET_CROSSBOWARROW;
@@ -158,7 +158,7 @@ namespace Map {
                         return TRUE;
                     }
                 }
-                int const _savedDestinationX = this->units[unitID]._someX_2;
+                short const _savedDestinationX = this->units[unitID]._someX_2;
                 this->units[unitID].targetedUnitID__OR__engineerMannedSiegeEngineRef = 0;
                 this->units[unitID].shootTargetedUnit = 0;
                 this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
@@ -212,8 +212,8 @@ namespace Map {
                     return TRUE;
                 }
             } else if (this->units[unitID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_WALL) {
-                int _wallY = this->units[unitID].attackAtTileY;
-                int _wallX = this->units[unitID].attackAtTileX;
+                short _wallY = this->units[unitID].attackAtTileY;
+                short _wallX = this->units[unitID].attackAtTileX;
                 int _wallTile = DAT_ViewportRenderState::instance.translationMatrix[_wallY].addXgetTile + _wallX;
                 BOOLEnum _tileIsValid = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
                     DAT_ViewportRenderState::ptr)(_wallX, (_wallY));
