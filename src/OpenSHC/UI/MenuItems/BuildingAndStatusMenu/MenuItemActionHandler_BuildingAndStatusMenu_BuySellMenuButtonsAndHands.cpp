@@ -139,6 +139,11 @@ namespace UI {
                         }
                         return;
                     }
+                    // Each arm ends with its own sound and reset: one block after both arms compiles differently.
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
+                        Audio::SFX::SEID_DRAWBRIDGE_CONTROL);
+                    DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                        .storageMarketFailState = Game::Player::Enums::SMFS_NONE;
                 } else if (button == 1) {
                     ResourceType const resource
                         = (ResourceType)DAT_GameState::instance
@@ -154,8 +159,6 @@ namespace UI {
                             s_space_warning7_wav_005a58ec);
                         return;
                     }
-                }
-                if (button == 0 || button == 1) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
                         Audio::SFX::SEID_DRAWBRIDGE_CONTROL);
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
