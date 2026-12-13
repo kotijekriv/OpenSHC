@@ -69,12 +69,13 @@ namespace UI {
             DAT_MapPropertiesState::instance.SEC_MercRecruitable[i] = 1;
         }
         if (!useStandaloneFilename) {
-            // the selection is read first (scroll offset + selection swaps the two loads)
+            // the selection is read first (as a local, selection + scroll offset swaps the two loads); written
+            // inside the subscript the sum's two registers move with the declaration count
+            int const mapIndex = DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset
+                + DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected;
             strcpy(mapFileName,
                 MACRO_CALL_MEMBER(IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
-                    DAT_ResourceManager::ptr)(DAT_MenuTextInputState::instance
-                        .DAT_ArrayOfMapIndices[DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected
-                            + DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset]));
+                    DAT_ResourceManager::ptr)(DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[mapIndex]));
             // ".map"
             strcat(mapFileName, s__map_005a2294);
         } else {
@@ -164,11 +165,11 @@ namespace UI {
             DAT_GameState::instance.mapAndTime.euroRecruitableCopy_index_6_c = TRUE;
         }
         if (!useStandaloneFilename) {
+            int const mapIndex = DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset
+                + DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected;
             strcpy(DAT_GameCore::instance.standaloneFilename,
                 MACRO_CALL_MEMBER(IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
-                    DAT_ResourceManager::ptr)(DAT_MenuTextInputState::instance
-                        .DAT_ArrayOfMapIndices[DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected
-                            + DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset]));
+                    DAT_ResourceManager::ptr)(DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[mapIndex]));
         } else {
             strcpy(DAT_GameCore::instance.standaloneFilename, mapName);
         }
