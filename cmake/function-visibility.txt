@@ -526,3 +526,5 @@ OpenSHC::Map::Units::UpdateChicken
     OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
 OpenSHC::Synchrony::GameSynchronyState::determineGameTicksToPerform
     OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
+OpenSHC::Map::Units::TroopValueState::giveLightPitchInstructionToUnitClosestToPitch
+    OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
