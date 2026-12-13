@@ -507,6 +507,8 @@ OpenSHC::Map::Entities::IgniteFireAtMiniTile
     OpenSHC::Map::Entities::EntityState::getFireEntityIDAtTile
 OpenSHC::Map::Units::TroopValueState::collectArcherUnitsByLocation
     OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
+OpenSHC::Map::Units::TroopValueState::assignMacemenAndKnightsNotFromPlayer1ToTribes
+    OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
 OpenSHC::Map::Units::TroopValueState::recountTotalTroopValue
     OpenSHC::Map::Units::TroopValueState::getValueOfTroopType
 OpenSHC::Map::Units::TribesState::computeTribePercentages
