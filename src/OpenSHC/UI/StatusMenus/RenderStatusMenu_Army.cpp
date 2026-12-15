@@ -71,7 +71,7 @@ namespace UI {
             int const fearFactor
                 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                       .fearFactorLevel;
-            if (fearFactor > 0) {
+            if (fearFactor >= 1) {
                 DAT_TextManagerObject::instance.renderPlusSignForNumbers = TRUE;
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 177, x + 116, top + 27);

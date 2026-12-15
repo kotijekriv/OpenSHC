@@ -16373,7 +16373,7 @@ SHC_3BB0A8C1_0x00447D30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00447DC0 | 100.0% | Reimplemented (counted: only the 30.0 float constant name differs)
 
-SHC_3BB0A8C1_0x00447FA0 | 75.1% | arms rebuilt in the original's layout (troops arm last, the % call in each bonus arm); left: which constant gets the callee-saved registers - the original keeps 0 in ebx throughout (firstGroupIcon spilled) and 1 in edi in the bonus arms, ours keeps 1 and firstGroupIcon in ebx
+SHC_3BB0A8C1_0x00447FA0 | 77.0% | arms rebuilt in the original's layout (troops arm last, the % call in each bonus arm); the fear factor tested as >= 1, where the original compares with the zero it keeps in ebx (> 0): that loads 1 into edi before the arms as the original's bonus arms use it; left: which constant gets the callee-saved registers - the original keeps 0 in ebx throughout (firstGroupIcon spilled), ours keeps firstGroupIcon in ebx and pushes immediate zeros
 
 SHC_3BB0A8C1_0x004482F0 | 100.0% | Reimplemented
 
