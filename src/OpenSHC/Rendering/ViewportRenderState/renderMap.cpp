@@ -286,7 +286,7 @@ namespace Rendering {
 
         rowStartTileUnk = layerTileIndex - 2 + _yOffset_01 * 401;
         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::resetBatchedRender, this)();
-        _tile = this->screenPointToTileNumber[_yOffset_01 * 401 + layerTileIndex];
+        _tile = this->screenPointToTileNumber[rowStartTileUnk + 2];
         tileIndex = this->tileTranslationMatrix_YComponent[_tile];
         _tile -= this->translationMatrix[tileIndex].addXgetTile;
         offsetX = this->viewportState.someXOffset;
