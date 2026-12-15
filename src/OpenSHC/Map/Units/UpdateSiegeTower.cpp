@@ -654,9 +654,9 @@ namespace Map {
                 OpenSHC::Map::M_MAPPER_SIEGE_TOWER_BASE, 3, 15);
             int towerBase = DAT_TileMapState::instance.placedBuildingID;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workplaceBuildingID_1 = (short)towerBase;
-            DAT_BuildingsState::instance.buildings[towerBase].unitRefID = (short)DAT_CurrentUnitSlotID::instance;
             DAT_BuildingsState::instance.buildings[towerBase].unitRefUID
                 = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].uid;
+            DAT_BuildingsState::instance.buildings[towerBase].unitRefID = (short)DAT_CurrentUnitSlotID::instance;
         } else if (state == OpenSHC::Map::Units::States::US_STATE_9Unk) {
             // docked
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x64 = 2;
