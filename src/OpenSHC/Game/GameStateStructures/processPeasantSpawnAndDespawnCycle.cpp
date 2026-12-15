@@ -2,7 +2,6 @@
 
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
-#include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
@@ -77,12 +76,13 @@ namespace Game {
                 if (this->playerDataArray[playerID].currentPopulation < this->playerDataArray[playerID].populationCap
                     && this->playerDataArray[playerID].availablePeasantsOrHousedPeasants < 24) {
                     // the population cap is not reached and fewer than 24 peasants wait at the campfire
-                    int x = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].xEntry;
-                    int y = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].yEntry;
                     this->playerDataArray[playerID].vclock = 2000;
+                    int const height = DAT_BuildingsState::instance.buildings[campgroundID].terrainHeightUnk;
                     int peasantUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
-                        playerID, playerID, x * 8, y * 8,
-                        DAT_BuildingsState::instance.buildings[campgroundID].terrainHeightUnk, Map::Units::UT_PEASANT);
+                        playerID, playerID,
+                        this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].xEntry * 8,
+                        this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].yEntry * 8,
+                        height, Map::Units::UT_PEASANT);
                     if (peasantUnitID != 0) {
                         // Successfully spawned peasant.
                         DAT_UnitsState::instance.units[peasantUnitID].animationCycleNumber
