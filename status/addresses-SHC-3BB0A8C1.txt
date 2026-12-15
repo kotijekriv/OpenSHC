@@ -36987,7 +36987,7 @@ SHC_3BB0A8C1_0x004E7770 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E7800 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E7810 | 91.1% | the health-bar arms share one more push before the call than the original (it pushes barX in each arm); unit owner is loaded above the lord test in the original; rest is register naming
+SHC_3BB0A8C1_0x004E7810 | 98.9% | identical code: the four DAT_GMImageOffsets[... - 1] loads fold to 0xD0BA0C, 4 bytes before the array, which reccmp cannot name on our side, and the switch table labels number differently
 
 SHC_3BB0A8C1_0x004E78D0 | 0.0% | Pending
 
