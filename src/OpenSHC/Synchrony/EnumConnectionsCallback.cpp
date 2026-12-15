@@ -22,11 +22,13 @@ namespace Synchrony {
         }
         // TCP/IP, IPX and modem keep the first three slots; any other provider is added after them.
         int slot = DAT_GameSynchronyState::instance.scrollBarItemCount;
-        if (MACRO_CALL(OS_Func::isEqualGUID)((GUID*)lpguidSP, GUID_DPSPGUID_TCPIP::ptr)) {
+        // The SDK's inline IsEqualGUID: the original keeps the count in a register across the three calls, which
+        // needs the callee's body. OS_Func::isEqualGUID calls the game's copy, after which the count is reloaded.
+        if (IsEqualGUID(*lpguidSP, GUID_DPSPGUID_TCPIP::instance)) {
             slot = 0;
-        } else if (MACRO_CALL(OS_Func::isEqualGUID)((GUID*)lpguidSP, GUID_DPSPGUID_IPX::ptr)) {
+        } else if (IsEqualGUID(*lpguidSP, GUID_DPSPGUID_IPX::instance)) {
             slot = 1;
-        } else if (MACRO_CALL(OS_Func::isEqualGUID)((GUID*)lpguidSP, GUID_DPSPGUID_MODEM::ptr)) {
+        } else if (IsEqualGUID(*lpguidSP, GUID_DPSPGUID_MODEM::instance)) {
             slot = 2;
         } else {
             ++DAT_GameSynchronyState::instance.scrollBarItemCount;
