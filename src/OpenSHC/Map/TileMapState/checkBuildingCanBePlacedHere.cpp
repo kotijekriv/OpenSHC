@@ -49,6 +49,7 @@ namespace Map {
         int playerID, uint x, uint y, MappersEnumShort commandBuildingType, int buildingSize)
     {
         int tileIndex;
+        int part;
         uint const startX = x;
         uint const startY = y;
         int keepRangeBonus = 0;
@@ -355,8 +356,8 @@ namespace Map {
                 this->buildingPlacementFail = BPFS_OFF_MAP;
                 return;
             }
-            int const tile
-                = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + this->buildingX + x;
+            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                + this->buildingX + x;
             uint const logic = this->LogicLayer[tile];
             if ((logic & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 this->buildingPlacementFail = BPFS_OFF_MAP;
@@ -414,7 +415,7 @@ namespace Map {
         if (commandShort == OpenSHC::Map::M_MAPPER_KEEP1 || commandShort == OpenSHC::Map::M_MAPPER_KEEP2
             || commandShort == OpenSHC::Map::M_MAPPER_KEEP3) {
             int const keepIndex = command - OpenSHC::Map::M_MAPPER_KEEP1;
-            for (int part = 0; part < countof(DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0]); part++) {
+            for (part = 0; part < countof(DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0]); ++part) {
                 if (!MACRO_CALL_MEMBER(
                         OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid, DAT_ViewportRenderState::ptr)(
                         DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][part].x + x,
@@ -449,8 +450,8 @@ namespace Map {
                     this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
-                int const tile
-                    = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + this->buildingX + x;
+                int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                    + this->buildingX + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                     this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
@@ -533,7 +534,7 @@ namespace Map {
                 }
                 tileIndex++;
             } while (tileIndex < this->constructionTileCount);
-            for (int part = 0; part < countof(DAT_TerrainDefinedData::instance.gateHouseTiles[0]); part++) {
+            for (part = 0; part < countof(DAT_TerrainDefinedData::instance.gateHouseTiles[0]); ++part) {
                 if (!MACRO_CALL_MEMBER(
                         OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid, DAT_ViewportRenderState::ptr)(startX
                             + DAT_TerrainDefinedData::instance
