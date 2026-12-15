@@ -25865,7 +25865,7 @@ SHC_3BB0A8C1_0x004AE010 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AE070 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004AE0F0 | 89.1% | Mostly reimplemented
+SHC_3BB0A8C1_0x004AE0F0 | 89.4% | frame width computed before the frame height, as the original stores them; left: register allocation - the sort loop keeps the new tie-breaker in edx where the original reuses esi, and the name and number calls load their arguments into rotated scratch registers (the original adds the name offset with lea into edx, ours adds it into ebx in place)
 
 SHC_3BB0A8C1_0x004AE4F0 | 0.0% | Pending
 
