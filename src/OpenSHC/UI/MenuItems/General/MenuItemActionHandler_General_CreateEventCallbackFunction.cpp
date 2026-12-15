@@ -25,6 +25,7 @@
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/ScenarioTextIndex.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-literals.hpp"
 #include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -182,30 +183,28 @@ namespace UI {
                     OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
                 return;
             case OpenSHC::UI::Enums::STI_RABBIT_EXPLOSION:
-                // only with a hops or wheat farm
-                if (!MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::hasAvailableSpawnSlotForWildlifeOrMercs,
+                // only with a hops or wheat farm; the success path falls into the close that both paths share
+                if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::hasAvailableSpawnSlotForWildlifeOrMercs,
                         DAT_TribesState::ptr)()
-                    || (!MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findBuildingOfTypeForPlayer,
+                    && (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findBuildingOfTypeForPlayer,
                             DAT_BuildingsState::ptr)(
                             DAT_GameSynchronyState::instance.currentPlayerSlotID, OpenSHC::Map::Buildings::BT_HOPFARM)
-                        && !MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findBuildingOfTypeForPlayer,
+                        || MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findBuildingOfTypeForPlayer,
                             DAT_BuildingsState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID,
                             OpenSHC::Map::Buildings::BT_WHEATFARM))) {
+                    DAT_GameState::instance.mapAndTime.eventCountdownRabbitInfestation = 1200;
+                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::spawnRabbitAtFirstFreeSpawnPoint,
+                        DAT_TribesState::ptr)();
+                    MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::setSpawnMoment, DAT_MinimapViewState::ptr)(
+                        DAT_TribesState::instance.unknownX_01, DAT_TribesState::instance.unknownY_01);
+                    // "Rabbits are breeding at an alarming rate Liege.  Our crops are threatened."
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
-                    return;
+                        OpenSHC::Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
+                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_ACTION, 7),
+                        DAT_MissionAestheticsDefinedData::instance.RandomEvent7VideoName,
+                        (char*)s_Random_Events7_wav_005aa8d8);
                 }
-                DAT_GameState::instance.mapAndTime.eventCountdownRabbitInfestation = 1200;
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::TribesState_Func::spawnRabbitAtFirstFreeSpawnPoint, DAT_TribesState::ptr)();
-                MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::setSpawnMoment, DAT_MinimapViewState::ptr)(
-                    DAT_TribesState::instance.unknownX_01, DAT_TribesState::instance.unknownY_01);
-                // "Rabbits are breeding at an alarming rate Liege.  Our crops are threatened."
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_ACTION, 7),
-                    DAT_MissionAestheticsDefinedData::instance.RandomEvent7VideoName, S_RANDOM_EVENTS7_WAV_005AA8D8);
                 MACRO_CALL_MEMBER(
                     OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
                 return;
