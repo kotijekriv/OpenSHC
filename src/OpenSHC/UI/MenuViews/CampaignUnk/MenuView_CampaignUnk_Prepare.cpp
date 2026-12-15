@@ -39,22 +39,18 @@ namespace UI {
                 // field_0x28 is the first of one row per mission, each holding the state of the 20 map regions
                 Game::CampaignInfoStruct1 const* rows
                     = &(&DAT_MissionDefinedData::instance.field_0x28)[DAT_GameCore::instance.missionNumber1to20 - 2];
-                // collect the regions (1 to 20) that change from the previous mission's row to this one's (counted from
-                // 1: a 0-based counter moves the loop registers). The loop names both rows from the mission index
-                // rather than through `rows`, with the next row as [1] of the current one; that is what makes MSVC give
-                // the row pointer esi and the loop pointer edx as the original does.
+                // collect the regions (1 to 20) that change from the previous mission's row to this one's
                 for (int region = 1; region <= countof(rows->sub.field_0x0); region++) {
-                    if ((&(&DAT_MissionDefinedData::instance
-                                .field_0x28)[DAT_GameCore::instance.missionNumber1to20 - 2])[1]
-                            .sub.field_0x0[region - 1]
-                        != (&DAT_MissionDefinedData::instance.field_0x28)[DAT_GameCore::instance.missionNumber1to20 - 2]
-                            .sub.field_0x0[region - 1]) {
+                    if (rows[1].sub.field_0x0[region - 1] != rows[0].sub.field_0x0[region - 1]) {
                         INT_ARRAY_00eb9afc::instance[INT_00ed27b0::instance] = region;
                         INT_00ed27b0::instance++;
                     }
                 }
+                // the copy names the row from the mission index again (through `rows` the row base is formed with add)
                 for (int region = 0; region < countof(DAT_00ec02f4::instance.field_0x0); region++) {
-                    DAT_00ec02f4::instance.field_0x0[region] = rows->sub.field_0x0[region];
+                    DAT_00ec02f4::instance.field_0x0[region]
+                        = (&DAT_MissionDefinedData::instance.field_0x28)[DAT_GameCore::instance.missionNumber1to20 - 2]
+                              .sub.field_0x0[region];
                 }
             } else {
                 for (int region = 0; region < countof(DAT_00ec02f4::instance.field_0x0); region++) {
