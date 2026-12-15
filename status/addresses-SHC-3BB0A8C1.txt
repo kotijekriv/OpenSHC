@@ -26011,7 +26011,7 @@ SHC_3BB0A8C1_0x004B2820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B2A60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B2AE0 | 89.7% | WM_KEYUP..WM_SYSKEYUP is a compare chain where the original has a 5-entry jump table with WM_SYSKEYUP on the DefWindowProcA tail; the Z zoom toggle no longer shares the WM_PAINT tail (constant 2 held in esi); the hotkey search reads its first unit with mov where the original uses lea + mov; ESC and cross-switch F-key and Ctrl+Alt+digit paths still share code through goto
+SHC_3BB0A8C1_0x004B2AE0 | 94.7% | the DefWindowProcA arguments take eax, ecx and edx in another order; the hotkey search is not strength-reduced to a unit pointer as in the original (whose first read goes through lea + mov); the mouse button-up cases share one call in the original; ESC and cross-switch F-key and Ctrl+Alt+digit paths still share code through goto
 
 SHC_3BB0A8C1_0x004B3E20 | 0.0% | Pending
 
