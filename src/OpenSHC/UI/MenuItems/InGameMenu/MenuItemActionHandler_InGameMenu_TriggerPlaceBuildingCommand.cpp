@@ -91,11 +91,13 @@ namespace UI {
                 MACRO_CALL_MEMBER(
                     Rendering::ViewportRenderState_Func::setupMouseTileXY, DAT_ViewportRenderState::ptr)();
             }
+            int const mouseTileY = DAT_ViewportRenderState::instance.viewportState.mouseTileY;
+            int const mouseTileX = DAT_ViewportRenderState::instance.viewportState.mouseTileX;
             if (!DAT_MouseState::instance.leftClickStart && DAT_ScrollingHandler::instance.isScrolling_0x0) {
                 return;
             }
-            DAT_TileMapState::instance.DAT_ClickedTileY = DAT_ViewportRenderState::instance.viewportState.mouseTileY;
-            DAT_TileMapState::instance.DAT_ClickedTileX = DAT_ViewportRenderState::instance.viewportState.mouseTileX;
+            DAT_TileMapState::instance.DAT_ClickedTileY = mouseTileY;
+            DAT_TileMapState::instance.DAT_ClickedTileX = mouseTileX;
             // The previews below pass createFloatingLayerElement a variation of flag bits whose names are unknown; the
             // blocked form of each preview adds 0x100000 (0x180000 for flags, heads and assembly points).
             if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_MANGONEL) {
@@ -239,248 +241,241 @@ namespace UI {
                 return;
             }
 
-            {
-                // The flag arm and the brazier arm share these two locals: the original keeps the flag's frame,
-                // animation and height in the brazier's cost slots. The block keeps them out of the scope of the
-                // tail calls further down.
+            if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_FLAG_TYPE0
+                || DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_FLAG_TYPE1
+                || DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_FLAG_TYPE2
+                || DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_FLAG_TYPE3) {
+                int const tile = DAT_ViewportRenderState::instance
+                                     .translationMatrix[DAT_ViewportRenderState::instance.viewportState.mouseTileY]
+                                     .addXgetTile
+                    + DAT_ViewportRenderState::instance.viewportState.mouseTileX;
                 int first;
                 int second;
-                if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_FLAG_TYPE0
-                    || DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_FLAG_TYPE1
-                    || DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_FLAG_TYPE2
-                    || DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_FLAG_TYPE3) {
-                    int const tile = DAT_ViewportRenderState::instance
-                                         .translationMatrix[DAT_ViewportRenderState::instance.viewportState.mouseTileY]
-                                         .addXgetTile
-                        + DAT_ViewportRenderState::instance.viewportState.mouseTileX;
-                    int offsetX;
-                    int offsetY;
-                    // first frame of the flag's animation and its image offset in pixels
-                    switch (DAT_TileMapState::instance.currentMapperCommand) {
-                    case M_MAPPER_FLAG_TYPE0:
-                        first = 9;
-                        offsetY = 7;
-                        offsetX = 15;
-                        break;
-                    case M_MAPPER_FLAG_TYPE1:
-                        first = 41;
-                        offsetY = -2;
-                        offsetX = 15;
-                        break;
-                    case M_MAPPER_FLAG_TYPE2:
-                        first = 73;
-                        offsetY = 6;
-                        offsetX = 6;
-                        break;
-                    case M_MAPPER_FLAG_TYPE3:
-                        first = 1;
-                        offsetY = 7;
-                        offsetX = 6;
-                        break;
+                int offsetX;
+                int offsetY;
+                // first frame of the flag's animation and its image offset in pixels
+                switch (DAT_TileMapState::instance.currentMapperCommand) {
+                case M_MAPPER_FLAG_TYPE0:
+                    offsetX = 15;
+                    offsetY = 7;
+                    first = 9;
+                    break;
+                case M_MAPPER_FLAG_TYPE1:
+                    offsetX = 15;
+                    offsetY = -2;
+                    first = 41;
+                    break;
+                case M_MAPPER_FLAG_TYPE2:
+                    offsetX = 6;
+                    offsetY = 6;
+                    first = 73;
+                    break;
+                case M_MAPPER_FLAG_TYPE3:
+                    offsetX = 6;
+                    offsetY = 7;
+                    first = 1;
+                    break;
+                }
+                if (!DAT_MouseState::instance.draggingStopped) {
+                    second = IO::Graphics::GID_ANIM_FLAGS;
+                    if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_FLAG_TYPE3) {
+                        second = IO::Graphics::GID_ANIM_CRUSADER_FLAG;
                     }
-                    if (!DAT_MouseState::instance.draggingStopped) {
-                        second = IO::Graphics::GID_ANIM_FLAGS;
-                        if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_FLAG_TYPE3) {
-                            second = IO::Graphics::GID_ANIM_CRUSADER_FLAG;
-                        }
-                        if (MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAt, DAT_TileMapState::ptr)(
-                                tile, DAT_GameSynchronyState::instance.currentPlayerSlotID)
-                                >= 0
-                            && (DAT_TileMapState::instance.MiscDisplayLayer[tile]
-                                   & Map::LogicHelpers::MD_DECORATION_ENTITY)
-                                == 0) {
-                            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                                DAT_ViewportRenderState::ptr)(
-                                (IO::Graphics::GmID)second, first, offsetX, offsetY, tile, 13);
-                            return;
-                        }
+                    if (MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAt, DAT_TileMapState::ptr)(
+                            tile, DAT_GameSynchronyState::instance.currentPlayerSlotID)
+                            >= 0
+                        && (DAT_TileMapState::instance.MiscDisplayLayer[tile] & Map::LogicHelpers::MD_DECORATION_ENTITY)
+                            == 0) {
                         MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                             DAT_ViewportRenderState::ptr)(
-                            (IO::Graphics::GmID)second, first, offsetX, offsetY, tile, 0x18000d);
+                            (IO::Graphics::GmID)second, first, offsetX, offsetY, tile, 13);
                         return;
                     }
-                    second = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAt, DAT_TileMapState::ptr)(
-                        tile, DAT_GameSynchronyState::instance.currentPlayerSlotID);
-                    if (second < 0) {
-                        return;
-                    }
-                    if ((DAT_TileMapState::instance.MiscDisplayLayer[tile] & Map::LogicHelpers::MD_DECORATION_ENTITY)
-                        != 0) {
-                        return;
-                    }
-                    Map::Entities::EntityType entityType;
-                    int x;
-                    int y;
-                    switch (DAT_TileMapState::instance.currentMapperCommand) {
-                    case M_MAPPER_FLAG_TYPE0:
-                        entityType = Map::Entities::ET_FLAG_1;
-                        x = DAT_TileMapState::instance.DAT_ClickedTileX * 8;
-                        y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                            DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
-                            DE::SHCDE::FX_SMALL_FLAG);
-                        break;
-                    case M_MAPPER_FLAG_TYPE1:
-                        x = DAT_TileMapState::instance.DAT_ClickedTileX * 8;
-                        y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                            DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
-                            DE::SHCDE::FX_LARGE_FLAG);
-                        entityType = Map::Entities::ET_FLAG_4;
-                        break;
-                    case M_MAPPER_FLAG_TYPE2:
-                        entityType = Map::Entities::ET_FLAG_2;
-                        x = DAT_TileMapState::instance.DAT_ClickedTileX * 8;
-                        y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                            DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
-                            DE::SHCDE::FX_SMALL_FLAG);
-                        break;
-                    case M_MAPPER_FLAG_TYPE3:
-                        entityType = Map::Entities::ET_FLAG_3;
-                        x = DAT_TileMapState::instance.DAT_ClickedTileX * 8;
-                        y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                            DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
-                            DE::SHCDE::FX_SMALL_FLAG);
-                        break;
-                    }
-                    MACRO_CALL_MEMBER(UI::HoveredState_Func::createHoverStateElement, DAT_HoveredState::ptr)(
-                        DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
-                        DAT_TileMapState::instance.currentMapperCommand, DAT_TileMapState::instance.DAT_BuildingSize,
-                        0);
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = second;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam5
-                        = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = entityType;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam0
-                        = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = x;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = y;
-                    MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        GCT_SPAWN_ENTITY);
+                    MACRO_CALL_MEMBER(
+                        Rendering::ViewportRenderState_Func::createFloatingLayerElement, DAT_ViewportRenderState::ptr)(
+                        (IO::Graphics::GmID)second, first, offsetX, offsetY, tile, 0x18000d);
                     return;
                 }
-
-                if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_HEADS) {
-                    int const tile = DAT_ViewportRenderState::instance
-                                         .translationMatrix[DAT_ViewportRenderState::instance.viewportState.mouseTileY]
-                                         .addXgetTile
-                        + DAT_ViewportRenderState::instance.viewportState.mouseTileX;
-                    int const frame = DAT_TileMapState::instance.decorationVariantIndex + 1;
-                    if (!DAT_MouseState::instance.draggingStopped) {
-                        if (MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAt, DAT_TileMapState::ptr)(
-                                tile, DAT_GameSynchronyState::instance.currentPlayerSlotID)
-                                >= 0
-                            && (DAT_TileMapState::instance.MiscDisplayLayer[tile]
-                                   & Map::LogicHelpers::MD_DECORATION_ENTITY)
-                                == 0) {
-                            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                                DAT_ViewportRenderState::ptr)(IO::Graphics::GID_ANIM_HEADS, frame, 15, 7, tile, 29);
-                            return;
-                        }
-                        MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                            DAT_ViewportRenderState::ptr)(IO::Graphics::GID_ANIM_HEADS, frame, 15, 7, tile, 0x18001d);
-                        return;
-                    }
-                    int const height = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAt,
-                        DAT_TileMapState::ptr)(tile, DAT_GameSynchronyState::instance.currentPlayerSlotID);
-                    if (height < 0) {
-                        return;
-                    }
-                    if ((DAT_TileMapState::instance.MiscDisplayLayer[tile] & Map::LogicHelpers::MD_DECORATION_ENTITY)
-                        != 0) {
-                        return;
-                    }
-                    int const y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
-                    int const x = DAT_TileMapState::instance.DAT_ClickedTileX * 8;
-                    MACRO_CALL_MEMBER(UI::HoveredState_Func::createHoverStateElement, DAT_HoveredState::ptr)(
-                        DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
-                        DAT_TileMapState::instance.currentMapperCommand,
-                        DAT_TileMapState::instance.decorationVariantIndex, 0);
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam5
-                        = DAT_TileMapState::instance.decorationVariantIndex;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam0
-                        = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::Entities::ET_HEADS_ON_SPIKES;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = x;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = y;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = height;
-                    MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        GCT_SPAWN_ENTITY);
-                    // the next head is one of the 7 variants
-                    DAT_TileMapState::instance.decorationVariantIndex = (int)SEC_RNG::instance.currentNumber1 % 7;
-                    MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
+                second = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAt, DAT_TileMapState::ptr)(
+                    tile, DAT_GameSynchronyState::instance.currentPlayerSlotID);
+                if (second < 0) {
                     return;
                 }
+                if ((DAT_TileMapState::instance.MiscDisplayLayer[tile] & Map::LogicHelpers::MD_DECORATION_ENTITY)
+                    != 0) {
+                    return;
+                }
+                Map::Entities::EntityType entityType;
+                int x;
+                int y;
+                switch (DAT_TileMapState::instance.currentMapperCommand) {
+                case M_MAPPER_FLAG_TYPE0:
+                    entityType = Map::Entities::ET_FLAG_1;
+                    x = DAT_TileMapState::instance.DAT_ClickedTileX * 8;
+                    y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                        DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
+                        DE::SHCDE::FX_SMALL_FLAG);
+                    break;
+                case M_MAPPER_FLAG_TYPE1:
+                    x = DAT_TileMapState::instance.DAT_ClickedTileX * 8;
+                    y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                        DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
+                        DE::SHCDE::FX_LARGE_FLAG);
+                    entityType = Map::Entities::ET_FLAG_4;
+                    break;
+                case M_MAPPER_FLAG_TYPE2:
+                    entityType = Map::Entities::ET_FLAG_2;
+                    x = DAT_TileMapState::instance.DAT_ClickedTileX * 8;
+                    y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                        DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
+                        DE::SHCDE::FX_SMALL_FLAG);
+                    break;
+                case M_MAPPER_FLAG_TYPE3:
+                    entityType = Map::Entities::ET_FLAG_3;
+                    x = DAT_TileMapState::instance.DAT_ClickedTileX * 8;
+                    y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                        DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
+                        DE::SHCDE::FX_SMALL_FLAG);
+                    break;
+                }
+                MACRO_CALL_MEMBER(UI::HoveredState_Func::createHoverStateElement, DAT_HoveredState::ptr)(
+                    DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
+                    DAT_TileMapState::instance.currentMapperCommand, DAT_TileMapState::instance.DAT_BuildingSize, 0);
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = second;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam5
+                    = DAT_GameSynchronyState::instance.currentPlayerSlotID;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = entityType;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam0
+                    = DAT_GameSynchronyState::instance.currentPlayerSlotID;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = x;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = y;
+                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
+                    GCT_SPAWN_ENTITY);
+                return;
+            }
 
-                if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_BRAZIER) {
-                    int const tile = DAT_ViewportRenderState::instance
-                                         .translationMatrix[DAT_ViewportRenderState::instance.viewportState.mouseTileY]
-                                         .addXgetTile
-                        + DAT_ViewportRenderState::instance.viewportState.mouseTileX;
-                    BOOLEnum canAfford = TRUE;
-                    if (DAT_GameCore::instance.gameMode_2 == Game::GM_SIEGE_THAT) {
-                        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::getBuildingCost,
-                            DAT_BuildingsState::ptr)(M_MAPPER_BRAZIER, &first, &second);
-                        if (second > DAT_GameState::instance
-                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                .startResources[Game::Resources::RT_GOLD]) {
-                            canAfford = FALSE;
-                        }
-                    }
-                    if (!DAT_MouseState::instance.draggingStopped) {
-                        if (MACRO_CALL_MEMBER(Map::TileMapState_Func::getHeightAtTileIncludingOwnersBuildings,
-                                DAT_TileMapState::ptr)(tile, DAT_GameSynchronyState::instance.currentPlayerSlotID)
-                                != 0
-                            && canAfford) {
-                            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                                DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_BRAZIER, 1, 15, 7, tile, 29);
-                            return;
-                        }
+            if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_HEADS) {
+                int const tile = DAT_ViewportRenderState::instance
+                                     .translationMatrix[DAT_ViewportRenderState::instance.viewportState.mouseTileY]
+                                     .addXgetTile
+                    + DAT_ViewportRenderState::instance.viewportState.mouseTileX;
+                int const frame = DAT_TileMapState::instance.decorationVariantIndex + 1;
+                if (!DAT_MouseState::instance.draggingStopped) {
+                    if (MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAt, DAT_TileMapState::ptr)(
+                            tile, DAT_GameSynchronyState::instance.currentPlayerSlotID)
+                            >= 0
+                        && (DAT_TileMapState::instance.MiscDisplayLayer[tile] & Map::LogicHelpers::MD_DECORATION_ENTITY)
+                            == 0) {
                         MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                            DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_BRAZIER, 1, 15, 7, tile, 0x10001d);
+                            DAT_ViewportRenderState::ptr)(IO::Graphics::GID_ANIM_HEADS, frame, 15, 7, tile, 29);
                         return;
                     }
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
+                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_ANIM_HEADS, frame, 15, 7, tile, 0x18001d);
+                    return;
+                }
+                int const height = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAt, DAT_TileMapState::ptr)(
+                    tile, DAT_GameSynchronyState::instance.currentPlayerSlotID);
+                if (height < 0) {
+                    return;
+                }
+                if ((DAT_TileMapState::instance.MiscDisplayLayer[tile] & Map::LogicHelpers::MD_DECORATION_ENTITY)
+                    != 0) {
+                    return;
+                }
+                int const x = DAT_TileMapState::instance.DAT_ClickedTileX * 8;
+                int const y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
+                MACRO_CALL_MEMBER(UI::HoveredState_Func::createHoverStateElement, DAT_HoveredState::ptr)(
+                    DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
+                    DAT_TileMapState::instance.currentMapperCommand, DAT_TileMapState::instance.decorationVariantIndex,
+                    0);
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam0
+                    = DAT_GameSynchronyState::instance.currentPlayerSlotID;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam5
+                    = DAT_TileMapState::instance.decorationVariantIndex;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = x;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = y;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = height;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::Entities::ET_HEADS_ON_SPIKES;
+                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
+                    GCT_SPAWN_ENTITY);
+                // the next head is one of the 7 variants
+                DAT_TileMapState::instance.decorationVariantIndex = (int)SEC_RNG::instance.currentNumber1 % 7;
+                MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
+                return;
+            }
+
+            if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_BRAZIER) {
+                int const tile = DAT_ViewportRenderState::instance
+                                     .translationMatrix[DAT_ViewportRenderState::instance.viewportState.mouseTileY]
+                                     .addXgetTile
+                    + DAT_ViewportRenderState::instance.viewportState.mouseTileX;
+                BOOLEnum canAfford = TRUE;
+                int first;
+                int second;
+                if (DAT_GameCore::instance.gameMode_2 == Game::GM_SIEGE_THAT) {
+                    MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::getBuildingCost, DAT_BuildingsState::ptr)(
+                        M_MAPPER_BRAZIER, &first, &second);
+                    if (second
+                        > DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            .startResources[Game::Resources::RT_GOLD]) {
+                        canAfford = FALSE;
+                    }
+                }
+                if (!DAT_MouseState::instance.draggingStopped) {
                     if (MACRO_CALL_MEMBER(Map::TileMapState_Func::getHeightAtTileIncludingOwnersBuildings,
                             DAT_TileMapState::ptr)(tile, DAT_GameSynchronyState::instance.currentPlayerSlotID)
-                        == 0) {
+                            != 0
+                        && canAfford) {
+                        MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
+                            DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_BRAZIER, 1, 15, 7, tile, 29);
                         return;
                     }
-                    if (!canAfford) {
-                        return;
-                    }
-                    MACRO_CALL_MEMBER(UI::HoveredState_Func::createHoverStateElement, DAT_HoveredState::ptr)(
-                        DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
-                        DAT_TileMapState::instance.currentMapperCommand, DAT_TileMapState::instance.DAT_BuildingSize,
-                        0);
-                    // in 1/8 tile units, shifted by 7/8 of a tile depending on the map orientation
-                    int x = DAT_TileMapState::instance.DAT_ClickedTileX * 8;
-                    int y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
-                    int const height
-                        = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile, DAT_TileMapState::ptr)(tile);
-                    switch (DAT_TileMapState::instance.mapOrientation) {
-                    case Map::Enums::MO_EAST:
-                        x += 7;
-                        break;
-                    case Map::Enums::MO_SOUTH:
-                        x += 7;
-                        y += 7;
-                        break;
-                    case Map::Enums::MO_WEST:
-                        y += 7;
-                        break;
-                    }
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam0
-                        = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = height;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::Entities::ET_BRAZIER;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = x;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = y;
-                    MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        GCT_SPAWN_ENTITY);
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
+                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_BRAZIER, 1, 15, 7, tile, 0x10001d);
                     return;
                 }
+                if (MACRO_CALL_MEMBER(Map::TileMapState_Func::getHeightAtTileIncludingOwnersBuildings,
+                        DAT_TileMapState::ptr)(tile, DAT_GameSynchronyState::instance.currentPlayerSlotID)
+                    == 0) {
+                    return;
+                }
+                if (!canAfford) {
+                    return;
+                }
+                MACRO_CALL_MEMBER(UI::HoveredState_Func::createHoverStateElement, DAT_HoveredState::ptr)(
+                    DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
+                    DAT_TileMapState::instance.currentMapperCommand, DAT_TileMapState::instance.DAT_BuildingSize, 0);
+                // in 1/8 tile units, shifted by 7/8 of a tile depending on the map orientation
+                int x = DAT_TileMapState::instance.DAT_ClickedTileX * 8;
+                int y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
+                int const height
+                    = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile, DAT_TileMapState::ptr)(tile);
+                switch (DAT_TileMapState::instance.mapOrientation) {
+                case Map::Enums::MO_EAST:
+                    x += 7;
+                    break;
+                case Map::Enums::MO_SOUTH:
+                    x += 7;
+                    y += 7;
+                    break;
+                case Map::Enums::MO_WEST:
+                    y += 7;
+                    break;
+                }
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam0
+                    = DAT_GameSynchronyState::instance.currentPlayerSlotID;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = height;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::Entities::ET_BRAZIER;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = x;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = y;
+                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
+                    GCT_SPAWN_ENTITY);
+                return;
             }
             if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_PLACE_ASSEMBLY_POINT1
                 || DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_PLACE_ASSEMBLY_POINT2
