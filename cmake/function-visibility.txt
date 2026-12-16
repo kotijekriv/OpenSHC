@@ -1798,3 +1798,5 @@ OpenSHC::Map::TileMapState::placeTree
     OpenSHC::Map::TileMapState::getTileForBrush
 OpenSHC::UI::Actions::LaunchSkirmishGame
     OpenSHC::Synchrony::GetPlayerPosition
+OpenSHC::Map::Units::UnitsState::findFreeTileNearby
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
