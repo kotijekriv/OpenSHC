@@ -30,3 +30,4 @@ address|type|size|symbol
 0x0057f660|stub||_memset
 0x0057f6da|stub||_sprintf
 0x0057f8ee|stub||__stricmp
+0x00583630|stub||_strncpy
