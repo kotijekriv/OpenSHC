@@ -13,12 +13,12 @@ namespace Text {
         int _textWidthOrWordLength = MACRO_CALL_MEMBER(FontSizeClass_Func::getWidthOfText, this)(text, _textLength);
 
         int maxXPosition = xPos + maxWidth;
+        int _runXPos = xPos;
         int _runYPos = yPos;
         int _nextWordCutStartIndex = 0;
         int writtenWords = 0;
         int finalTextWidth = 0;
         BOOLEnum stopRenderingUnk = FALSE;
-        int _runXPos = xPos;
         int singleLineHeight = (this->lineHeight_0x14 * 38) >> 5;
         int whiteSpaceWidth = this->whiteSpaceWidth_0x1c;
         int yLineOffset = singleLineHeight;

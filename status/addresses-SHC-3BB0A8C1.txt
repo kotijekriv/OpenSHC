@@ -21433,7 +21433,7 @@ SHC_3BB0A8C1_0x00472D60 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00472DD0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00472EF0 | 88.8% | 301 instructions like the original; the alternate line height is read from the global at both places, which gives the second zero in ecx; the word length lives in the text width's variable, as the shared stack slot shows; left: the right edge is computed late through eax (the original has it first, through esi, and stores the text width later), five stack slots sit elsewhere (stop flag, copy of this, white space width, text length, word width) and ebp and edi are swapped in the long-word loop
+SHC_3BB0A8C1_0x00472EF0 | 89.1% | 301 instructions like the original; the alternate line height is read from the global at both places, which gives the second zero in ecx; the word length lives in the text width's variable, as the shared stack slot shows; left: the right edge is computed late through eax (the original has it first, through esi, and stores the text width later), five stack slots sit elsewhere (stop flag, copy of this, white space width, text length, word width) and ebp and edi are swapped in the long-word loop
 
 SHC_3BB0A8C1_0x00473300 | 100.0% | Reimplemented
 
