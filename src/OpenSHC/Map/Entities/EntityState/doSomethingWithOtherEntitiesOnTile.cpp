@@ -41,6 +41,10 @@ namespace Map {
                         return;
                     }
                 }
+                // each arm unlinks on its own: one unlink after the if / else reads 37% (no register for the zero)
+                this->entityArray[prevID].nextEntityOnThisTileByID
+                    = this->entityArray[entityID].nextEntityOnThisTileByID;
+                this->entityArray[entityID].nextEntityOnThisTileByID = 0;
             } else {
                 prevID = DAT_TileMapState::instance.EntityLayer[tile];
                 if (prevID == static_cast<int>(entityID)) {
@@ -62,9 +66,10 @@ namespace Map {
                         return;
                     }
                 }
+                this->entityArray[prevID].nextEntityOnThisTileByID
+                    = this->entityArray[entityID].nextEntityOnThisTileByID;
+                this->entityArray[entityID].nextEntityOnThisTileByID = 0;
             }
-            this->entityArray[prevID].nextEntityOnThisTileByID = this->entityArray[entityID].nextEntityOnThisTileByID;
-            this->entityArray[entityID].nextEntityOnThisTileByID = 0;
         }
 
     } // namespace Entities
