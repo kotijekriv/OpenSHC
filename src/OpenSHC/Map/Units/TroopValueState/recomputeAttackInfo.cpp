@@ -41,7 +41,6 @@ namespace Map {
             int _tileDefaultHeight;
             BOOLEnum _teamsDifferent;
             uint _neighbourTotalHeight;
-            int (*_pDirectionRow)[8];
             // declared ahead of their first assignment: folding them in changes the code (each one measured)
             int _specialArea;
             int _candidateTile;
@@ -139,22 +138,20 @@ namespace Map {
                         int _buildingID_2 = (int)(short)_buildingID;
                         _buildingType = DAT_BuildingsState::instance.buildings[_buildingID_2].buildingType;
                         if (_buildingType == Map::Buildings::BT_GATEHOUSELARGE) {
-                            int _buildingHeight_GHL
-                                = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                    DAT_BuildingsState::ptr)(_buildingID_2);
                             _defaultHeight
-                                = _buildingHeight_GHL + (uint)DAT_TileMapState::instance.DefaultHeightLayer[_tile];
+                                = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                                      DAT_BuildingsState::ptr)(_buildingID_2)
+                                + (uint)DAT_TileMapState::instance.DefaultHeightLayer[_tile];
                         } else if (_buildingType == Map::Buildings::BT_GATEHOUSESMALL) {
-                            int _buildingHeight_GHS
-                                = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                    DAT_BuildingsState::ptr)(_buildingID_2);
                             _defaultHeight
-                                = _buildingHeight_GHS + (uint)DAT_TileMapState::instance.DefaultHeightLayer[_tile];
-                        } else {
-                            int _buildingHeight_else
                                 = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                    DAT_BuildingsState::ptr)(_buildingID_2);
-                            _defaultHeight = _buildingHeight_else + (uint)DAT_TileMapState::instance.HeightLayer[_tile];
+                                      DAT_BuildingsState::ptr)(_buildingID_2)
+                                + (uint)DAT_TileMapState::instance.DefaultHeightLayer[_tile];
+                        } else {
+                            _defaultHeight
+                                = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                                      DAT_BuildingsState::ptr)(_buildingID_2)
+                                + (uint)DAT_TileMapState::instance.HeightLayer[_tile];
                         }
                     } else {
                         _defaultHeight = (uint)DAT_TileMapState::instance.HeightLayer[_tile];
@@ -220,27 +217,27 @@ namespace Map {
                                     DAT_TileMapState::instance.DAT_SomeY
                                         = (int)
                                               DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_tile];
-                                    _candidateTile = 0;
-                                    _pDirectionRow = DAT_TileMapState::instance.directionTranslationMatrix
-                                        + DAT_TileMapState::instance.DAT_SomeY;
-                                    _directionStep = DAT_TroopValueState::instance.attackInfo.lord3;
-                                    do {
-                                        int _neighbourTile = (*_pDirectionRow)[0] + _tile;
+                                    for (int direction = 0;
+                                        direction < countof(DAT_TileMapState::instance.directionTranslationMatrix[0]);
+                                        ++direction) {
+                                        int _neighbourTile
+                                            = DAT_TileMapState::instance
+                                                  .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
+                                                                             [direction]
+                                            + _tile;
                                         if (DAT_TileMapState::instance.PathConnectionLayer[_neighbourTile] != 0) {
-                                            if (1000 <= _directionStep) {
+                                            if (1000 <= DAT_TroopValueState::instance.attackInfo.lord3) {
                                                 break;
                                             }
-                                            DAT_TroopValueState::instance.attackInfo.lordValuesArray[_directionStep]
+                                            DAT_TroopValueState::instance.attackInfo
+                                                .lordValuesArray[DAT_TroopValueState::instance.attackInfo.lord3]
                                                 .tile = _tile;
                                             DAT_TroopValueState::instance.attackInfo
                                                 .lordValuesArray[DAT_TroopValueState::instance.attackInfo.lord3]
                                                 .tile2 = _neighbourTile;
-                                            _directionStep = DAT_TroopValueState::instance.attackInfo.lord3 + 1;
-                                            DAT_TroopValueState::instance.attackInfo.lord3 = _directionStep;
+                                            DAT_TroopValueState::instance.attackInfo.lord3++;
                                         }
-                                        _candidateTile++;
-                                        _pDirectionRow = (int (*)[8])(*_pDirectionRow + 1);
-                                    } while (_candidateTile < 8);
+                                    }
                                 }
                             }
                         }
@@ -254,7 +251,7 @@ namespace Map {
                             if ((_logic & LogicHelpers::L_MOAT)
                                 && 0 < DAT_TileMapState::instance
                                         .SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]) {
-                                _tileDefaultHeight = DAT_TileMapState::instance.DefaultHeightLayer[_tile];
+                                _defaultHeight = DAT_TileMapState::instance.DefaultHeightLayer[_tile];
                                 _pValueCount = &DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moat1;
                                 *_pValueCount = (int)((undefined*)(*_pValueCount + 1));
                                 _pPathConnectionBase = (undefined*)(DAT_TileMapState::instance.ptr_SpecialAreasArray);
@@ -291,9 +288,9 @@ namespace Map {
                                             && (_totalHeight
                                                 = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
                                                     DAT_TileMapState::ptr)(_candidateTile),
-                                                _someY = DAT_TileMapState::instance.DAT_SomeY,
-                                                _tileDefaultHeight <= (int)(_totalHeight + 16)
-                                                    && (_tileDefaultHeight >= (int)(_totalHeight - 16)))) {
+                                                (int)_defaultHeight <= (int)(_totalHeight + 16)
+                                                    && ((int)_defaultHeight >= (int)(_totalHeight - 16)))) {
+                                            _someY = DAT_TileMapState::instance.DAT_SomeY;
                                             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                                 .moatValuesArray[DAT_TroopValueState::instance.attackInfo
                                                         .playerInfo[playerID - 1]
@@ -561,7 +558,7 @@ namespace Map {
                             }
                         }
                     } else {
-                        _totalHeight = (uint)DAT_TileMapState::instance.DefaultHeightLayer[_tile];
+                        _defaultHeight = (uint)DAT_TileMapState::instance.DefaultHeightLayer[_tile];
                         if (DAT_BuildingDefinedData::instance.IsGateOrTowerArray
                                 [DAT_BuildingsState::instance.buildings[(short)_buildingID].buildingType]) {
                             if (0
@@ -602,8 +599,8 @@ namespace Map {
                                             || (_neighbourTotalHeight
                                                 = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
                                                     DAT_TileMapState::ptr)(_candidateTile),
-                                                (int)_totalHeight > (int)(_neighbourTotalHeight + 16)
-                                                    || ((int)_totalHeight < (int)(_neighbourTotalHeight - 16)))) {
+                                                (int)_defaultHeight > (int)(_neighbourTotalHeight + 16)
+                                                    || ((int)_defaultHeight < (int)(_neighbourTotalHeight - 16)))) {
                                             continue;
                                         }
                                         DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
@@ -676,8 +673,8 @@ namespace Map {
                                                     .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
                                                                                [_directionStep]
                                                 + _tile);
-                                            if ((int)_totalHeight <= (int)(_heightTown + 16)
-                                                && (int)_totalHeight >= (int)(_heightTown - 16)) {
+                                            if ((int)_defaultHeight <= (int)(_heightTown + 16)
+                                                && (int)_defaultHeight >= (int)(_heightTown - 16)) {
                                                 DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                                     .townValuesArray[DAT_TroopValueState::instance.attackInfo
                                                             .playerInfo[playerID - 1]
