@@ -35,9 +35,10 @@ namespace Map {
         }
         DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayOffsetY = 45
             - DAT_GMImageHeaders::instance
-                    .imh[GMFirstPictureIndex::instance
-                             [DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayGmID]
-                        + DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayGmPictureIndex
+                    .imh[GMFirstPictureIndex::instance[static_cast<short>(
+                             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayGmID)]
+                        + static_cast<short>(
+                            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayGmPictureIndex)
                         - 1]
                     .height
                 / 2;
