@@ -25,16 +25,16 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0054A7B0
         dword UnitsState::findNearestEnemyAndHeadTowardsIt(int unitID)
         {
-            int _microY = this->units[unitID].microYPosition;
-            int _microX = this->units[unitID].microXPosition;
             int _playerID = this->units[unitID].owner;
-            dword _area = DAT_TileMapState::instance.PathConnectionLayer[this->units[unitID].tile];
-            this->unitDistanceComputationResultUnk = 100000;
             int _minDistance = 100000;
+            int _microX = this->units[unitID].microXPosition;
+            int _microY = this->units[unitID].microYPosition;
             int _chosenRawDistance = 0;
             int _bestScore = 100000;
             int _foundEnemyID = 0;
             int _visionDivisor = 1;
+            dword _area = DAT_TileMapState::instance.PathConnectionLayer[this->units[unitID].tile];
+            this->unitDistanceComputationResultUnk = 100000;
             BOOLEnum _skipStanceSearch = FALSE;
             int _stanceBasedRange = 0;
             int _isRallying = 0;
@@ -178,7 +178,6 @@ namespace Map {
                         _score = _savedDistanceY;
                     }
                 }
-                int _rawDistance = _score;
                 if (_score > _stanceBasedRange) {
                     continue;
                 }
@@ -186,6 +185,7 @@ namespace Map {
                     != DAT_GameState::instance.mapAndTime.playerEnemenyUnitUIDShortList[_playerID][_enemyIndex]) {
                     continue;
                 }
+                int _rawDistance = _score;
                 _score += DAT_UnitPropertiesDefinedData::instance
                               .UnitVisionBonus[(this->units[unitID].fixedRng + _enemyUnitID) % 10]
                     / _visionDivisor;
@@ -278,17 +278,19 @@ namespace Map {
                     int _approachY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_approachTile];
                     int _approachX
                         = _approachTile - DAT_ViewportRenderState::instance.translationMatrix[_approachY].addXgetTile;
+                    _approachX <<= 3;
+                    _approachY <<= 3;
                     int _approachDistanceX;
-                    if (_microX > _approachX * 8) {
-                        _approachDistanceX = _microX - _approachX * 8;
+                    if (_microX > _approachX) {
+                        _approachDistanceX = _microX - _approachX;
                     } else {
-                        _approachDistanceX = _approachX * 8 - _microX;
+                        _approachDistanceX = _approachX - _microX;
                     }
                     int _approachDistance;
-                    if (_microY > _approachY * 8) {
-                        _approachDistance = _microY - _approachY * 8;
+                    if (_microY > _approachY) {
+                        _approachDistance = _microY - _approachY;
                     } else {
-                        _approachDistance = _approachY * 8 - _microY;
+                        _approachDistance = _approachY - _microY;
                     }
                     if (_approachDistanceX >= _approachDistance) {
                         _approachDistance = _approachDistanceX;
@@ -305,54 +307,47 @@ namespace Map {
                 }
             }
             BOOLEnum _restoreSavedDestination = FALSE;
-            if (_stanceBasedRange != 0) {
-                if (this->units[unitID].lookForEnemy >= 0) {
-                    if (!_skipStanceSearch) {
-                        if (_foundEnemyID != 0
-                            && MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
-                                                     calculateCanPlayerUnitsNavigateToAreaFromArea,
-                                   DAT_PathFindingState::ptr)(this->units[unitID].owner, (short)_area,
-                                   DAT_TileMapState::instance.PathConnectionLayer[this->units[_foundEnemyID].tile],
-                                   this->units[unitID].unitCanClimb)
-                                != 0) {
-                            this->units[unitID].animationCycleNumber = 0;
-                            this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
-                            if (this->units[unitID]._someX_2 == 0) {
-                                this->units[unitID]._someX_2 = this->units[unitID].destinationX_2Unk;
-                                this->units[unitID]._someY_2 = this->units[unitID].destinationY_2Unk;
-                            }
-                            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::findNearestValidDigTileNearTarget,
-                                DAT_TileMapState::ptr)(this->units[unitID].x, this->units[unitID].y,
-                                this->units[_foundEnemyID].x, this->units[_foundEnemyID].y);
-                            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, this)(unitID,
-                                DAT_TileMapState::instance.destinationNearTargetX,
-                                DAT_TileMapState::instance.destinationNearTargetY, 0);
-                            int _lookAhead = -30 - _chosenRawDistance;
-                            this->units[unitID].moveDelay = 0;
-                            if (_lookAhead >= -50) {
-                                _lookAhead = -50;
-                            }
-                            this->units[unitID].lookForEnemy = _lookAhead;
-                            if (this->units[unitID].movementType_OR_targetUnitID != _foundEnemyID) {
-                                this->units[unitID].movementType_OR_targetUnitID = _foundEnemyID;
-                                ++DAT_UnitsState::instance.units[_foundEnemyID].huntedBy;
-                            }
-                        } else {
-                            this->units[unitID].lookForEnemy = -8;
-                            this->units[unitID].movementType_OR_targetUnitID = 0;
-                            _restoreSavedDestination = TRUE;
+            if (_stanceBasedRange == 0 || this->units[unitID].lookForEnemy >= 0) {
+                if (_stanceBasedRange != 0 && !_skipStanceSearch) {
+                    if (_foundEnemyID != 0
+                        && MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
+                                                 calculateCanPlayerUnitsNavigateToAreaFromArea,
+                               DAT_PathFindingState::ptr)(this->units[unitID].owner, _area,
+                               DAT_TileMapState::instance.PathConnectionLayer[this->units[_foundEnemyID].tile],
+                               this->units[unitID].unitCanClimb)
+                            != 0) {
+                        this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
+                        this->units[unitID].animationCycleNumber = 0;
+                        if (this->units[unitID]._someX_2 == 0) {
+                            this->units[unitID]._someX_2 = this->units[unitID].destinationX_2Unk;
+                            this->units[unitID]._someY_2 = this->units[unitID].destinationY_2Unk;
                         }
-                    } else if (this->units[unitID].lookForEnemy == 0) {
+                        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::findNearestValidDigTileNearTarget,
+                            DAT_TileMapState::ptr)(this->units[unitID].x, this->units[unitID].y,
+                            this->units[_foundEnemyID].x, this->units[_foundEnemyID].y);
+                        MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, this)(unitID,
+                            DAT_TileMapState::instance.destinationNearTargetX,
+                            DAT_TileMapState::instance.destinationNearTargetY, 0);
+                        int _lookAhead = -30 - _chosenRawDistance;
+                        this->units[unitID].moveDelay = 0;
+                        if (_lookAhead >= -50) {
+                            _lookAhead = -50;
+                        }
+                        this->units[unitID].lookForEnemy = _lookAhead;
+                        if (this->units[unitID].movementType_OR_targetUnitID != _foundEnemyID) {
+                            this->units[unitID].movementType_OR_targetUnitID = _foundEnemyID;
+                            ++DAT_UnitsState::instance.units[_foundEnemyID].huntedBy;
+                        }
+                    } else {
+                        this->units[unitID].lookForEnemy = -8;
                         this->units[unitID].movementType_OR_targetUnitID = 0;
-                        if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
-                            _restoreSavedDestination = TRUE;
-                        }
+                        _restoreSavedDestination = TRUE;
                     }
-                }
-            } else if (this->units[unitID].lookForEnemy == 0) {
-                this->units[unitID].movementType_OR_targetUnitID = 0;
-                if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
-                    _restoreSavedDestination = TRUE;
+                } else if (this->units[unitID].lookForEnemy == 0) {
+                    this->units[unitID].movementType_OR_targetUnitID = 0;
+                    if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
+                        _restoreSavedDestination = TRUE;
+                    }
                 }
             }
             if (_restoreSavedDestination && this->units[unitID]._someX_2 != 0) {

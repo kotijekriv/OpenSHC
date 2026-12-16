@@ -61413,7 +61413,7 @@ SHC_3BB0A8C1_0x00549C70 | 100.0% | Reimplemented (counted: only the address labe
 
 SHC_3BB0A8C1_0x0054A770 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0054A7B0 | 78.2% | Asm differs: separate Y-distance local in the stance block; the rest is register allocation after the enemy loop
+SHC_3BB0A8C1_0x0054A7B0 | 97.1% | Asm differs: behind the navigation call the original keeps the enemy unit's pointer in ebx and the address of the unit's target id in esi; ours indexes both (with this->units for huntedBy the pointer is there, but the scratch registers of the three calls rotate)
 
 SHC_3BB0A8C1_0x0054AA40 | 0.0% | Pending
 
