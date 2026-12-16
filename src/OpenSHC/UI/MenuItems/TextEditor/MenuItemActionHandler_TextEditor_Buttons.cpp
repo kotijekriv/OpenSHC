@@ -18,6 +18,14 @@ namespace UI {
 
         using OpenSHC::Text::Enums::HelpTextToken;
 
+        // case 4 copies the section name through these two (two plain strcpy calls there lose the match)
+        inline static void setHelpFileTitle(char const* name)
+        {
+            strcpy(DAT_ResourceManager::instance.strFileTitle, name);
+        }
+
+        inline static void setHelpFileName(char const* name) { strcpy(DAT_ResourceManager::instance.strFile, name); }
+
         // FUNCTION: STRONGHOLDCRUSADER 0x00462340
         void TextEditor::MenuItemActionHandler_TextEditor_Buttons(int buttonID, ...)
         {
@@ -105,11 +113,9 @@ namespace UI {
                 break;
             case 4:
                 if (DAT_TextEditorState::instance.customHelpTextLength != 0) {
-                    strcpy(DAT_ResourceManager::instance.strFileTitle,
-                        DAT_UserHelpDefinedData::instance
+                    setHelpFileTitle(DAT_UserHelpDefinedData::instance
                             .HelpSections[DAT_TextEditorState::instance.currentHelpSectionID]);
-                    strcpy(DAT_ResourceManager::instance.strFile,
-                        DAT_UserHelpDefinedData::instance
+                    setHelpFileName(DAT_UserHelpDefinedData::instance
                             .HelpSections[DAT_TextEditorState::instance.currentHelpSectionID]);
                     if (MACRO_CALL_MEMBER(
                             OpenSHC::IO::ResourceManager_Func::showSaveHelpFileDialog, DAT_ResourceManager::ptr)()) {
@@ -512,8 +518,8 @@ namespace UI {
                 }
                 case OpenSHC::Text::Enums::HTT_COLOUR:
                 case OpenSHC::Text::Enums::HTT_LINKCOLOUR: {
-                    int const hotspot = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     WCHAR* const text = DAT_TextEditorState::instance.DAT_PointerToTemporaryTextMemory;
+                    int const hotspot = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     text[hotspot + 1]
                         = (WCHAR)MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::getPrevHelpColorEntryIndex,
                             DAT_TextEditorState::ptr)(text[hotspot + 1]);
@@ -550,8 +556,8 @@ namespace UI {
                 }
                 case OpenSHC::Text::Enums::HTT_COLOUR:
                 case OpenSHC::Text::Enums::HTT_LINKCOLOUR: {
-                    int const hotspot = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     WCHAR* const text = DAT_TextEditorState::instance.DAT_PointerToTemporaryTextMemory;
+                    int const hotspot = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     text[hotspot + 1]
                         = (WCHAR)MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::getNextHelpColorEntryIndex,
                             DAT_TextEditorState::ptr)(text[hotspot + 1]);
