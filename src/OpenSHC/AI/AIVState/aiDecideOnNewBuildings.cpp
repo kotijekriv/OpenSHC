@@ -13,17 +13,17 @@ namespace AI {
     {
         int const aivID = DAT_GameState::instance.playerDataArray[playerID].aivID;
         BOOLEnum isPausing = FALSE;
+        int stepIncrement = 1;
 
         if (aivID <= 0) {
             return;
         }
 
-        int stepIncrement = 1;
-
         if (DAT_GameState::instance.playerDataArray[playerID].resourceRebuildDelay != 0) {
             ++DAT_GameState::instance.playerDataArray[playerID].resourceRebuildDelay;
-            if (DAT_GameState::instance.playerDataArray[playerID].resourceRebuildDelay
-                < MACRO_CALL_MEMBER(AICState_Func::getResourceRebuildDelay, DAT_AICState::ptr)(playerID)) {
+            int const rebuildDelay
+                = MACRO_CALL_MEMBER(AICState_Func::getResourceRebuildDelay, DAT_AICState::ptr)(playerID);
+            if (DAT_GameState::instance.playerDataArray[playerID].resourceRebuildDelay < rebuildDelay) {
                 return;
             }
             DAT_GameState::instance.playerDataArray[playerID].resourceRebuildDelay = 0;
