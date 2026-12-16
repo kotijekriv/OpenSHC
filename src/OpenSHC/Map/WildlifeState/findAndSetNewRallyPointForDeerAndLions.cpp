@@ -131,12 +131,13 @@ namespace Map {
             cellX += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.xOffset;
             cellY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.yOffset;
             this->grid[cellX][cellY].field_0x3c = 1;
-            uint const tileX = cellX * 10 + 5;
+            // y first, and the call computes both again: with tileX and tileY passed on, tileY moves behind the test
             uint const tileY = cellY * 10 + 5;
+            uint const tileX = cellX * 10 + 5;
             if (tileX <= 399 && tileY <= 399
                 && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * 400 + tileX] != '\0') {
                 MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::pathFindingDeerAndLionsUnk,
-                    DAT_PathFindingState::ptr)(areaID, tileX, tileY);
+                    DAT_PathFindingState::ptr)(areaID, cellX * 10 + 5, cellY * 10 + 5);
                 DAT_TribesState::instance.tribes[tribeID]
                     .rallyPointArray[DAT_TribesState::instance.tribes[tribeID].rallyPointCount][0]
                     = (short)DAT_PathFindingState::instance.climbX;
