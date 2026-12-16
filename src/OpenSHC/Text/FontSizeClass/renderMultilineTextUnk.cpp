@@ -12,30 +12,22 @@ namespace Text {
         int _textLength = strlen(text);
         int _widthOfWholeText = MACRO_CALL_MEMBER(FontSizeClass_Func::getWidthOfText, this)(text, _textLength);
 
-        int _runXPos = xPos;
-        int _runYPos = yPos;
-
         int maxXPosition = xPos + maxWidth;
-
-        int finalTextWidth = 0;
+        int _runYPos = yPos;
         int _nextWordCutStartIndex = 0;
         int writtenWords = 0;
+        int finalTextWidth = 0;
         BOOLEnum stopRenderingUnk = FALSE;
-        int _wordWidth = 0;
-
+        int _runXPos = xPos;
         int singleLineHeight = (this->lineHeight_0x14 * 38) >> 5;
-        int yLineOffset = singleLineHeight;
         int whiteSpaceWidth = this->whiteSpaceWidth_0x1c;
-
-        int alternateLineHeight = DAT_TextManagerObject::instance.field_0x34;
-        if (alternateLineHeight) {
-            singleLineHeight = alternateLineHeight;
+        int yLineOffset = singleLineHeight;
+        if (DAT_TextManagerObject::instance.field_0x34) {
+            singleLineHeight = DAT_TextManagerObject::instance.field_0x34;
         }
-
         if (DAT_TextManagerObject::instance.field_0x30) {
             whiteSpaceWidth = 0;
         }
-
         DAT_TextManagerObject::instance.field_0x4 = 0;
         if (_textLength <= 0) {
             return 0;
