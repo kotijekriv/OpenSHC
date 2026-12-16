@@ -289,16 +289,16 @@ namespace Text {
                         wideTextBuffer, u__FONT__d__005a5454, this->DAT_PointerToTemporaryTextMemory[textMemIndex]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
-                    break;
-                }
-                int fontSize = this->DAT_PointerToTemporaryTextMemory[textMemIndex];
-                if (fontSize < 15) {
-                    fontSize += 5;
-                }
-                textMemIndex += 2;
-                currentFontClass = &DAT_TextManagerObject::instance.fontSizeClassArray[fontSize];
-                if (currentFontClass->lineHeight_0x14 > currentFontLineHeight || !lineHasGlyphsUnk) {
-                    currentFontLineHeight = currentFontClass->lineHeight_0x14;
+                } else {
+                    int fontSize = this->DAT_PointerToTemporaryTextMemory[textMemIndex];
+                    if (fontSize < 15) {
+                        fontSize += 5;
+                    }
+                    textMemIndex += 2;
+                    currentFontClass = &DAT_TextManagerObject::instance.fontSizeClassArray[fontSize];
+                    if (currentFontClass->lineHeight_0x14 > currentFontLineHeight || !lineHasGlyphsUnk) {
+                        currentFontLineHeight = currentFontClass->lineHeight_0x14;
+                    }
                 }
                 break;
             }

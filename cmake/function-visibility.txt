@@ -1798,3 +1798,7 @@ OpenSHC::Map::TileMapState::placeTree
     OpenSHC::Map::TileMapState::getTileForBrush
 OpenSHC::UI::Actions::LaunchSkirmishGame
     OpenSHC::Synchrony::GetPlayerPosition
+# 0x0045FDC0 keeps textMemIndex in ebx across its PrintToDestination calls, which it only does when it has seen the
+# body of the function it passes the index's address to (0x0045D3C0, earlier in the same file by address).
+OpenSHC::Text::TextEditorState::processHelpRichTextTokens
+    OpenSHC::Text::TextEditorState::getWideCharOrWideCharPointer
