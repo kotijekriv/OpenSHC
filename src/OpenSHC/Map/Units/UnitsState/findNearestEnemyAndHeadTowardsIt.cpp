@@ -309,36 +309,41 @@ namespace Map {
             BOOLEnum _restoreSavedDestination = FALSE;
             if (_stanceBasedRange == 0 || this->units[unitID].lookForEnemy >= 0) {
                 if (_stanceBasedRange != 0 && !_skipStanceSearch) {
-                    if (_foundEnemyID != 0
-                        && MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
-                                                 calculateCanPlayerUnitsNavigateToAreaFromArea,
-                               DAT_PathFindingState::ptr)(this->units[unitID].owner, _area,
-                               DAT_TileMapState::instance.PathConnectionLayer[this->units[_foundEnemyID].tile],
-                               this->units[unitID].unitCanClimb)
+                    BOOLEnum _headsForEnemy = FALSE;
+                    if (_foundEnemyID != 0) {
+                        dword _enemyArea
+                            = DAT_TileMapState::instance.PathConnectionLayer[this->units[_foundEnemyID].tile];
+                        if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
+                                                  calculateCanPlayerUnitsNavigateToAreaFromArea,
+                                DAT_PathFindingState::ptr)(
+                                this->units[unitID].owner, _area, _enemyArea, this->units[unitID].unitCanClimb)
                             != 0) {
-                        this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
-                        this->units[unitID].animationCycleNumber = 0;
-                        if (this->units[unitID]._someX_2 == 0) {
-                            this->units[unitID]._someX_2 = this->units[unitID].destinationX_2Unk;
-                            this->units[unitID]._someY_2 = this->units[unitID].destinationY_2Unk;
+                            _headsForEnemy = TRUE;
+                            this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
+                            this->units[unitID].animationCycleNumber = 0;
+                            if (this->units[unitID]._someX_2 == 0) {
+                                this->units[unitID]._someX_2 = this->units[unitID].destinationX_2Unk;
+                                this->units[unitID]._someY_2 = this->units[unitID].destinationY_2Unk;
+                            }
+                            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::findNearestValidDigTileNearTarget,
+                                DAT_TileMapState::ptr)(this->units[unitID].x, this->units[unitID].y,
+                                this->units[_foundEnemyID].x, this->units[_foundEnemyID].y);
+                            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, this)(unitID,
+                                DAT_TileMapState::instance.destinationNearTargetX,
+                                DAT_TileMapState::instance.destinationNearTargetY, 0);
+                            int _lookAhead = -30 - _chosenRawDistance;
+                            this->units[unitID].moveDelay = 0;
+                            if (_lookAhead >= -50) {
+                                _lookAhead = -50;
+                            }
+                            this->units[unitID].lookForEnemy = _lookAhead;
+                            if (this->units[unitID].movementType_OR_targetUnitID != _foundEnemyID) {
+                                this->units[unitID].movementType_OR_targetUnitID = _foundEnemyID;
+                                ++this->units[_foundEnemyID].huntedBy;
+                            }
                         }
-                        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::findNearestValidDigTileNearTarget,
-                            DAT_TileMapState::ptr)(this->units[unitID].x, this->units[unitID].y,
-                            this->units[_foundEnemyID].x, this->units[_foundEnemyID].y);
-                        MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, this)(unitID,
-                            DAT_TileMapState::instance.destinationNearTargetX,
-                            DAT_TileMapState::instance.destinationNearTargetY, 0);
-                        int _lookAhead = -30 - _chosenRawDistance;
-                        this->units[unitID].moveDelay = 0;
-                        if (_lookAhead >= -50) {
-                            _lookAhead = -50;
-                        }
-                        this->units[unitID].lookForEnemy = _lookAhead;
-                        if (this->units[unitID].movementType_OR_targetUnitID != _foundEnemyID) {
-                            this->units[unitID].movementType_OR_targetUnitID = _foundEnemyID;
-                            ++DAT_UnitsState::instance.units[_foundEnemyID].huntedBy;
-                        }
-                    } else {
+                    }
+                    if (!_headsForEnemy) {
                         this->units[unitID].lookForEnemy = -8;
                         this->units[unitID].movementType_OR_targetUnitID = 0;
                         _restoreSavedDestination = TRUE;
