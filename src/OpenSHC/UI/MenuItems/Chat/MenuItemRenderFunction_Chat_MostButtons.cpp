@@ -102,9 +102,10 @@ namespace UI {
                 } else {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                         AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    int const textX = DAT_ButtonX::instance + DAT_ButtonW::instance / 2;
-                    int const textY = DAT_ButtonY::instance + 7;
+                    // each state works out the label's position itself and differs only in the colour
                     if (!DAT_ButtonCurrentlyInteracting::instance) {
+                        int const textX = DAT_ButtonX::instance + DAT_ButtonW::instance / 2;
+                        int const textY = DAT_ButtonY::instance + 7;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -112,6 +113,8 @@ namespace UI {
                             textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE,
                             0);
                     } else {
+                        int const textX = DAT_ButtonX::instance + DAT_ButtonW::instance / 2;
+                        int const textY = DAT_ButtonY::instance + 7;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
