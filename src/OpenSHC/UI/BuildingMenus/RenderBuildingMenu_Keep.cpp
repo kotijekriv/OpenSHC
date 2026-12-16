@@ -169,11 +169,11 @@ namespace UI {
                 0, 18, TRUE, 0);
             int const bribeY = DAT_MenuHandlerState::instance.y + 483;
             int const bribeX = DAT_MenuHandlerState::instance.x + 330;
-            int const bribe = MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::getNumberToDisplayBribeIncome,
+            int const bribe = -MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::getNumberToDisplayBribeIncome,
                 DAT_GameState::ptr)(playerID, DAT_GameState::instance.playerDataArray[playerID].taxesSliderUI,
                 DAT_GameState::instance.playerDataArray[playerID].currentPopulation);
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                -bribe, bribeX, bribeY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+                bribe, bribeX, bribeY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 124,
                 DAT_TextManagerObject::instance.currentXOffset_0x0 + 340 + DAT_MenuHandlerState::instance.x,
@@ -182,14 +182,12 @@ namespace UI {
         // the popularity effect, moved right when the rate's name is wider than 190 pixels
         int textFontSize = 18;
         int overhang = 0;
-        int const rateWidth
-            = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_KEEP,
-                    DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .taxesSliderUI
-                        + 7),
-                textFontSize);
+        int const rate = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                             .taxesSliderUI;
+        int const rateWidth = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth,
+            DAT_TextManagerObject::ptr)(MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_KEEP, rate + 7),
+            textFontSize);
         if (rateWidth > 190) {
             overhang = rateWidth - 190;
         }

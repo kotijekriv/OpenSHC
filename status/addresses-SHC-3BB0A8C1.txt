@@ -13407,7 +13407,7 @@ SHC_3BB0A8C1_0x0043A8E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0043A960 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0043A9F0 | 95.5% | Register allocation: one fewer round-robin temp before the non-quarry text block (RegAssign cursor), lea ecx scheduled after push edx
+SHC_3BB0A8C1_0x0043A9F0 | 97.9% | non-door title arm: the original loads y into eax and x into edx (title index in ecx), ours y into edx and x into eax; the arm is one byte longer (add edx, 0x1d3 against the short add eax form), so the branches over it are off by one
 
 SHC_3BB0A8C1_0x0043AF40 | 100.0% | Reimplemented
 
