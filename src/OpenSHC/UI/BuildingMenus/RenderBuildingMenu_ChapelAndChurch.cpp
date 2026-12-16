@@ -108,7 +108,7 @@ namespace UI {
         if (DAT_GameState::instance.mapAndTime.month != INT_0061824c::instance) {
             INT_0061824c::instance = DAT_GameState::instance.mapAndTime.month;
             DAT_00b9843c::instance = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::chooseHusbandAndWife,
-                DAT_UnitsState::ptr)((int*)DAT_HusbandID::ptr, (int*)DAT_WifeID::ptr);
+                DAT_UnitsState::ptr)((int*)&DAT_HusbandID::instance, (int*)&DAT_WifeID::instance);
             if (DAT_00b9843c::instance == 0) {
                 int blendStrength = 0;
                 BOOLEnum keepOffsetX = FALSE;
@@ -189,15 +189,18 @@ namespace UI {
                 }
                 // the couple's portraits and names
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                DAT_CurrentlyRenderedSpriteID::instance = MACRO_CALL_MEMBER(
+                // each sprite ID waits in a local: the original stores the owner first
+                int const husbandGm = MACRO_CALL_MEMBER(
                     OpenSHC::Map::Units::UnitsState_Func::getPeasantGmID, DAT_UnitsState::ptr)(DAT_HusbandID::instance);
                 DAT_RenderedUnitOwner::instance = 0;
+                DAT_CurrentlyRenderedSpriteID::instance = husbandGm;
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_CurrentlyRenderedSpriteID::instance,
                     3, DAT_MenuHandlerState::instance.x + 130, DAT_MenuHandlerState::instance.y + 452);
-                DAT_CurrentlyRenderedSpriteID::instance = MACRO_CALL_MEMBER(
+                int const wifeGm = MACRO_CALL_MEMBER(
                     OpenSHC::Map::Units::UnitsState_Func::getPeasantGmID, DAT_UnitsState::ptr)(DAT_WifeID::instance);
                 DAT_RenderedUnitOwner::instance = 0;
+                DAT_CurrentlyRenderedSpriteID::instance = wifeGm;
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_CurrentlyRenderedSpriteID::instance,
                     3, DAT_MenuHandlerState::instance.x + 145, DAT_MenuHandlerState::instance.y + 477);
