@@ -76,13 +76,13 @@ namespace UI {
                         if (MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::countPlayersInSameTeam,
                                 DAT_GameSynchronyState::ptr)(player)
                             > 1) {
-                            // a small bar in the colour of every player of the team
-                            int offsetX = 0;
+                            // a small bar in the colour of every player of the team, 7 pixels apart
+                            int barCount = 0;
                             for (int teammate = 1; teammate < countof(DAT_GameState::instance.mapAndTime.playerTeams);
                                 ++teammate) {
                                 if (DAT_GameState::instance.mapAndTime.playerTeams[teammate]
                                     == DAT_GameState::instance.mapAndTime.playerTeams[player]) {
-                                    int const left = DAT_ButtonX::instance + offsetX;
+                                    int const left = DAT_ButtonX::instance + barCount * 7;
                                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                                         DAT_PencilRenderCore::ptr)(left + 4, DAT_ButtonY::instance + 4, left + 12,
                                         DAT_ButtonY::instance + 6,
@@ -91,7 +91,7 @@ namespace UI {
                                             DAT_TextureRenderCoreObject::ptr)(DAT_RenderingDefinedData::instance
                                                 .ColorArray[DAT_BlendingDefinedData::instance
                                                         .PlayerSlotUnitColor[teammate]]));
-                                    offsetX += 7;
+                                    ++barCount;
                                 }
                             }
                         }
