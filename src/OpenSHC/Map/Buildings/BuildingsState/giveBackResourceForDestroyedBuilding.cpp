@@ -22,8 +22,9 @@ namespace Map {
             // from the pitch call on (with one shared tail our compiler cross-jumps from the stone call). In the
             // building branch the type is read from the field at every use: the compiler keeps one value for the
             // five cost rows and reads the field again through its kept address for the siege call, as the original
-            // does. What still differs there is the allocation: the original holds that address in ecx and spills
-            // the iron and pitch shares, we spill the address and hold the wood share in ecx.
+            // does. The five shares are declared in the cost row's order, which is the order the original computes
+            // them in. What still differs there is the allocation: the original holds that address in ecx and
+            // spills the iron and pitch shares.
             if (returnPercentage == 0) {
                 return;
             }
@@ -138,6 +139,10 @@ namespace Map {
                                      .buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
                                      .requiredWood
                     * percentage / 100;
+                int const stone = DAT_BuildingsState::instance
+                                      .buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
+                                      .requiredStone_0x4
+                    * percentage / 100;
                 int const iron = DAT_BuildingsState::instance
                                      .buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
                                      .requiredIron_0x8
@@ -145,10 +150,6 @@ namespace Map {
                 int const pitch = DAT_BuildingsState::instance
                                       .buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
                                       .requiredPitch_0xc
-                    * percentage / 100;
-                int const stone = DAT_BuildingsState::instance
-                                      .buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
-                                      .requiredStone_0x4
                     * percentage / 100;
                 int const gold = DAT_BuildingsState::instance
                                      .buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
