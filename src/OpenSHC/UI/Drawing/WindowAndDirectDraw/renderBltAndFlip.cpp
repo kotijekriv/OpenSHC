@@ -112,14 +112,14 @@ namespace UI {
                     this->mbr_0xcc++;
                     int const resolutionY = DAT_WindowAndDirectDraw::instance.resolutionY;
                     int const resolutionX = DAT_WindowAndDirectDraw::instance.resolutionX;
+                    sourceRect.left = 0;
                     sourceRect.top = resolutionY - 128;
+                    sourceRect.right = resolutionX;
                     sourceRect.bottom = resolutionY;
                     destinationRect.left = this->clientOnScreenCoords.left;
-                    destinationRect.right = this->clientOnScreenCoords.left + resolutionX;
+                    destinationRect.top = resolutionY + this->clientOnScreenCoords.top - 128;
+                    destinationRect.right = sourceRect.right + this->clientOnScreenCoords.left;
                     destinationRect.bottom = resolutionY + this->clientOnScreenCoords.top;
-                    sourceRect.right = resolutionX;
-                    destinationRect.top = destinationRect.bottom - 128;
-                    sourceRect.left = 0;
                     MACRO_CALL_MEMBER(
                         OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
                         &destinationRect, &sourceRect);
@@ -162,14 +162,14 @@ namespace UI {
                     this->mbr_0xcc++;
                     int const resolutionY = DAT_WindowAndDirectDraw::instance.resolutionY;
                     int const resolutionX = DAT_WindowAndDirectDraw::instance.resolutionX;
+                    sourceRect.left = 0;
                     sourceRect.top = resolutionY - 128;
+                    sourceRect.right = resolutionX;
                     sourceRect.bottom = resolutionY;
                     destinationRect.left = this->clientOnScreenCoords.left;
-                    destinationRect.right = this->clientOnScreenCoords.left + resolutionX;
+                    destinationRect.top = resolutionY + this->clientOnScreenCoords.top - 128;
+                    destinationRect.right = sourceRect.right + this->clientOnScreenCoords.left;
                     destinationRect.bottom = resolutionY + this->clientOnScreenCoords.top;
-                    sourceRect.right = resolutionX;
-                    destinationRect.top = destinationRect.bottom - 128;
-                    sourceRect.left = 0;
                     MACRO_CALL_MEMBER(
                         OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
                         &destinationRect, &sourceRect);
