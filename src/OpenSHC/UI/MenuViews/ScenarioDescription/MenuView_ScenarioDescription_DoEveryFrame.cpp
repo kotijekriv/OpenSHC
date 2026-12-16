@@ -78,14 +78,14 @@ namespace UI {
                     DAT_MissionDefinedData::instance.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
             }
             if (INT_00ed27bc::instance == 1) {
+                int const y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 50;
+                int const x = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30;
                 DAT_TextManagerObject::instance.field_0x24 = 1;
                 // "Briefing"
                 MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                         DE::SHCDE::TEXT_MISSION_BUTTONS, 6),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 50, Text::TTA_LEFT,
-                    Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
+                    x, y, Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 textOffset = 40;
             } else {
                 if (DAT_00ed2798::instance == UI::Enums::SDP_BRIEFING) {
@@ -138,10 +138,10 @@ namespace UI {
                             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(DE::SHCDE::GM_INTERFACE_ICONS3, 20,
                                 DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 40, y - 2);
-                            int const textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 65;
                             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                                 = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                             if (DAT_GameState::instance.mapAndTime.hintRevealed[i] == 0) {
+                                int const textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 65;
                                 // "Click to reveal a hint"
                                 MACRO_CALL_MEMBER(
                                     Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
@@ -155,9 +155,10 @@ namespace UI {
                                 }
                                 break;
                             }
-                            MACRO_CALL_MEMBER(
-                                Text::TextManager_Func::renderMultilineText2Unk, DAT_TextManagerObject::ptr)(
-                                hintSection, i + 2, textX, y, 695, Rendering::Colors::COL_C2F0EB, 18);
+                            MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText2Unk,
+                                DAT_TextManagerObject::ptr)(hintSection, i + 2,
+                                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 65, y, 695,
+                                Rendering::Colors::COL_C2F0EB, 18);
                             y += DAT_TextManagerObject::instance.field_0x4;
                         }
                     }

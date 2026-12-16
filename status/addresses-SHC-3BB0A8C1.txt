@@ -36267,7 +36267,7 @@ SHC_3BB0A8C1_0x004DD100 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD300 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DD350 | 88.6% | same instructions as the original; the inline briefing x/y loads are round-robin temps, so scratch registers from the objectives offset (edx vs ecx) to the final render are one step off
+SHC_3BB0A8C1_0x004DD350 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD750 | 100.0% | Reimplemented
 
