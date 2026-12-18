@@ -494,36 +494,37 @@ namespace Map {
                                     && (_directionStep < DAT_TroopValueState::instance.attackInfo.scaleZone)) {
                                     DAT_TroopValueState::instance.attackInfo.scaleZone = _directionStep;
                                 }
-                                _directionStep = 0;
-                                // a do loop: as a for it compiles differently (81.2% -> 76.6%)
-                                do {
-                                    _candidateTile = MACRO_CALL_MEMBER(
-                                        Map::Navigation::PathFindingState_Func::
-                                            calculateCanPlayerUnitsNavigateToAreaFromArea,
-                                        DAT_PathFindingState::ptr)(playerID,
-                                        (dword)((int)(DAT_TroopValueState::instance.attackInfo.startCon)),
-                                        (dword)((int)(DAT_TileMapState::instance.specialAreasArray[_directionStep])),
-                                        0);
-                                    if (_candidateTile) {
-                                        if (1000 <= DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
-                                                    .scale2
-                                            || (_teamsDifferent = MACRO_CALL_MEMBER(
-                                                    Map::Units::TroopValueState_Func::getTileInTargetedBuildingTiles,
-                                                    this)(_tile),
-                                                _teamsDifferent)) {
-                                            break;
-                                        }
-                                        _candidateTile
-                                            = DAT_TileMapState::instance
-                                                  .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
-                                                                             [_directionStep]
-                                            + _tile;
-                                        if (!(DAT_TileMapState::instance.LogicLayer[_candidateTile] & 0x10000100U)
-                                            && (_neighbourTotalHeight
-                                                = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
-                                                    DAT_TileMapState::ptr)(_candidateTile),
-                                                (int)_totalHeight <= (int)(_neighbourTotalHeight + 16)
-                                                    && ((int)_totalHeight >= (int)(_neighbourTotalHeight - 16)))) {
+                                for (_directionStep = 0;
+                                    _directionStep < countof(DAT_TileMapState::instance.specialAreasArray);
+                                    _directionStep += 2) {
+                                    if (!MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
+                                                               calculateCanPlayerUnitsNavigateToAreaFromArea,
+                                            DAT_PathFindingState::ptr)(playerID,
+                                            (dword)((int)(DAT_TroopValueState::instance.attackInfo.startCon)),
+                                            (dword)((
+                                                int)(DAT_TileMapState::instance.specialAreasArray[_directionStep])),
+                                            0)) {
+                                        continue;
+                                    }
+                                    if (1000 <= DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].scale2
+                                        || (_teamsDifferent = MACRO_CALL_MEMBER(
+                                                Map::Units::TroopValueState_Func::getTileInTargetedBuildingTiles, this)(
+                                                _tile),
+                                            _teamsDifferent)) {
+                                        break;
+                                    }
+                                    _candidateTile
+                                        = DAT_TileMapState::instance
+                                              .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
+                                                                         [_directionStep]
+                                        + _tile;
+                                    // Height test nested, not joined with &&: that compiles differently.
+                                    if (!(DAT_TileMapState::instance.LogicLayer[_candidateTile] & 0x10000100U)) {
+                                        _neighbourTotalHeight
+                                            = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
+                                                DAT_TileMapState::ptr)(_candidateTile);
+                                        if ((int)_totalHeight <= (int)(_neighbourTotalHeight + 16)
+                                            && (int)_totalHeight >= (int)(_neighbourTotalHeight - 16)) {
                                             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                                 .scaleValuesArray[DAT_TroopValueState::instance.attackInfo
                                                         .playerInfo[playerID - 1]
@@ -540,8 +541,8 @@ namespace Map {
                                                                                  [_directionStep]
                                                 + _tile;
                                             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].scale2++;
-                                            // Duplicated from the gate scan: the original shared one tail block between
-                                            // the two scans.
+                                            // Duplicated from the gate scan; the compiler merges the two tails into one
+                                            // block, as in the original.
                                             if (DAT_TileMapState::instance.AIZoneLayer[_tile] != 0) {
                                                 _directionStep
                                                     = DAT_ViewportRenderState::instance.translationMatrix[_someY]
@@ -556,8 +557,7 @@ namespace Map {
                                             break;
                                         }
                                     }
-                                    _directionStep += 2;
-                                } while (_directionStep < 8);
+                                }
                             }
                         }
                     } else {
