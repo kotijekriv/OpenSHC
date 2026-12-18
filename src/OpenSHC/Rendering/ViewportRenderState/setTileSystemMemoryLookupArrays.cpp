@@ -144,6 +144,7 @@ namespace Rendering {
         int startColumn = HALF_MAP;
         int rowY = 0;
         do {
+            int const nextStartColumn = startColumn - 1;
             int x = startColumn;
             int y = rowY * MC_MAP_XY_LIMIT;
             for (int n = HALF_MAP; n > 0; n--) {
@@ -151,7 +152,6 @@ namespace Rendering {
                 x++;
                 y += MC_MAP_XY_LIMIT;
             }
-            int const nextStartColumn = startColumn - 1;
             x = nextStartColumn;
             y = (nextStartColumn - startColumn + 1 + rowY) * MC_MAP_XY_LIMIT;
             for (int n = HALF_MAP; n >= 0; n--) {
@@ -159,8 +159,8 @@ namespace Rendering {
                 x++;
                 y += MC_MAP_XY_LIMIT;
             }
-            rowY++;
             startColumn = nextStartColumn;
+            rowY++;
         } while (startColumn > 0);
         {
             int y = rowY * MC_MAP_XY_LIMIT;
