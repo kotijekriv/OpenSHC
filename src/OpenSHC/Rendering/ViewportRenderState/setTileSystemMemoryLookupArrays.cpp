@@ -68,8 +68,8 @@ namespace Rendering {
             y = startY;
             for (int n = HALF_MAP; n >= 0; n--) {
                 this->screenPointToTileNumber[screenIndex++] = tileGrid[y * MC_MAP_XY_LIMIT + x];
-                x++;
                 y--;
+                x++;
             }
             startX++;
         }
