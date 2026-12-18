@@ -134,8 +134,9 @@ namespace Rendering {
         // the last strip: rowBase is 0 and column -1 here
         {
             int y = 0;
+            int lastColumn = -1;
             for (int dx = HALF_MAP; dx > 0; dx--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + dx - 1];
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[lastColumn + y + dx];
                 y += MC_MAP_XY_LIMIT;
             }
         }
