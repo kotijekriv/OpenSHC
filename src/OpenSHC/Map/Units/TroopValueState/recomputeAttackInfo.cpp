@@ -55,7 +55,6 @@ namespace Map {
             uint _logic;
             ushort _buildingID;
             int _someY;
-            int _someLimit;
             int _area;
             BOOLEnum const _isSolitary = DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY;
             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].hack1 = 0;
@@ -305,17 +304,13 @@ namespace Map {
                                                 + _tile;
                                             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moat2++;
                                             if (DAT_TileMapState::instance.AIZoneLayer[_tile] != 0) {
-                                                _directionStep
-                                                    = DAT_ViewportRenderState::instance.translationMatrix[_someY]
+                                                DAT_TileMapState::instance.DAT_SomeX = _tile
+                                                    - DAT_ViewportRenderState::instance.translationMatrix[_someY]
                                                           .addXgetTile;
-                                                _someLimit = 1;
-                                                // Duplicated from the gate scan; _someLimit is 1 here rather than
-                                                // someDistanceLimit.
-                                                DAT_TileMapState::instance.DAT_SomeX = _tile - _directionStep;
                                                 MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                                       recomputeALGPathFindingTileMapUnk,
-                                                    DAT_PathFindingState::ptr)(_someLimit,
-                                                    (uint)(DAT_TileMapState::instance.DAT_SomeX), (uint)(_someY), 1);
+                                                    DAT_PathFindingState::ptr)(
+                                                    1, (uint)(DAT_TileMapState::instance.DAT_SomeX), (uint)(_someY), 1);
                                             }
                                             break;
                                         }
@@ -544,14 +539,13 @@ namespace Map {
                                             // Duplicated from the gate scan; the compiler merges the two tails into one
                                             // block, as in the original.
                                             if (DAT_TileMapState::instance.AIZoneLayer[_tile] != 0) {
-                                                _directionStep
-                                                    = DAT_ViewportRenderState::instance.translationMatrix[_someY]
+                                                DAT_TileMapState::instance.DAT_SomeX = _tile
+                                                    - DAT_ViewportRenderState::instance.translationMatrix[_someY]
                                                           .addXgetTile;
-                                                _someLimit = DAT_TroopValueState::instance.attackInfo.someDistanceLimit;
-                                                DAT_TileMapState::instance.DAT_SomeX = _tile - _directionStep;
                                                 MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                                       recomputeALGPathFindingTileMapUnk,
-                                                    DAT_PathFindingState::ptr)(_someLimit,
+                                                    DAT_PathFindingState::ptr)(
+                                                    DAT_TroopValueState::instance.attackInfo.someDistanceLimit,
                                                     (uint)(DAT_TileMapState::instance.DAT_SomeX), (uint)(_someY), 1);
                                             }
                                             break;
@@ -627,13 +621,13 @@ namespace Map {
                                                   .some1000ArrayIndex_2
                                             + 1;
                                         if (DAT_TileMapState::instance.AIZoneLayer[_tile] != 0) {
-                                            _directionStep = DAT_ViewportRenderState::instance.translationMatrix[_someY]
-                                                                 .addXgetTile;
-                                            _someLimit = DAT_TroopValueState::instance.attackInfo.someDistanceLimit;
-                                            DAT_TileMapState::instance.DAT_SomeX = _tile - _directionStep;
+                                            DAT_TileMapState::instance.DAT_SomeX = _tile
+                                                - DAT_ViewportRenderState::instance.translationMatrix[_someY]
+                                                      .addXgetTile;
                                             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                                   recomputeALGPathFindingTileMapUnk,
-                                                DAT_PathFindingState::ptr)(_someLimit,
+                                                DAT_PathFindingState::ptr)(
+                                                DAT_TroopValueState::instance.attackInfo.someDistanceLimit,
                                                 (uint)(DAT_TileMapState::instance.DAT_SomeX), (uint)(_someY), 1);
                                         }
                                     }
