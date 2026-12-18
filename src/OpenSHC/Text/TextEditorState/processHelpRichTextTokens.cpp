@@ -154,24 +154,18 @@ namespace Text {
                     switch (positionToken) {
                     case Enums::HTPPT_LEFT:
                         wcscat(wideTextBuffer, u_LEFT__005a5494);
-                        textMemIndex += 2;
                         break;
                     case Enums::HTPPT_RIGHT:
                         wcscat(wideTextBuffer, u_RIGHT__005a5484);
-                        textMemIndex += 2;
                         break;
                     case Enums::HTPPT_CENTRE:
                         wcscat(wideTextBuffer, u_CENTRE__005a5474);
-                        textMemIndex += 2;
                         break;
                     case Enums::HTPPT_HERE:
                         wcscat(wideTextBuffer, u_HERE__005a5468);
-                        textMemIndex += 2;
-                        break;
-                    default:
-                        textMemIndex += 2;
                         break;
                     }
+                    textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -390,23 +384,23 @@ namespace Text {
                 break;
             }
             case Enums::HTT_SOUND: {
-                if (this->helpDialogSubMode == 1) {
+                if (this->helpDialogSubMode != 1) {
+                    if (interactionModeUnk == 1) {
+                        int const visibleY = lineY - this->helpContentScrollOffsetY;
+                        if (0 <= visibleY && visibleY < this->dialogContentHeight
+                            && !this->soundFilePlayedFlags[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]) {
+                            this->soundFilePlayedFlags[this->DAT_PointerToTemporaryTextMemory[textMemIndex]] = 1;
+                        }
+                    }
+                    textMemIndex += 2;
+                } else {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__SOUND_S__005a57b0,
                         this->soundFileNames[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
-                    break;
                 }
-                if (interactionModeUnk == 1) {
-                    int const visibleY = lineY - this->helpContentScrollOffsetY;
-                    if (0 <= visibleY && visibleY < this->dialogContentHeight
-                        && !this->soundFilePlayedFlags[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]) {
-                        this->soundFilePlayedFlags[this->DAT_PointerToTemporaryTextMemory[textMemIndex]] = 1;
-                    }
-                }
-                textMemIndex += 2;
                 break;
             }
             case Enums::HTT_ENDLINK: {
