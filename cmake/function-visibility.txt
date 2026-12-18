@@ -1780,7 +1780,7 @@ OpenSHC::Map::Units::TroopValueState::recomputeAttackInfo
     OpenSHC::Map::Units::TroopValueState::getTileInTargetedBuildingTiles
 OpenSHC::Map::Entities::IgniteFireAtMiniTile
     OpenSHC::Map::Entities::EntityState::getFireEntityIDAtTile
-OpenSHC::Rendering::ProcessCreditsScriptCommands
+OpenSHC::UI::Credits::ProcessCreditsScriptCommands
     OpenSHC::UI::Credits::InsertElementIntoAnArrayAt_ec0348
     OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_3
     OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_2
@@ -1797,7 +1797,7 @@ OpenSHC::Text::TextManager::setupFontSizeClassObjects
 OpenSHC::Map::TileMapState::placeTree
     OpenSHC::Map::TileMapState::getTileForBrush
 OpenSHC::UI::Actions::LaunchSkirmishGame
-    OpenSHC::Synchrony::GetPlayerPosition
+    OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition
 # 0x0045FDC0 keeps textMemIndex in ebx across its PrintToDestination calls, which it only does when it has seen the
 # body of the function it passes the index's address to (0x0045D3C0, earlier in the same file by address).
 OpenSHC::Text::TextEditorState::processHelpRichTextTokens
