@@ -148,9 +148,9 @@ namespace Text {
                     MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__PIC__d__S__005a583c,
                         this->DAT_PointerToTemporaryTextMemory[textMemIndex],
                         this->graphicFileNames[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
-                    Enums::HelpTextPicturePositionToken positionToken
-                        = (Enums::HelpTextPicturePositionToken)this->DAT_PointerToTemporaryTextMemory[textMemIndex + 1];
                     ++textMemIndex;
+                    Enums::HelpTextPicturePositionToken positionToken
+                        = (Enums::HelpTextPicturePositionToken)this->DAT_PointerToTemporaryTextMemory[textMemIndex];
                     switch (positionToken) {
                     case Enums::HTPPT_LEFT:
                         wcscat(wideTextBuffer, u_LEFT__005a5494);
@@ -189,9 +189,9 @@ namespace Text {
                     validImageIndex = true;
                 }
                 if (validImageIndex) {
-                    Enums::HelpTextPicturePositionToken positionToken
-                        = (Enums::HelpTextPicturePositionToken)this->DAT_PointerToTemporaryTextMemory[textMemIndex + 1];
                     ++textMemIndex;
+                    Enums::HelpTextPicturePositionToken positionToken
+                        = (Enums::HelpTextPicturePositionToken)this->DAT_PointerToTemporaryTextMemory[textMemIndex];
                     int imageWidth = DAT_TextureRenderCoreObject::instance.loadedGfxArray[99 - imageIndex].width;
                     int imageHeight = DAT_TextureRenderCoreObject::instance.loadedGfxArray[99 - imageIndex].height;
                     switch (positionToken) {
