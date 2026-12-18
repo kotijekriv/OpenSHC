@@ -14,6 +14,7 @@ namespace Rendering {
     void ViewportRenderState::setTileSystemMemoryLookupArrays()
     {
         int tileNumber = 0;
+        int rowWidth = 2;
         int tileGrid[MC_MAP_XY_LIMIT * MC_MAP_XY_LIMIT];
         for (int i = 0; i < countof(tileGrid); i++) {
             tileGrid[i] = 0;
@@ -21,7 +22,6 @@ namespace Rendering {
 
         // the map is a diamond: rows grow by two tiles down to the middle, then shrink again
         int rowFirstColumn = HALF_MAP - 1;
-        int rowWidth = 2;
         int row;
         for (row = 0; row < HALF_MAP; row++) {
             this->translationMatrix[row].distanceToCenter = (MC_MAP_XY_LIMIT - rowWidth) / 2;
