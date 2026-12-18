@@ -46,6 +46,8 @@ namespace Text {
         wchar_t wideTextBuffer[100];
 
         int centeringXOffset;
+        int i;
+        int wordLength;
 
         int currentLinkId = -1;
         int textMemIndex = 0;
@@ -153,28 +155,24 @@ namespace Text {
                     case Enums::HTPPT_LEFT:
                         wcscat(wideTextBuffer, u_LEFT__005a5494);
                         textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
                         break;
                     case Enums::HTPPT_RIGHT:
                         wcscat(wideTextBuffer, u_RIGHT__005a5484);
                         textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
                         break;
                     case Enums::HTPPT_CENTRE:
                         wcscat(wideTextBuffer, u_CENTRE__005a5474);
                         textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
                         break;
                     case Enums::HTPPT_HERE:
                         wcscat(wideTextBuffer, u_HERE__005a5468);
                         textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
                         break;
                     default:
                         textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
                         break;
                     }
+                    textToRender.text = wideTextBuffer;
                     break;
                 }
                 ++imageCount;
@@ -649,8 +647,8 @@ namespace Text {
                     if (centerCurrentLine) {
                         centeringXOffset = this->lineLayoutTable[lineY].widthForCentering / 2;
                     }
-                    int wordLength = wcslen(textToRender.text);
-                    for (int i = 0; i < wordLength; ++i) {
+                    wordLength = wcslen(textToRender.text);
+                    for (i = 0; i < wordLength; ++i) {
                         int wideCharWidth = MACRO_CALL_MEMBER(FontSizeClass_Func::getWideCharWidth, currentFontClass)(
                             textToRender.text[i]);
                         while (leftPosition + wideCharWidth > this->lineLayoutTable[lineY].rightBorder) {
@@ -740,8 +738,8 @@ namespace Text {
             if (centerCurrentLine) {
                 charXPos += this->lineLayoutTable[lineY].widthForCentering / 2;
             }
-            int wordLength = wcslen(textToRender.text);
-            for (int i = 0; i < wordLength; ++i) {
+            wordLength = wcslen(textToRender.text);
+            for (i = 0; i < wordLength; ++i) {
                 if (this->useAlternateHelpTab && i + tokenStartIndex == this->activeHelpHotspotIndex) {
                     if (interactionModeUnk == 1 && isPlainTextTokenUnk) {
                         MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
