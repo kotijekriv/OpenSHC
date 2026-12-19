@@ -1,6 +1,5 @@
 #include "../DisplayElements.func.hpp"
 
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/DisplayElement.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -17,7 +16,7 @@ namespace UI {
         BOOLEnum GetIfDisplayElementStateNotZero(DisplayElementID displayElementID)
         {
             DisplayElement* const displayElement
-                = MACRO_CALL(OpenSHC::UI::DisplayElements_Func::FindDisplayElementWithID)(displayElementID);
+                = OpenSHC::UI::DisplayElements::FindDisplayElementWithID(displayElementID);
             if (displayElement != NULL) {
                 return displayElement->elementStateUnk_0xc != 0;
             }
