@@ -51,7 +51,7 @@ namespace Text {
 
         int currentLinkId = -1;
         int textMemIndex = 0;
-        FontSizeClass* currentFontClass = DAT_TextManagerObject::instance.fontSizeClassArray + 17;
+        FontSizeClass* currentFontClass = DAT_TextManagerObject.fontSizeClassArray + 17;
         int currentFontLineHeight = currentFontClass->lineHeight_0x14;
         BOOL lineHasGlyphsUnk = FALSE;
         BGR24 color = Rendering::Colors::COL_CCFAFF;
@@ -75,7 +75,7 @@ namespace Text {
         this->field_0x23964 = -1;
         this->currentLinkId = -1;
         if (this->field_0x2396c) {
-            DAT_00df334c::instance = 1;
+            DAT_00df334c = 1;
         }
         if (this->activeHelpHotspotIndex < 0) {
             this->activeHelpHotspotIndex = 0;
@@ -105,8 +105,7 @@ namespace Text {
                 charColor = linkColor;
             }
             tokenStartIndex = textMemIndex;
-            textToRender.value
-                = MACRO_CALL_MEMBER(TextEditorState_Func::getWideCharOrWideCharPointer, this)(&textMemIndex);
+            textToRender.value = this->getWideCharOrWideCharPointer(&textMemIndex);
             if (this->useAlternateHelpTab && textToRender.value < L' '
                 && textToRender.helpToken != Enums::HTT_NEWPARAGRAPH
                 && tokenStartIndex == this->activeHelpHotspotIndex) {
@@ -119,7 +118,7 @@ namespace Text {
                     }
                     hotspotIndexOffset = tokenStartIndex - currentHotspotIndex;
                     if (this->field_0x2396c < 0) {
-                        this->activeHelpHotspotIndex = previousHotspotIndex + DAT_00df3348::instance;
+                        this->activeHelpHotspotIndex = previousHotspotIndex + DAT_00df3348;
                         if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
                             this->activeHelpHotspotIndex = currentHotspotIndex - 1;
                         }
@@ -128,14 +127,12 @@ namespace Text {
                     hotspotStepCountUnk = 0;
                     int xPos = this->dialogContentX + xModify;
                     int yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                        xPos + leftPosition - 1, yPos + lineY - 1, xPos + leftPosition - 1, yPos + lineEndY + 1,
-                        COL_DARK_LIME::instance.shortValue);
+                    DAT_PencilRenderCore.drawLine(xPos + leftPosition - 1, yPos + lineY - 1, xPos + leftPosition - 1,
+                        yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
                     xPos = this->dialogContentX + xModify;
                     yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                        xPos + leftPosition, yPos + lineY - 1, xPos + leftPosition, yPos + lineEndY + 1,
-                        COL_DARK_LIME::instance.shortValue);
+                    DAT_PencilRenderCore.drawLine(xPos + leftPosition, yPos + lineY - 1, xPos + leftPosition,
+                        yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
                     hotspotHandled = TRUE;
                 }
             }
@@ -145,7 +142,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__PIC__d__S__005a583c,
+                    Global::PrintToDestination(wideTextBuffer, u__PIC__d__S__005a583c,
                         this->DAT_PointerToTemporaryTextMemory[textMemIndex],
                         this->graphicFileNames[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
                     ++textMemIndex;
@@ -192,8 +189,8 @@ namespace Text {
                     ++textMemIndex;
                     Enums::HelpTextPicturePositionToken positionToken
                         = (Enums::HelpTextPicturePositionToken)this->DAT_PointerToTemporaryTextMemory[textMemIndex];
-                    int imageWidth = DAT_TextureRenderCoreObject::instance.loadedGfxArray[99 - imageIndex].width;
-                    int imageHeight = DAT_TextureRenderCoreObject::instance.loadedGfxArray[99 - imageIndex].height;
+                    int imageWidth = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].width;
+                    int imageHeight = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].height;
                     switch (positionToken) {
                     case Enums::HTPPT_LEFT: {
                         this->imageHotspotTable[this->imageHotspotCount].xPos = this->lineLayoutTable[lineY].leftBorder;
@@ -264,7 +261,7 @@ namespace Text {
                     textMemIndex += 2;
                     if (positionToken != Enums::HTPPT_HERE && !interactionModeUnk) {
                         ++this->imageHotspotCount;
-                        DAT_TextManagerObject::instance.helpTextLinkActive = FALSE;
+                        DAT_TextManagerObject.helpTextLinkActive = FALSE;
                         abortProcessing = true;
                         // continue;
                     }
@@ -277,7 +274,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(
+                    Global::PrintToDestination(
                         wideTextBuffer, u__FONT__d__005a5454, this->DAT_PointerToTemporaryTextMemory[textMemIndex]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
@@ -287,7 +284,7 @@ namespace Text {
                         fontSize += 5;
                     }
                     textMemIndex += 2;
-                    currentFontClass = &DAT_TextManagerObject::instance.fontSizeClassArray[fontSize];
+                    currentFontClass = &DAT_TextManagerObject.fontSizeClassArray[fontSize];
                     if (currentFontClass->lineHeight_0x14 > currentFontLineHeight || !lineHasGlyphsUnk) {
                         currentFontLineHeight = currentFontClass->lineHeight_0x14;
                     }
@@ -298,9 +295,8 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__COLOUR__S__005a5824,
-                        DAT_UserHelpDefinedData::instance
-                            .field_0x7a16c[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]
+                    Global::PrintToDestination(wideTextBuffer, u__COLOUR__S__005a5824,
+                        DAT_UserHelpDefinedData.field_0x7a16c[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]
                             .name_0x0);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
@@ -317,9 +313,9 @@ namespace Text {
                         colorGreen = 210;
                         colorBlue = 164;
                     } else {
-                        colorRed = DAT_UserHelpDefinedData::instance.field_0x7a16c[colorIndex].r_0x4;
-                        colorGreen = DAT_UserHelpDefinedData::instance.field_0x7a16c[colorIndex].g_0x8;
-                        colorBlue = DAT_UserHelpDefinedData::instance.field_0x7a16c[colorIndex].b_0xc;
+                        colorRed = DAT_UserHelpDefinedData.field_0x7a16c[colorIndex].r_0x4;
+                        colorGreen = DAT_UserHelpDefinedData.field_0x7a16c[colorIndex].g_0x8;
+                        colorBlue = DAT_UserHelpDefinedData.field_0x7a16c[colorIndex].b_0xc;
                     }
                     textMemIndex += 2;
                     color = RGB(colorRed, colorGreen, colorBlue);
@@ -332,9 +328,8 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__LINKCOLOUR__S__005a5804,
-                        DAT_UserHelpDefinedData::instance
-                            .field_0x7a16c[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]
+                    Global::PrintToDestination(wideTextBuffer, u__LINKCOLOUR__S__005a5804,
+                        DAT_UserHelpDefinedData.field_0x7a16c[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]
                             .name_0x0);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
@@ -343,9 +338,9 @@ namespace Text {
                 if (interactionModeUnk == 1) {
                     int const colorIndex = this->DAT_PointerToTemporaryTextMemory[textMemIndex];
                     textMemIndex += 2;
-                    linkColor = RGB(DAT_UserHelpDefinedData::instance.field_0x7a16c[colorIndex].r_0x4,
-                        DAT_UserHelpDefinedData::instance.field_0x7a16c[colorIndex].g_0x8,
-                        DAT_UserHelpDefinedData::instance.field_0x7a16c[colorIndex].b_0xc);
+                    linkColor = RGB(DAT_UserHelpDefinedData.field_0x7a16c[colorIndex].r_0x4,
+                        DAT_UserHelpDefinedData.field_0x7a16c[colorIndex].g_0x8,
+                        DAT_UserHelpDefinedData.field_0x7a16c[colorIndex].b_0xc);
                 } else {
                     textMemIndex += 2;
                 }
@@ -355,16 +350,15 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__LINK_S__005a57ec,
-                        DAT_UserHelpDefinedData::instance
-                            .HelpSections[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
+                    Global::PrintToDestination(wideTextBuffer, u__LINK_S__005a57ec,
+                        DAT_UserHelpDefinedData.HelpSections[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     break;
                 }
                 currentLinkId = this->DAT_PointerToTemporaryTextMemory[textMemIndex];
                 if (interactionModeUnk == 1) {
-                    DAT_TextManagerObject::instance.helpTextLinkActive = TRUE;
+                    DAT_TextManagerObject.helpTextLinkActive = TRUE;
                 }
                 textMemIndex += 2;
                 break;
@@ -373,9 +367,8 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__INCLUDE_S__005a57cc,
-                        DAT_UserHelpDefinedData::instance
-                            .HelpSections[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
+                    Global::PrintToDestination(wideTextBuffer, u__INCLUDE_S__005a57cc,
+                        DAT_UserHelpDefinedData.HelpSections[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     break;
@@ -396,7 +389,7 @@ namespace Text {
                 } else {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__SOUND_S__005a57b0,
+                    Global::PrintToDestination(wideTextBuffer, u__SOUND_S__005a57b0,
                         this->soundFileNames[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
@@ -413,7 +406,7 @@ namespace Text {
                 }
                 currentLinkId = -1;
                 if (interactionModeUnk == 1) {
-                    DAT_TextManagerObject::instance.helpTextLinkActive = FALSE;
+                    DAT_TextManagerObject.helpTextLinkActive = FALSE;
                 }
                 break;
             }
@@ -421,7 +414,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(
+                    Global::PrintToDestination(
                         wideTextBuffer, u__STRING__d__005a5358, this->DAT_PointerToTemporaryTextMemory[textMemIndex]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
@@ -469,14 +462,12 @@ namespace Text {
                         }
                         int xPos = this->dialogContentX + xModify;
                         int yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                            xPos - 1 + leftPosition, yPos - 1 + lineStartY, xPos - 1 + leftPosition,
-                            yPos + 1 + lineEndY, COL_DARK_LIME::instance.shortValue);
+                        DAT_PencilRenderCore.drawLine(xPos - 1 + leftPosition, yPos - 1 + lineStartY,
+                            xPos - 1 + leftPosition, yPos + 1 + lineEndY, COL_DARK_LIME.shortValue);
                         xPos = this->dialogContentX + xModify;
                         yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                            xPos + leftPosition, yPos - 1 + lineStartY, xPos + leftPosition, yPos + 1 + lineEndY,
-                            COL_DARK_LIME::instance.shortValue);
+                        DAT_PencilRenderCore.drawLine(xPos + leftPosition, yPos - 1 + lineStartY, xPos + leftPosition,
+                            yPos + 1 + lineEndY, COL_DARK_LIME.shortValue);
                         hotspotHandled = TRUE;
                     }
                 }
@@ -504,7 +495,7 @@ namespace Text {
                     if (currentHotspotIndex == this->activeHelpHotspotIndex && interactionModeUnk == 1) {
                         hotspotIndexOffset = 0;
                         if (this->field_0x2396c < 0) {
-                            this->activeHelpHotspotIndex = DAT_00df3348::instance + previousHotspotIndex;
+                            this->activeHelpHotspotIndex = DAT_00df3348 + previousHotspotIndex;
                             if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
                                 this->activeHelpHotspotIndex = currentHotspotIndex - 1;
                             }
@@ -580,12 +571,12 @@ namespace Text {
                         }
                         if (lineEndY > this->helpContentScrollOffsetY + this->dialogContentHeight) {
                             this->helpContentScrollOffsetY = (lineEndY - this->dialogContentHeight) + 5;
-                            DAT_TextManagerObject::instance.helpTextLinkActive = FALSE;
+                            DAT_TextManagerObject.helpTextLinkActive = FALSE;
                             return TRUE;
                         }
                     }
                 } else if (this->useAlternateHelpTab) {
-                    DAT_00df3348::instance = hotspotIndexOffset;
+                    DAT_00df3348 = hotspotIndexOffset;
                     if (0 < this->field_0x2396c && hotspotStepCountUnk == 1) {
                         this->activeHelpHotspotIndex = hotspotIndexOffset + currentHotspotIndex;
                         if (this->activeHelpHotspotIndex > this->customHelpTextLength) {
@@ -593,15 +584,15 @@ namespace Text {
                         }
                         this->field_0x2396c = 0;
                     }
-                    if (!hotspotHandled && this->activeHelpHotspotIndex && DAT_00df334c::instance) {
+                    if (!hotspotHandled && this->activeHelpHotspotIndex && DAT_00df334c) {
                         --this->activeHelpHotspotIndex;
                         this->field_0x23970 = 0;
-                        DAT_TextManagerObject::instance.helpTextLinkActive = FALSE;
+                        DAT_TextManagerObject.helpTextLinkActive = FALSE;
                         return TRUE;
                     }
-                    DAT_00df334c::instance = 0;
+                    DAT_00df334c = 0;
                 }
-                DAT_TextManagerObject::instance.helpTextLinkActive = FALSE;
+                DAT_TextManagerObject.helpTextLinkActive = FALSE;
                 return TRUE;
             }
             }
@@ -609,8 +600,7 @@ namespace Text {
                 continue;
             }
 
-            int textWidth = MACRO_CALL_MEMBER(FontSizeClass_Func::getWidthOfWideText, currentFontClass)(
-                textToRender.text, wcslen(textToRender.text));
+            int textWidth = currentFontClass->getWidthOfWideText(textToRender.text, wcslen(textToRender.text));
             if (leftPosition + textWidth > this->lineLayoutTable[lineY].rightBorder) {
                 lineHasGlyphsUnk = FALSE;
                 if (centerCurrentLine) {
@@ -643,8 +633,7 @@ namespace Text {
                     }
                     wordLength = wcslen(textToRender.text);
                     for (i = 0; i < wordLength; ++i) {
-                        int wideCharWidth = MACRO_CALL_MEMBER(FontSizeClass_Func::getWideCharWidth, currentFontClass)(
-                            textToRender.text[i]);
+                        int wideCharWidth = currentFontClass->getWideCharWidth(textToRender.text[i]);
                         while (leftPosition + wideCharWidth > this->lineLayoutTable[lineY].rightBorder) {
 
                             if (centerCurrentLine) {
@@ -680,7 +669,7 @@ namespace Text {
                                 if (isPlainTextTokenUnk) {
                                     hotspotIndexOffset = (i - currentHotspotIndex) + tokenStartIndex;
                                     if (this->field_0x2396c < 0) {
-                                        this->activeHelpHotspotIndex = DAT_00df3348::instance + previousHotspotIndex;
+                                        this->activeHelpHotspotIndex = DAT_00df3348 + previousHotspotIndex;
                                         if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
                                             this->activeHelpHotspotIndex = currentHotspotIndex - 1;
                                         }
@@ -689,15 +678,12 @@ namespace Text {
                                     hotspotStepCountUnk = 0;
                                     int xPos = this->dialogContentX + centeringXOffset;
                                     int yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine,
-                                        DAT_PencilRenderCore::ptr)(xPos - 1 + leftPosition, yPos - 1 + lineY,
-                                        xPos - 1 + leftPosition, yPos + 1 + lineEndY,
-                                        COL_DARK_LIME::instance.shortValue);
+                                    DAT_PencilRenderCore.drawLine(xPos - 1 + leftPosition, yPos - 1 + lineY,
+                                        xPos - 1 + leftPosition, yPos + 1 + lineEndY, COL_DARK_LIME.shortValue);
                                     xPos = this->dialogContentX + centeringXOffset;
                                     yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine,
-                                        DAT_PencilRenderCore::ptr)(xPos + leftPosition, yPos - 1 + lineY,
-                                        xPos + leftPosition, yPos + 1 + lineEndY, COL_DARK_LIME::instance.shortValue);
+                                    DAT_PencilRenderCore.drawLine(xPos + leftPosition, yPos - 1 + lineY,
+                                        xPos + leftPosition, yPos + 1 + lineEndY, COL_DARK_LIME.shortValue);
                                     hotspotHandled = TRUE;
                                 }
                             }
@@ -707,12 +693,12 @@ namespace Text {
                             int charYPos = this->dialogContentY - this->helpContentScrollOffsetY + lineY;
 
                             wchar_t currentChar = textToRender.text[i];
-                            int const newCharXPos = MACRO_CALL_MEMBER(FontSizeClass_Func::renderWideChar,
-                                currentFontClass)(currentChar, charXPos, charYPos, charColor, 0);
+                            int const newCharXPos
+                                = currentFontClass->renderWideChar(currentChar, charXPos, charYPos, charColor, 0);
                             lineHasGlyphsUnk = TRUE;
-                            if (MACRO_CALL_MEMBER(Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
-                                    charXPos - this->helpContentScrollX, charYPos - this->helpContentScrollY,
-                                    newCharXPos - charXPos, currentFontLineHeight + 2)) {
+                            if (DAT_MouseState.isMouseInsideBox(charXPos - this->helpContentScrollX,
+                                    charYPos - this->helpContentScrollY, newCharXPos - charXPos,
+                                    currentFontLineHeight + 2)) {
                                 if (isPlainTextTokenUnk) {
                                     this->field_0x23964 = tokenStartIndex + i;
                                     this->currentLinkId = currentLinkId;
@@ -736,12 +722,10 @@ namespace Text {
             for (i = 0; i < wordLength; ++i) {
                 if (this->useAlternateHelpTab && i + tokenStartIndex == this->activeHelpHotspotIndex) {
                     if (interactionModeUnk == 1 && isPlainTextTokenUnk) {
-                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                            charXPos - 1, charYPos - 1, charXPos - 1, charYPos + 1 + currentFontLineHeight,
-                            COL_DARK_LIME::instance.shortValue);
-                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                            charXPos, charYPos - 1, charXPos, charYPos + 1 + currentFontLineHeight,
-                            COL_DARK_LIME::instance.shortValue);
+                        DAT_PencilRenderCore.drawLine(charXPos - 1, charYPos - 1, charXPos - 1,
+                            charYPos + 1 + currentFontLineHeight, COL_DARK_LIME.shortValue);
+                        DAT_PencilRenderCore.drawLine(charXPos, charYPos - 1, charXPos,
+                            charYPos + 1 + currentFontLineHeight, COL_DARK_LIME.shortValue);
                         hotspotHandled = TRUE;
                     }
                     lineStartY = lineY;
@@ -750,7 +734,7 @@ namespace Text {
                         hotspotStepCountUnk = 0;
                         hotspotIndexOffset = tokenStartIndex - currentHotspotIndex + i;
                         if (this->field_0x2396c < 0 && isPlainTextTokenUnk) {
-                            this->activeHelpHotspotIndex = previousHotspotIndex + DAT_00df3348::instance;
+                            this->activeHelpHotspotIndex = previousHotspotIndex + DAT_00df3348;
                             if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
                                 this->activeHelpHotspotIndex = currentHotspotIndex - 1;
                             }
@@ -763,11 +747,9 @@ namespace Text {
                     lineHasGlyphsUnk = TRUE;
                     int oldCharPos = charXPos;
                     wchar_t const currentChar = textToRender.text[i];
-                    charXPos = MACRO_CALL_MEMBER(FontSizeClass_Func::renderWideChar, currentFontClass)(
-                        currentChar, charXPos, charYPos, charColor, 0);
-                    if (MACRO_CALL_MEMBER(Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
-                            oldCharPos - this->helpContentScrollX, charYPos - this->helpContentScrollY,
-                            charXPos - oldCharPos, currentFontLineHeight + 2)) {
+                    charXPos = currentFontClass->renderWideChar(currentChar, charXPos, charYPos, charColor, 0);
+                    if (DAT_MouseState.isMouseInsideBox(oldCharPos - this->helpContentScrollX,
+                            charYPos - this->helpContentScrollY, charXPos - oldCharPos, currentFontLineHeight + 2)) {
                         if (isPlainTextTokenUnk) {
                             this->field_0x23964 = i + tokenStartIndex;
                             this->currentLinkId = currentLinkId;
@@ -776,8 +758,7 @@ namespace Text {
                         }
                     }
                 } else {
-                    charXPos += MACRO_CALL_MEMBER(FontSizeClass_Func::getWideCharWidth, currentFontClass)(
-                        textToRender.text[i]);
+                    charXPos += currentFontClass->getWideCharWidth(textToRender.text[i]);
                 }
             }
             leftPosition += textWidth;
