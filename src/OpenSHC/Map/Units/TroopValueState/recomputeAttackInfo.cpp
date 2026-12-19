@@ -69,7 +69,7 @@ namespace Map {
             DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].town1 = 0;
             DAT_TroopValueState.attackInfo.people1 = 0;
             DAT_TroopValueState.attackInfo.lord1 = 0;
-            DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].some1000ArrayIndex_2 = 0;
+            DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].gateValuesCount = 0;
             DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].wide2 = 0;
             DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].town2 = 0;
             DAT_TroopValueState.attackInfo.people2 = 0;
@@ -79,7 +79,7 @@ namespace Map {
             DAT_TroopValueState.attackInfo.high2 = 0;
             DAT_TroopValueState.attackInfo.arch2 = 0;
             DAT_TroopValueState.attackInfo.scaleZone = 1000;
-            DAT_TroopValueState.attackInfo.someArea = 0;
+            DAT_TroopValueState.attackInfo.lordArea = 0;
             DAT_TroopValueState.attackInfo.field127541_0x2c85c = 0;
             if (!_isSolitary) {
                 DAT_TroopValueState.attackInfo.someDistanceLimit = 4;
@@ -160,8 +160,8 @@ namespace Map {
                             if ((short)DAT_TileMapState.PathConnectionLayer[_tile] == _startCon
                                 && DAT_UnitsState.units[(short)_unitID].isStalked == 0
                                 && DAT_UnitsState.units[(short)_unitID].isSelectable_OR_matchTime != 0) {
-                                DAT_TileMapState.DAT_SomeTile = _tile;
-                                DAT_TileMapState.DAT_SomeY
+                                DAT_TileMapState.scanTile = _tile;
+                                DAT_TileMapState.scanTileY
                                     = (int)DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_tile];
                                 DAT_TroopValueState.attackInfo.people1++;
                                 MACRO_ASM_FILL_CARDINAL_PATH_CONNECTIONS();
@@ -173,7 +173,7 @@ namespace Map {
                                             break;
                                         }
                                         int const _neighbourTile
-                                            = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY]
+                                            = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY]
                                                                                          [_directionStep]
                                             + _tile;
                                         uint _height1 = DAT_TileMapState.getTotalHeightAtTile(_neighbourTile);
@@ -185,7 +185,7 @@ namespace Map {
                                             DAT_TroopValueState.attackInfo
                                                 .peopleValuesArray[DAT_TroopValueState.attackInfo.people2]
                                                 .tile2 = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState
-                                                                 .DAT_SomeY][_directionStep]
+                                                                 .scanTileY][_directionStep]
                                                 + _tile;
                                             DAT_TroopValueState.attackInfo.people2++;
                                         }
@@ -193,19 +193,19 @@ namespace Map {
                                 }
                             }
                             if (DAT_UnitsState.units[(short)_unitID].unitType == Map::Units::UT_LORD) {
-                                DAT_TroopValueState.attackInfo.someArea
+                                DAT_TroopValueState.attackInfo.lordArea
                                     = (int)(short)DAT_TileMapState.PathConnectionLayer[_tile];
                                 DAT_TroopValueState.attackInfo.lord1++;
-                                if (DAT_TroopValueState.attackInfo.someArea
+                                if (DAT_TroopValueState.attackInfo.lordArea
                                     == DAT_TroopValueState.attackInfo.startCon) {
-                                    DAT_TileMapState.DAT_SomeY
+                                    DAT_TileMapState.scanTileY
                                         = (int)DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_tile];
                                     for (int direction = 0;
                                         direction < countof(DAT_TileMapState.directionTranslationMatrix[0]);
                                         ++direction) {
                                         int _neighbourTile
                                             = DAT_TileMapState
-                                                  .directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][direction]
+                                                  .directionTranslationMatrix[DAT_TileMapState.scanTileY][direction]
                                             + _tile;
                                         if (DAT_TileMapState.PathConnectionLayer[_neighbourTile] != 0) {
                                             if (1000 <= DAT_TroopValueState.attackInfo.lord3) {
@@ -229,7 +229,7 @@ namespace Map {
                     if ((!_buildingID)
                         || (DAT_BuildingsState.buildings[(short)_buildingID].owner != attackedPlayerID)) {
                         if (!(_logic & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_CRENEL))
-                            || (_logic & LogicHelpers::L_STOCKPILEUnk)) {
+                            || (_logic & LogicHelpers::L_STOCKPILE)) {
                             if ((_logic & LogicHelpers::L_MOAT)
                                 && 0 < DAT_TileMapState.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]) {
                                 _defaultHeight = DAT_TileMapState.DefaultHeightLayer[_tile];
@@ -237,8 +237,8 @@ namespace Map {
                                 *_pValueCount = (int)((undefined*)(*_pValueCount + 1));
                                 _pPathConnectionBase = (undefined*)(DAT_TileMapState.ptr_SpecialAreasArray);
                                 _pSpecialAreasBase = (undefined*)(DAT_TileMapState.ptr_PathConnectionLayer);
-                                DAT_TileMapState.DAT_SomeTile = _tile;
-                                DAT_TileMapState.DAT_SomeY
+                                DAT_TileMapState.scanTile = _tile;
+                                DAT_TileMapState.scanTileY
                                     = (int)DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_tile];
                                 MACRO_ASM_FILL_CARDINAL_PATH_CONNECTIONS();
                                 _directionStep = 0;
@@ -254,14 +254,14 @@ namespace Map {
                                             break;
                                         }
                                         _candidateTile
-                                            = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY]
+                                            = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY]
                                                                                          [_directionStep]
                                             + _tile;
                                         if (!(DAT_TileMapState.LogicLayer[_candidateTile] & 0x10000100U)
                                             && (_totalHeight = DAT_TileMapState.getTotalHeightAtTile(_candidateTile),
                                                 (int)_defaultHeight <= (int)(_totalHeight + 16)
                                                     && ((int)_defaultHeight >= (int)(_totalHeight - 16)))) {
-                                            _someY = DAT_TileMapState.DAT_SomeY;
+                                            _someY = DAT_TileMapState.scanTileY;
                                             DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                                 .moatValuesArray[DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                                         .moat2]
@@ -274,10 +274,10 @@ namespace Map {
                                                 + _tile;
                                             DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].moat2++;
                                             if (DAT_TileMapState.AIZoneLayer[_tile] != 0) {
-                                                DAT_TileMapState.DAT_SomeX = _tile
+                                                DAT_TileMapState.scanTileX = _tile
                                                     - DAT_ViewportRenderState.translationMatrix[_someY].addXgetTile;
-                                                DAT_PathFindingState.recomputeALGPathFindingTileMapUnk(
-                                                    1, (uint)(DAT_TileMapState.DAT_SomeX), (uint)(_someY), 1);
+                                                DAT_PathFindingState.floodFillAIInfoLayerFlag(
+                                                    1, (uint)(DAT_TileMapState.scanTileX), (uint)(_someY), 1);
                                             }
                                             break;
                                         }
@@ -290,8 +290,8 @@ namespace Map {
                             && (_totalHeight = (uint)DAT_TileMapState.DefaultHeightLayer[_tile],
                                 20 < (int)(DAT_TileMapState.HeightLayer[_tile] - _totalHeight))
                             && !_buildingID) {
-                            DAT_TileMapState.DAT_SomeTile = _tile;
-                            DAT_TileMapState.DAT_SomeY
+                            DAT_TileMapState.scanTile = _tile;
+                            DAT_TileMapState.scanTileY
                                 = (int)DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_tile];
                             MACRO_ASM_FILL_CARDINAL_PATH_CONNECTIONS();
                             MACRO_ASM_FILL_DIAGONAL_PATH_CONNECTIONS();
@@ -323,7 +323,7 @@ namespace Map {
                                         }
                                         _directionStep
                                             = DAT_TileMapState
-                                                  .directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][_direction]
+                                                  .directionTranslationMatrix[DAT_TileMapState.scanTileY][_direction]
                                             + _tile;
                                         if ((DAT_TileMapState.LogicLayer[_directionStep] & 0x10000100U)
                                             || (_neighbourTotalHeight
@@ -351,7 +351,7 @@ namespace Map {
                                             break;
                                         }
                                         _candidateTile
-                                            = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY]
+                                            = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY]
                                                                                          [_directionStep]
                                             + _tile;
                                         if (!(DAT_TileMapState.LogicLayer[_candidateTile] & 0x10000100U)
@@ -369,18 +369,18 @@ namespace Map {
                                 DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                     .wideValuesArray[DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].wide2]
                                     .tile = _tile;
-                                _directionStep = DAT_TileMapState.DAT_SomeY;
+                                _directionStep = DAT_TileMapState.scanTileY;
                                 DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                     .wideValuesArray[DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].wide2]
                                     .tile2 = DAT_TileMapState
-                                                 .directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][_direction]
+                                                 .directionTranslationMatrix[DAT_TileMapState.scanTileY][_direction]
                                     + _tile;
                                 DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].wide2++;
                                 DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].wide1++;
-                                DAT_TileMapState.DAT_SomeX
+                                DAT_TileMapState.scanTileX
                                     = _tile - DAT_ViewportRenderState.translationMatrix[_directionStep].addXgetTile;
-                                DAT_PathFindingState.updateAIZoneWithFloodFill0x20(
-                                    4, (uint)(DAT_TileMapState.DAT_SomeX), (uint)(_directionStep));
+                                DAT_PathFindingState.markWideAttackSpotSurroundings(
+                                    4, (uint)(DAT_TileMapState.scanTileX), (uint)(_directionStep));
                                 continue;
                             }
                             if (hackHit) {
@@ -390,7 +390,7 @@ namespace Map {
                                 DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                     .hackValuesArray[DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].hack2]
                                     .tile2 = DAT_TileMapState
-                                                 .directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][_directionStep]
+                                                 .directionTranslationMatrix[DAT_TileMapState.scanTileY][_directionStep]
                                     + _tile;
                                 _directionStep = DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].hack2;
                                 DAT_TileMapState.AIZoneLayer[DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
@@ -399,16 +399,16 @@ namespace Map {
                                 _tileDefaultHeight = DAT_TileMapState.AIZoneLayer[_tile];
                                 DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].hack2 = _directionStep + 1;
                                 if (_tileDefaultHeight) {
-                                    DAT_TileMapState.DAT_SomeX = _tile
-                                        - DAT_ViewportRenderState.translationMatrix[DAT_TileMapState.DAT_SomeY]
+                                    DAT_TileMapState.scanTileX = _tile
+                                        - DAT_ViewportRenderState.translationMatrix[DAT_TileMapState.scanTileY]
                                               .addXgetTile;
-                                    DAT_PathFindingState.recomputeALGPathFindingTileMapUnk(
+                                    DAT_PathFindingState.floodFillAIInfoLayerFlag(
                                         DAT_TroopValueState.attackInfo.someDistanceLimit,
-                                        (uint)(DAT_TileMapState.DAT_SomeX), (uint)(DAT_TileMapState.DAT_SomeY), 1);
+                                        (uint)(DAT_TileMapState.scanTileX), (uint)(DAT_TileMapState.scanTileY), 1);
                                 }
                             }
                             DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].hack1++;
-                            if (!(_logic & LogicHelpers::L_CRENEL_VARIATIONUnk)) {
+                            if (!(_logic & LogicHelpers::L_CRENEL_MERLON)) {
                                 _directionStep = (int)(char)DAT_TileMapState.AIZoneLayer[_tile];
                                 DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].scale1++;
                                 if ((_directionStep) && (_directionStep < DAT_TroopValueState.attackInfo.scaleZone)) {
@@ -428,7 +428,7 @@ namespace Map {
                                     }
                                     _candidateTile
                                         = DAT_TileMapState
-                                              .directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][_directionStep]
+                                              .directionTranslationMatrix[DAT_TileMapState.scanTileY][_directionStep]
                                         + _tile;
                                     // Height test nested, not joined with &&: that compiles differently.
                                     if (!(DAT_TileMapState.LogicLayer[_candidateTile] & 0x10000100U)) {
@@ -439,22 +439,22 @@ namespace Map {
                                                 .scaleValuesArray
                                                     [DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].scale2]
                                                 .tile = _tile;
-                                            _someY = DAT_TileMapState.DAT_SomeY;
+                                            _someY = DAT_TileMapState.scanTileY;
                                             DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                                 .scaleValuesArray
                                                     [DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].scale2]
                                                 .tile2 = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState
-                                                                 .DAT_SomeY][_directionStep]
+                                                                 .scanTileY][_directionStep]
                                                 + _tile;
                                             DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].scale2++;
                                             // Duplicated from the gate scan; the compiler merges the two tails into one
                                             // block, as in the original.
                                             if (DAT_TileMapState.AIZoneLayer[_tile] != 0) {
-                                                DAT_TileMapState.DAT_SomeX = _tile
+                                                DAT_TileMapState.scanTileX = _tile
                                                     - DAT_ViewportRenderState.translationMatrix[_someY].addXgetTile;
-                                                DAT_PathFindingState.recomputeALGPathFindingTileMapUnk(
+                                                DAT_PathFindingState.floodFillAIInfoLayerFlag(
                                                     DAT_TroopValueState.attackInfo.someDistanceLimit,
-                                                    (uint)(DAT_TileMapState.DAT_SomeX), (uint)(_someY), 1);
+                                                    (uint)(DAT_TileMapState.scanTileX), (uint)(_someY), 1);
                                             }
                                             break;
                                         }
@@ -471,11 +471,11 @@ namespace Map {
                                 *_pValueCount = (int)((undefined*)(*_pValueCount + 1));
                                 _pPathConnectionBase = (undefined*)(DAT_TileMapState.ptr_SpecialAreasArray);
                                 _pSpecialAreasBase = (undefined*)(DAT_TileMapState.ptr_PathConnectionLayer);
-                                DAT_TileMapState.DAT_SomeY
+                                DAT_TileMapState.scanTileY
                                     = (int)DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_tile];
-                                DAT_TileMapState.DAT_SomeTile = _tile;
-                                DAT_TileMapState.DAT_SomeX = _tile
-                                    - DAT_ViewportRenderState.translationMatrix[DAT_TileMapState.DAT_SomeY].addXgetTile;
+                                DAT_TileMapState.scanTile = _tile;
+                                DAT_TileMapState.scanTileX = _tile
+                                    - DAT_ViewportRenderState.translationMatrix[DAT_TileMapState.scanTileY].addXgetTile;
                                 MACRO_ASM_FILL_CARDINAL_PATH_CONNECTIONS();
                                 _directionStep = 0;
                                 // The decompiler encoded this scan as a label plus a fragment after the tile
@@ -485,12 +485,11 @@ namespace Map {
                                         != DAT_TroopValueState.attackInfo.startCon) {
                                         continue;
                                     }
-                                    if (DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].some1000ArrayIndex_2
-                                            < 1000
+                                    if (DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].gateValuesCount < 1000
                                         && (_teamsDifferent = this->getTileInTargetedBuildingTiles(_tile),
                                             !_teamsDifferent)) {
                                         _candidateTile
-                                            = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY]
+                                            = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY]
                                                                                          [_directionStep]
                                             + _tile;
                                         if ((DAT_TileMapState.LogicLayer[_candidateTile] & 0x10000100U)
@@ -502,26 +501,25 @@ namespace Map {
                                         }
                                         DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                             .gateValuesArray[DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
-                                                    .some1000ArrayIndex_2]
+                                                    .gateValuesCount]
                                             .tile = _tile;
-                                        _someY = DAT_TileMapState.DAT_SomeY;
+                                        _someY = DAT_TileMapState.scanTileY;
                                         DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                             .gateValuesArray[DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
-                                                    .some1000ArrayIndex_2]
+                                                    .gateValuesCount]
                                             .tile2
-                                            = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY]
+                                            = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY]
                                                                                          [_directionStep]
                                             + _tile;
-                                        DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].some1000ArrayIndex_2
-                                            = DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
-                                                  .some1000ArrayIndex_2
+                                        DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].gateValuesCount
+                                            = DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].gateValuesCount
                                             + 1;
                                         if (DAT_TileMapState.AIZoneLayer[_tile] != 0) {
-                                            DAT_TileMapState.DAT_SomeX
+                                            DAT_TileMapState.scanTileX
                                                 = _tile - DAT_ViewportRenderState.translationMatrix[_someY].addXgetTile;
-                                            DAT_PathFindingState.recomputeALGPathFindingTileMapUnk(
+                                            DAT_PathFindingState.floodFillAIInfoLayerFlag(
                                                 DAT_TroopValueState.attackInfo.someDistanceLimit,
-                                                (uint)(DAT_TileMapState.DAT_SomeX), (uint)(_someY), 1);
+                                                (uint)(DAT_TileMapState.scanTileX), (uint)(_someY), 1);
                                         }
                                     }
                                     break;
@@ -532,8 +530,8 @@ namespace Map {
                                     [DAT_BuildingsState.buildings[(short)_buildingID].buildingType]
                                 != 0) {
                                 if (!(DAT_TileMapState.LogicLayer[_tile] & 0xf000000U)) {
-                                    DAT_TileMapState.DAT_SomeTile = _tile;
-                                    DAT_TileMapState.DAT_SomeY
+                                    DAT_TileMapState.scanTile = _tile;
+                                    DAT_TileMapState.scanTileY
                                         = (int)DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_tile];
                                     _pValueCount = &DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].town1;
                                     *_pValueCount = (int)((undefined*)(*_pValueCount + 1));
@@ -549,7 +547,7 @@ namespace Map {
                                                 break;
                                             }
                                             uint _heightTown = DAT_TileMapState.getTotalHeightAtTile(
-                                                DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY]
+                                                DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY]
                                                                                            [_directionStep]
                                                 + _tile);
                                             if ((int)_defaultHeight <= (int)(_heightTown + 16)
@@ -562,7 +560,7 @@ namespace Map {
                                                     .townValuesArray
                                                         [DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].town2]
                                                     .tile2 = DAT_TileMapState
-                                                                 .directionTranslationMatrix[DAT_TileMapState.DAT_SomeY]
+                                                                 .directionTranslationMatrix[DAT_TileMapState.scanTileY]
                                                                                             [_directionStep]
                                                     + _tile;
                                                 DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].town2++;
@@ -580,8 +578,8 @@ namespace Map {
                                         if ((!_teamsDifferent)
                                             && (_teamsDifferent = this->attackInfoHasArch2Building((short)_buildingID),
                                                 !_teamsDifferent)) {
-                                            DAT_TileMapState.DAT_SomeTile = _tile;
-                                            DAT_TileMapState.DAT_SomeY
+                                            DAT_TileMapState.scanTile = _tile;
+                                            DAT_TileMapState.scanTileY
                                                 = (int)DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_tile];
                                             MACRO_ASM_FILL_CARDINAL_AI_ZONES();
                                             _specialArea = 0;
@@ -593,8 +591,8 @@ namespace Map {
                                                 _pSpecialArea += 2;
                                             } while ((int)_pSpecialArea < (int)&DAT_TileMapState.specialAreasArray[8]);
                                             if (0 < _specialArea) {
-                                                DAT_BuildingsState.buildings[(short)_buildingID]
-                                                    .unknownCounterTo10000_0x2b4 = (short)_specialArea;
+                                                DAT_BuildingsState.buildings[(short)_buildingID].adjacentSpecialArea
+                                                    = (short)_specialArea;
                                                 _teamsDifferent = DAT_BuildingsState.hasHumanPlayerUnitsOnBuilding(
                                                     (short)_buildingID);
                                                 if (_teamsDifferent) {
