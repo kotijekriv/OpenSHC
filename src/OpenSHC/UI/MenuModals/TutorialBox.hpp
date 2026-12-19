@@ -15,8 +15,6 @@ namespace UI {
 
             void __cdecl MenuModalRenderFunction_TutorialBox_Thunk(int x, int y, int width, int height);
 
-            void __cdecl MenuModalRenderFunction_TutorialBox(int x, int y, int width, int height);
-
         } // namespace TutorialBox
     } // namespace MenuModals
 } // namespace UI

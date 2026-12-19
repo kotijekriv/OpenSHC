@@ -1,4 +1,4 @@
-"""Build OpenSHC.dll with the object compiles run in parallel, then link through build.bat.
+"""Build OpenSHC.exe (or $OPENSHC_TARGET) with the object compiles run in parallel, then link through build.bat.
 
 usage: build_parallel.py [-j N] [--max N] [--no-link] [--no-configure] [--dry-run] [filter...]
 
@@ -6,9 +6,9 @@ The presets use the NMake Makefiles generator and nmake has no -j, so a full bui
 whole source list compiles one file at a time on one core. This script does the bulk of
 that work concurrently and then hands the result back to the normal build:
 
-  1. configure with the RelWithDebInfo preset, exactly as build.bat does;
+  1. configure with the RelWithDebInfo preset ($OPENSHC_PRESET), exactly as build.bat does;
   2. build the precompiled header, which every other object depends on;
-  3. compile every out-of-date object of the OpenSHC.dll target, -j at a time;
+  3. compile every out-of-date object of the target, -j at a time;
   4. run build_quiet.py, which assembles the .asm, links, and gives the verdict.
 
 It is not a second build system. Step 3 replays the command nmake would have run for each
@@ -45,11 +45,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import common
-from common import BUILD_DIR, PDB_ERROR_RE, TMP, build_env, kill_pdb_server, win_cmd
+from common import BUILD_DIR, PDB_ERROR_RE, PRESET, TMP, build_env, kill_pdb_server, win_cmd
 
 HERE = Path(__file__).resolve().parent
-PRESET = "RelWithDebInfo"
-TARGET_DIR = BUILD_DIR / "CMakeFiles/OpenSHC.dll.dir"
+TARGET_DIR = BUILD_DIR / ("CMakeFiles/%s.dir" % common.TARGET)
 RSP_DIR = TMP / "rsp"
 WINDOWS = os.name == "nt"
 
@@ -90,7 +89,6 @@ parser.add_argument("--no-configure", action="store_true",
 parser.add_argument("--dry-run", action="store_true", help="list what would be compiled")
 parser.add_argument("filter", nargs="*",
                     help="only objects whose path contains one of these, e.g. Map/Buildings")
-args = parser.parse_args()
 
 
 # ---------------------------------------------------------------- wine paths
@@ -208,7 +206,7 @@ def win_argv(argv):
 # ---------------------------------------------------------------- preset environment
 
 def preset_environment():
-    """The `environment` block of the RelWithDebInfo build preset, as the build sees it.
+    """The `environment` block of the build preset, as the build sees it.
 
     build.bat gets this from CMakePresets.json when it runs `cmake --build --preset`, so a
     compiler invoked directly - as this script does - has to set it up itself or cl.exe
@@ -296,7 +294,7 @@ def read_jobs():
     pch, jobs = None, []
     for rule in RULE_RE.finditer(text):
         dep = unquote(rule.group("dep"))
-        if "OpenSHC.dll.dir" not in dep:
+        if common.TARGET + ".dir" not in dep:
             continue
         obj = dep[:-2]  # the rule names the .obj.d, we want the .obj
         body = rule.group("body").strip()
@@ -315,7 +313,7 @@ def read_jobs():
         # derive the source from the object path: no drive-letter mapping needed, and it is
         # the path the rest of the tooling (the sources list, git) uses
         rel = obj.replace("\\", "/")
-        prefix = "CMakeFiles/OpenSHC.dll.dir/"
+        prefix = "CMakeFiles/%s.dir/" % common.TARGET
         source = rel[len(prefix):-4] if rel.startswith(prefix) and rel.endswith(".obj") else None
         if source is not None and not (common.ROOT / source).exists():
             source = None  # generated, e.g. the PCH's own cmake_pch.cxx
@@ -416,95 +414,102 @@ def compile_all(jobs, env, jobcount):
 
 # ---------------------------------------------------------------- main
 
-if not args.no_configure:
-    print("configuring with preset %s" % PRESET, file=sys.stderr)
-    configure = subprocess.run(win_cmd(r".\cmakew", "--preset", PRESET),
-                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                               stdin=subprocess.DEVNULL, env=preset_environment())
-    if configure.returncode:
-        sys.stdout.write(configure.stdout.decode("utf-8", "replace")[-4000:])
+def main():
+    args = parser.parse_args()
+
+    if not args.no_configure:
+        print("configuring with preset %s" % PRESET, file=sys.stderr)
+        configure = subprocess.run(win_cmd(r".\cmakew", "--preset", PRESET),
+                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                   stdin=subprocess.DEVNULL, env=preset_environment())
+        if configure.returncode:
+            sys.stdout.write(configure.stdout.decode("utf-8", "replace")[-4000:])
+            print("BUILD_FAIL")
+            raise SystemExit(1)
+
+    pch, jobs = read_jobs()
+    if args.filter:
+        wanted = [f.replace("\\", "/") for f in args.filter]
+        jobs = [j for j in jobs if any(f in j.obj for f in wanted)]
+        if not jobs:
+            sys.exit("no object matches %s" % ", ".join(args.filter))
+    env = preset_environment()
+    jobcount = args.jobs or (os.cpu_count() or 1)
+
+    pch_stale = out_of_date(pch)
+    if args.dry_run:
+        stale = [j for j in jobs if out_of_date(j)]
+        for job in stale:
+            print(job.name)
+        print("%d of %d object(s) out of date%s"
+              % (len(stale), len(jobs), "; the PCH too, which makes every object stale"
+                 if pch_stale else ""))
+        raise SystemExit(0)
+
+    failed = []
+    if pch_stale:
+        # Serial and first: every other object reads this .pch, and they would all miss or race it.
+        print("building the precompiled header", file=sys.stderr)
+        if not run_job(pch, env).ok:
+            failed = [pch]
+        else:
+            # build.make has a rule of its own for the .pch:
+            #   cmake_pch.cxx.pch: cmake_pch.cxx.obj -> cmake -E touch_nocreate <.pch>
+            # /Yc writes the .pch before the .obj, so nmake would run that touch the next time
+            # it is asked to build anything - which is *after* this script has compiled every
+            # object. The .pch is a prerequisite of all of them, so that one touch would leave
+            # the whole target out of date again and nmake would rebuild all 1138 serially,
+            # throwing away the work this script just did. Do the touch here instead, at the
+            # point a serial build would have done it: before any object is compiled.
+            os.utime(TARGET_DIR / "cmake_pch.cxx.pch", None)
+
+    # After the PCH, never before: it is a prerequisite of every object, so a rebuilt (and
+    # freshly touched) .pch legitimately makes all of them stale. Scanning first would report
+    # only the handful that were already missing and leave the rest to nmake, one at a time.
+    stale = [j for j in jobs if out_of_date(j)] if not failed else []
+
+    if not failed and stale:
+        print("compiling %d of %d object(s), %d at a time" % (len(stale), len(jobs), jobcount),
+              file=sys.stderr)
+        failed = compile_all(stale, env, jobcount)
+        pdb_hit = [j for j in failed if PDB_ERROR_RE.search(j.output)]
+        if pdb_hit:
+            # A wedged PDB server fails whatever happened to be compiling at the time and says
+            # nothing about those sources; see the note in build_quiet.py.
+            print("note: %d PDB server error(s), restarting mspdbsrv.exe and retrying those"
+                  % len(pdb_hit), file=sys.stderr)
+            kill_pdb_server()
+            still = compile_all(pdb_hit, env, 1)
+            failed = [j for j in failed if j not in pdb_hit] + still
+    elif not failed:
+        print("every object is up to date", file=sys.stderr)
+
+    log = TMP / "build_parallel.log"
+    with open(log, "w", encoding="utf-8") as out:
+        for job in failed:
+            out.write("=== %s\n%s\n" % (job.name, job.output))
+
+    if failed:
+        # Report like build_quiet.py: the compiler lines only, source paths shortened.
+        lines = [line for job in failed for line in job.output.splitlines()
+                 if re.search(r" error [A-Z]+\d|fatal error|warning C4700|warning C4715", line)]
+        for line in lines[:args.max]:
+            print(re.sub(r"^.*src.OpenSHC.", "", line))
+        print("%d object(s) failed to compile (full output: %s)" % (len(failed), log), file=sys.stderr)
         print("BUILD_FAIL")
         raise SystemExit(1)
 
-pch, jobs = read_jobs()
-if args.filter:
-    wanted = [f.replace("\\", "/") for f in args.filter]
-    jobs = [j for j in jobs if any(f in j.obj for f in wanted)]
-    if not jobs:
-        sys.exit("no object matches %s" % ", ".join(args.filter))
-env = preset_environment()
-jobcount = args.jobs or (os.cpu_count() or 1)
+    if args.no_link:
+        print("%d object(s) compiled; not linking" % len(stale), file=sys.stderr)
+        print("BUILD_OK")
+        raise SystemExit(0)
 
-pch_stale = out_of_date(pch)
-if args.dry_run:
-    stale = [j for j in jobs if out_of_date(j)]
-    for job in stale:
-        print(job.name)
-    print("%d of %d object(s) out of date%s"
-          % (len(stale), len(jobs), "; the PCH too, which makes every object stale"
-             if pch_stale else ""))
-    raise SystemExit(0)
+    # Hand back to the normal build for the .asm, the link and the verdict. It is an incremental
+    # build now, so it only picks up what is left - including anything this script chose to skip.
+    print("linking through build_quiet.py", file=sys.stderr)
+    raise SystemExit(subprocess.run([sys.executable, str(HERE / "build_quiet.py"),
+                                     "--max", str(args.max)]).returncode)
 
-failed = []
-if pch_stale:
-    # Serial and first: every other object reads this .pch, and they would all miss or race it.
-    print("building the precompiled header", file=sys.stderr)
-    if not run_job(pch, env).ok:
-        failed = [pch]
-    else:
-        # build.make has a rule of its own for the .pch:
-        #   cmake_pch.cxx.pch: cmake_pch.cxx.obj -> cmake -E touch_nocreate <.pch>
-        # /Yc writes the .pch before the .obj, so nmake would run that touch the next time
-        # it is asked to build anything - which is *after* this script has compiled every
-        # object. The .pch is a prerequisite of all of them, so that one touch would leave
-        # the whole target out of date again and nmake would rebuild all 1138 serially,
-        # throwing away the work this script just did. Do the touch here instead, at the
-        # point a serial build would have done it: before any object is compiled.
-        os.utime(TARGET_DIR / "cmake_pch.cxx.pch", None)
 
-# After the PCH, never before: it is a prerequisite of every object, so a rebuilt (and
-# freshly touched) .pch legitimately makes all of them stale. Scanning first would report
-# only the handful that were already missing and leave the rest to nmake, one at a time.
-stale = [j for j in jobs if out_of_date(j)] if not failed else []
-
-if not failed and stale:
-    print("compiling %d of %d object(s), %d at a time" % (len(stale), len(jobs), jobcount),
-          file=sys.stderr)
-    failed = compile_all(stale, env, jobcount)
-    pdb_hit = [j for j in failed if PDB_ERROR_RE.search(j.output)]
-    if pdb_hit:
-        # A wedged PDB server fails whatever happened to be compiling at the time and says
-        # nothing about those sources; see the note in build_quiet.py.
-        print("note: %d PDB server error(s), restarting mspdbsrv.exe and retrying those"
-              % len(pdb_hit), file=sys.stderr)
-        kill_pdb_server()
-        still = compile_all(pdb_hit, env, 1)
-        failed = [j for j in failed if j not in pdb_hit] + still
-elif not failed:
-    print("every object is up to date", file=sys.stderr)
-
-log = TMP / "build_parallel.log"
-with open(log, "w", encoding="utf-8") as out:
-    for job in failed:
-        out.write("=== %s\n%s\n" % (job.name, job.output))
-
-if failed:
-    # Report like build_quiet.py: the compiler lines only, source paths shortened.
-    lines = [line for job in failed for line in job.output.splitlines()
-             if re.search(r" error [A-Z]+\d|fatal error|warning C4700|warning C4715", line)]
-    for line in lines[:args.max]:
-        print(re.sub(r"^.*src.OpenSHC.", "", line))
-    print("%d object(s) failed to compile (full output: %s)" % (len(failed), log), file=sys.stderr)
-    print("BUILD_FAIL")
-    raise SystemExit(1)
-
-if args.no_link:
-    print("%d object(s) compiled; not linking" % len(stale), file=sys.stderr)
-    print("BUILD_OK")
-    raise SystemExit(0)
-
-# Hand back to the normal build for the .asm, the link and the verdict. It is an incremental
-# build now, so it only picks up what is left - including anything this script chose to skip.
-print("linking through build_quiet.py", file=sys.stderr)
-raise SystemExit(subprocess.run([sys.executable, str(HERE / "build_quiet.py"),
-                                 "--max", str(args.max)]).returncode)
+if __name__ == "__main__":
+    main()

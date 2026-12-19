@@ -17,7 +17,7 @@ namespace Map {
         using OpenSHC::Map::Units::States::UnitState;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        int __cdecl FindFirstOpponentWithKeep();
+        void __cdecl UpdateLaddermanSetClimbData(int unitID);
 
         void __cdecl DetachLadderman(int unitID);
 
@@ -44,6 +44,32 @@ namespace Map {
         void __cdecl PlayArmoryIsFullWarning();
 
         BOOLEnum __cdecl CurrentUnitHasHealer();
+
+        void __cdecl UpgradeMapUnitsTo_117();
+
+        void __cdecl UpgradeMapUnitsTo_UnknownVersion2();
+
+        void __cdecl UpgradeMapUnitsTo_114();
+
+        void __cdecl UpgradeMapUnitsTo_112();
+
+        void __cdecl UpgradeMapUnitsTo_100();
+
+        void __cdecl UpgradeMapUnitsTo_UnknownVersion1();
+
+        void __cdecl UpgradeMapUnitsAttackTileLogicTo_122();
+
+        void __cdecl UpgradeMapUnitsTo_130();
+
+        void __cdecl UpgradeMapUnitsTo_149();
+
+        void __cdecl UpgradeMapUnitsTo_154();
+
+        void __cdecl UpgradeMapUnitsTo_155();
+
+        void __cdecl VersionUpgradeMapUnitsLordHealthTo_169();
+
+        void __cdecl UpgradeMapUnitsTo_170();
 
         void __cdecl UpdateBurningMan();
 
