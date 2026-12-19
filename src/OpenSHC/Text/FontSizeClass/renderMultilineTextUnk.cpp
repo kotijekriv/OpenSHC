@@ -10,7 +10,7 @@ namespace Text {
         char* text, int xPos, int yPos, int maxWidth, BGR24 color, int blendStrength, int modeUnk)
     {
         int _textLength = strlen(text);
-        int _textWidthOrWordLength = MACRO_CALL_MEMBER(FontSizeClass_Func::getWidthOfText, this)(text, _textLength);
+        int _textWidthOrWordLength = this->getWidthOfText(text, _textLength);
 
         int maxXPosition = xPos + maxWidth;
         int _runXPos = xPos;
@@ -22,22 +22,21 @@ namespace Text {
         int singleLineHeight = (this->lineHeight_0x14 * 38) >> 5;
         int whiteSpaceWidth = this->whiteSpaceWidth_0x1c;
         int yLineOffset = singleLineHeight;
-        if (DAT_TextManagerObject::instance.field_0x34) {
-            singleLineHeight = DAT_TextManagerObject::instance.field_0x34;
+        if (DAT_TextManagerObject.field_0x34) {
+            singleLineHeight = DAT_TextManagerObject.field_0x34;
         }
-        if (DAT_TextManagerObject::instance.field_0x30) {
+        if (DAT_TextManagerObject.field_0x30) {
             whiteSpaceWidth = 0;
         }
-        DAT_TextManagerObject::instance.field_0x4 = 0;
+        DAT_TextManagerObject.field_0x4 = 0;
         if (_textLength <= 0) {
             return 0;
         }
 
         if (_textWidthOrWordLength <= maxWidth) {
-            DAT_TextManagerObject::instance.field_0x4 += singleLineHeight;
+            DAT_TextManagerObject.field_0x4 += singleLineHeight;
             if (modeUnk == 0) {
-                MACRO_CALL_MEMBER(FontSizeClass_Func::renderText, this)(
-                    text, _textLength, _runXPos, _runYPos, color, blendStrength);
+                this->renderText(text, _textLength, _runXPos, _runYPos, color, blendStrength);
                 return _textWidthOrWordLength;
             } else if (modeUnk == 1) {
                 return yLineOffset;
@@ -51,16 +50,15 @@ namespace Text {
             int _wordStartIndex;
             // from here on the variable holds the length of the current word: the original keeps both values
             // in one stack slot, and with a variable of its own the word length moves six other locals
-            _textWidthOrWordLength = MACRO_CALL_MEMBER(FontSizeClass_Func::getWordStartingFromPos, this)(
+            _textWidthOrWordLength = this->getWordStartingFromPos(
                 text, _nextWordCutStartIndex, _wordReceiver, sizeof(_wordReceiver) - 1, &_wordStartIndex);
             if (!_textWidthOrWordLength) {
                 break;
             }
             _nextWordCutStartIndex += _wordStartIndex + _textWidthOrWordLength;
-            int _wordWidth
-                = MACRO_CALL_MEMBER(FontSizeClass_Func::getWidthOfText, this)(_wordReceiver, _textWidthOrWordLength);
+            int _wordWidth = this->getWidthOfText(_wordReceiver, _textWidthOrWordLength);
             if (_wordWidth > maxWidth) {
-                int charWidth = MACRO_CALL_MEMBER(FontSizeClass_Func::getCharWidthUnk, this)('-');
+                int charWidth = this->getCharWidthUnk('-');
 
                 int renderedChars = 0;
                 do {
@@ -71,8 +69,7 @@ namespace Text {
                     int wordReceiverBufferLength = strlen(_wordReceiver) + 1;
                     int length = 1;
                     for (; length < wordReceiverBufferLength; ++length) {
-                        if (MACRO_CALL_MEMBER(FontSizeClass_Func::getWidthOfText, this)(_wordReceiver, length)
-                            > remainingWidth) {
+                        if (this->getWidthOfText(_wordReceiver, length) > remainingWidth) {
                             break;
                         }
                     }
@@ -84,12 +81,10 @@ namespace Text {
                         }
                     } else {
 
-                        int measuredWordWidth
-                            = MACRO_CALL_MEMBER(FontSizeClass_Func::getWidthOfText, this)(_wordReceiver, length);
+                        int measuredWordWidth = this->getWidthOfText(_wordReceiver, length);
 
                         if (modeUnk == 0) {
-                            MACRO_CALL_MEMBER(FontSizeClass_Func::renderText, this)(
-                                _wordReceiver, length, _runXPos, _runYPos, color, blendStrength);
+                            this->renderText(_wordReceiver, length, _runXPos, _runYPos, color, blendStrength);
                         }
 
                         renderedChars += length;
@@ -100,8 +95,7 @@ namespace Text {
                         }
 
                         if (modeUnk == 0) {
-                            MACRO_CALL_MEMBER(FontSizeClass_Func::renderText, this)(
-                                "-", sizeof(char), _runXPos, _runYPos, color, blendStrength);
+                            this->renderText("-", sizeof(char), _runXPos, _runYPos, color, blendStrength);
                         }
 
                         for (int i = 0; i < (int)sizeof(_wordReceiver); ++i) {
@@ -122,7 +116,7 @@ namespace Text {
                     yLineOffset += singleLineHeight;
                     writtenWords = 0;
 
-                    if (DAT_TextManagerObject::instance.field_0x30) {
+                    if (DAT_TextManagerObject.field_0x30) {
                         stopRenderingUnk = TRUE;
                     }
                 } while (renderedChars < _textWidthOrWordLength && !stopRenderingUnk);
@@ -142,15 +136,14 @@ namespace Text {
                 yLineOffset += singleLineHeight;
                 writtenWords = 0;
 
-                DAT_TextManagerObject::instance.field_0x4 += singleLineHeight;
-                if (DAT_TextManagerObject::instance.field_0x30) {
+                DAT_TextManagerObject.field_0x4 += singleLineHeight;
+                if (DAT_TextManagerObject.field_0x30) {
                     break;
                 }
             }
 
             if (modeUnk == 0) {
-                MACRO_CALL_MEMBER(FontSizeClass_Func::renderText, this)(
-                    _wordReceiver, _textWidthOrWordLength, _runXPos, _runYPos, color, blendStrength);
+                this->renderText(_wordReceiver, _textWidthOrWordLength, _runXPos, _runYPos, color, blendStrength);
             }
 
             ++writtenWords;
@@ -163,7 +156,7 @@ namespace Text {
         }
 
         if (writtenWords != 0) {
-            DAT_TextManagerObject::instance.field_0x4 += singleLineHeight;
+            DAT_TextManagerObject.field_0x4 += singleLineHeight;
         }
 
         if (modeUnk == 1) {
