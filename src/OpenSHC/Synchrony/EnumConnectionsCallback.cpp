@@ -17,28 +17,28 @@ namespace Synchrony {
     BOOLEnum __stdcall EnumConnectionsCallback(LPCGUID lpguidSP, LPVOID lpConnection, DWORD dwConnectionSize,
         LPCDPNAME lpName, DWORD dwFlags, LPVOID lpContext)
     {
-        if (DAT_GameSynchronyState::instance.scrollBarItemCount >= countof(DAT_GameSynchronyState::instance.guids)) {
+        if (DAT_GameSynchronyState.scrollBarItemCount >= countof(DAT_GameSynchronyState.guids)) {
             return FALSE;
         }
         // TCP/IP, IPX and modem keep the first three slots; any other provider is added after them.
-        int slot = DAT_GameSynchronyState::instance.scrollBarItemCount;
+        int slot = DAT_GameSynchronyState.scrollBarItemCount;
         // The SDK's inline IsEqualGUID: the original keeps the count in a register across the three calls, which
-        // needs the callee's body. OS_Func::isEqualGUID calls the game's copy, after which the count is reloaded.
-        if (IsEqualGUID(*lpguidSP, GUID_DPSPGUID_TCPIP::instance)) {
+        // needs the callee's body. OS::isEqualGUID calls the game's copy, after which the count is reloaded.
+        if (IsEqualGUID(*lpguidSP, GUID_DPSPGUID_TCPIP)) {
             slot = 0;
-        } else if (IsEqualGUID(*lpguidSP, GUID_DPSPGUID_IPX::instance)) {
+        } else if (IsEqualGUID(*lpguidSP, GUID_DPSPGUID_IPX)) {
             slot = 1;
-        } else if (IsEqualGUID(*lpguidSP, GUID_DPSPGUID_MODEM::instance)) {
+        } else if (IsEqualGUID(*lpguidSP, GUID_DPSPGUID_MODEM)) {
             slot = 2;
         } else {
-            ++DAT_GameSynchronyState::instance.scrollBarItemCount;
+            ++DAT_GameSynchronyState.scrollBarItemCount;
         }
-        WCHAR* const name = (WCHAR*)MACRO_CALL(OS_Func::_malloc)((wcslen(lpName->lpszShortName) + 2) * sizeof(WCHAR));
-        DAT_GameSynchronyState::instance.providerNames[slot] = name;
+        WCHAR* const name = (WCHAR*)OS::_malloc((wcslen(lpName->lpszShortName) + 2) * sizeof(WCHAR));
+        DAT_GameSynchronyState.providerNames[slot] = name;
         wcscpy(name, lpName->lpszShortName);
-        DAT_GameSynchronyState::instance.guids[slot] = (GUID*)GlobalLock(GlobalAlloc(GHND, sizeof(GUID)));
-        if (DAT_GameSynchronyState::instance.guids[slot] != NULL) {
-            *DAT_GameSynchronyState::instance.guids[slot] = *lpguidSP;
+        DAT_GameSynchronyState.guids[slot] = (GUID*)GlobalLock(GlobalAlloc(GHND, sizeof(GUID)));
+        if (DAT_GameSynchronyState.guids[slot] != NULL) {
+            *DAT_GameSynchronyState.guids[slot] = *lpguidSP;
         }
         return TRUE;
     }
