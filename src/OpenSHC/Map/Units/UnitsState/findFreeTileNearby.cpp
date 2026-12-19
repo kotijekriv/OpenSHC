@@ -82,12 +82,13 @@ namespace Map {
                 for (int i = 0; i < 9; ++i) {
                     // Called directly: the original has xyAreValid's body here, with its arguments evaluated from
                     // the right. A call through the resolver is not inlined.
-                    if (!DAT_ViewportRenderState.xyAreValid(DAT_UnitPropertiesDefinedData.field_0x1213c[i].x + _originX,
-                            DAT_UnitPropertiesDefinedData.field_0x1213c[i].y + _originY)) {
+                    if (!DAT_ViewportRenderState.xyAreValid(
+                            DAT_UnitPropertiesDefinedData.northTileCheckOffsets[i].x + _originX,
+                            DAT_UnitPropertiesDefinedData.northTileCheckOffsets[i].y + _originY)) {
                         continue;
                     }
-                    uint _checkX = DAT_UnitPropertiesDefinedData.field_0x1213c[i].x + _originX;
-                    uint _checkY = DAT_UnitPropertiesDefinedData.field_0x1213c[i].y + _originY;
+                    uint _checkX = DAT_UnitPropertiesDefinedData.northTileCheckOffsets[i].x + _originX;
+                    uint _checkY = DAT_UnitPropertiesDefinedData.northTileCheckOffsets[i].y + _originY;
                     int _checkTile = DAT_ViewportRenderState.translationMatrix[_checkY].addXgetTile + _checkX;
                     if ((DAT_TileMapState.LogicLayer[_checkTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                         _northTile = 0;
@@ -96,9 +97,8 @@ namespace Map {
                     if ((DAT_TileMapState.LogicLayer[_checkTile]
                             & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                                 | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
-                                | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY
-                                | LogicHelpers::L_MOAT))
+                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_FARM_FIELD_HOP
+                                | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT))
                             != 0
                         || (DAT_TileMapState.BuildingLayer[_checkTile] != 0
                             && DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[_checkTile]].buildingType
@@ -110,12 +110,13 @@ namespace Map {
             }
             if (_eastTile != 0) {
                 for (int i = 0; i < 9; ++i) {
-                    if (!DAT_ViewportRenderState.xyAreValid(DAT_UnitPropertiesDefinedData.field_0x12184[i].x + _originX,
-                            DAT_UnitPropertiesDefinedData.field_0x12184[i].y + _originY)) {
+                    if (!DAT_ViewportRenderState.xyAreValid(
+                            DAT_UnitPropertiesDefinedData.eastTileCheckOffsets[i].x + _originX,
+                            DAT_UnitPropertiesDefinedData.eastTileCheckOffsets[i].y + _originY)) {
                         continue;
                     }
-                    uint _checkX = DAT_UnitPropertiesDefinedData.field_0x12184[i].x + _originX;
-                    uint _checkY = DAT_UnitPropertiesDefinedData.field_0x12184[i].y + _originY;
+                    uint _checkX = DAT_UnitPropertiesDefinedData.eastTileCheckOffsets[i].x + _originX;
+                    uint _checkY = DAT_UnitPropertiesDefinedData.eastTileCheckOffsets[i].y + _originY;
                     int _checkTile = DAT_ViewportRenderState.translationMatrix[_checkY].addXgetTile + _checkX;
                     if ((DAT_TileMapState.LogicLayer[_checkTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                         _eastTile = 0;
@@ -124,9 +125,8 @@ namespace Map {
                     if ((DAT_TileMapState.LogicLayer[_checkTile]
                             & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                                 | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
-                                | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY
-                                | LogicHelpers::L_MOAT))
+                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_FARM_FIELD_HOP
+                                | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT))
                             != 0
                         || (DAT_TileMapState.BuildingLayer[_checkTile] != 0
                             && DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[_checkTile]].buildingType
@@ -138,12 +138,13 @@ namespace Map {
             }
             if (_southTile != 0) {
                 for (int i = 0; i < 9; ++i) {
-                    if (!DAT_ViewportRenderState.xyAreValid(DAT_UnitPropertiesDefinedData.field_0x121cc[i].x + _originX,
-                            DAT_UnitPropertiesDefinedData.field_0x121cc[i].y + _originY)) {
+                    if (!DAT_ViewportRenderState.xyAreValid(
+                            DAT_UnitPropertiesDefinedData.southTileCheckOffsets[i].x + _originX,
+                            DAT_UnitPropertiesDefinedData.southTileCheckOffsets[i].y + _originY)) {
                         continue;
                     }
-                    uint _checkX = DAT_UnitPropertiesDefinedData.field_0x121cc[i].x + _originX;
-                    uint _checkY = DAT_UnitPropertiesDefinedData.field_0x121cc[i].y + _originY;
+                    uint _checkX = DAT_UnitPropertiesDefinedData.southTileCheckOffsets[i].x + _originX;
+                    uint _checkY = DAT_UnitPropertiesDefinedData.southTileCheckOffsets[i].y + _originY;
                     int _checkTile = DAT_ViewportRenderState.translationMatrix[_checkY].addXgetTile + _checkX;
                     if ((DAT_TileMapState.LogicLayer[_checkTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                         _southTile = 0;
@@ -152,9 +153,8 @@ namespace Map {
                     if ((DAT_TileMapState.LogicLayer[_checkTile]
                             & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                                 | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
-                                | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY
-                                | LogicHelpers::L_MOAT))
+                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_FARM_FIELD_HOP
+                                | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT))
                             != 0
                         || (DAT_TileMapState.BuildingLayer[_checkTile] != 0
                             && DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[_checkTile]].buildingType
@@ -166,12 +166,13 @@ namespace Map {
             }
             if (_westTile != 0) {
                 for (int i = 0; i < 9; ++i) {
-                    if (!DAT_ViewportRenderState.xyAreValid(DAT_UnitPropertiesDefinedData.field_0x12214[i].x + _originX,
-                            DAT_UnitPropertiesDefinedData.field_0x12214[i].y + _originY)) {
+                    if (!DAT_ViewportRenderState.xyAreValid(
+                            DAT_UnitPropertiesDefinedData.westTileCheckOffsets[i].x + _originX,
+                            DAT_UnitPropertiesDefinedData.westTileCheckOffsets[i].y + _originY)) {
                         continue;
                     }
-                    uint _checkX = DAT_UnitPropertiesDefinedData.field_0x12214[i].x + _originX;
-                    uint _checkY = DAT_UnitPropertiesDefinedData.field_0x12214[i].y + _originY;
+                    uint _checkX = DAT_UnitPropertiesDefinedData.westTileCheckOffsets[i].x + _originX;
+                    uint _checkY = DAT_UnitPropertiesDefinedData.westTileCheckOffsets[i].y + _originY;
                     int _checkTile = DAT_ViewportRenderState.translationMatrix[_checkY].addXgetTile + _checkX;
                     if ((DAT_TileMapState.LogicLayer[_checkTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                         _westTile = 0;
@@ -180,9 +181,8 @@ namespace Map {
                     if ((DAT_TileMapState.LogicLayer[_checkTile]
                             & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                                 | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
-                                | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY
-                                | LogicHelpers::L_MOAT))
+                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_FARM_FIELD_HOP
+                                | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT))
                             != 0
                         || (DAT_TileMapState.BuildingLayer[_checkTile] != 0
                             && DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[_checkTile]].buildingType
