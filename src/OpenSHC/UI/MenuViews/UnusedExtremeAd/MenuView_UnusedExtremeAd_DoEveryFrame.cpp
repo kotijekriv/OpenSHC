@@ -2,7 +2,8 @@
 
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/UnusedExtremeAd.func.hpp"
+#include "OpenSHC/Util/Timing.func.hpp"
 
 #include "OpenSHC/Globals/DAT_00ed278c.hpp"
 #include "OpenSHC/Globals/DAT_MouseState.hpp"
@@ -18,27 +19,27 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004E1AA0
         void UnusedExtremeAd::MenuView_UnusedExtremeAd_DoEveryFrame()
         {
-            if (!MACRO_CALL(UI::Helpers_Func::TicksSinceCounterStart)()) {
+            if (!OpenSHC::Util::Timing::TicksSinceCounterStart()) {
                 return;
             }
-            if (DAT_MouseState::instance.rightClickStop) {
-                MACRO_CALL(UI::Credits_Func::StopCreditsPlaybackAndSounds)();
+            if (DAT_MouseState.rightClickStop) {
+                UI::Credits::StopCreditsPlaybackAndSounds();
             }
-            if (DAT_MouseState::instance.leftClickStart
-                && MACRO_CALL(UI::Helpers_Func::FindCampaignMapHotspotAtMouse)() == 1) {
-                MACRO_CALL(UI::Credits_Func::EndCreditsSegmentAndAdvanceToNext)();
-                ++DAT_00ed278c::instance;
-                if (DAT_00ed278c::instance == 3) {
-                    DAT_WindowAndDirectDraw::instance.postWindowCloseMessage = 1;
+            if (DAT_MouseState.leftClickStart
+                && OpenSHC::UI::MenuItems::UnusedExtremeAd::FindCampaignMapHotspotAtMouse() == 1) {
+                UI::Credits::EndCreditsSegmentAndAdvanceToNext();
+                ++DAT_00ed278c;
+                if (DAT_00ed278c == 3) {
+                    DAT_WindowAndDirectDraw.postWindowCloseMessage = 1;
                 }
             }
-            MACRO_CALL(Rendering_Func::ProcessCreditsScriptCommands)();
-            if (DAT_UnknownBinkIndex::instance < DAT_UnknownBinkCount::instance) {
-                MACRO_CALL(Rendering_Func::RenderActiveCreditsElements)();
+            OpenSHC::UI::Credits::ProcessCreditsScriptCommands();
+            if (DAT_UnknownBinkIndex < DAT_UnknownBinkCount) {
+                OpenSHC::UI::Credits::RenderActiveCreditsElements();
             }
-            ++INT_00ed3140::instance;
-            if (DAT_UnknownBinkIndex::instance >= DAT_UnknownBinkCount::instance) {
-                DAT_WindowAndDirectDraw::instance.postWindowCloseMessage = 1;
+            ++INT_00ed3140;
+            if (DAT_UnknownBinkIndex >= DAT_UnknownBinkCount) {
+                DAT_WindowAndDirectDraw.postWindowCloseMessage = 1;
             }
         }
 
