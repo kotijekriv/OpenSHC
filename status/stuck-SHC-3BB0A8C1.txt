@@ -50,7 +50,6 @@ SHC_3BB0A8C1_0x004A79A0 | 71.7% | 96.6% | 71.7% | MIX, RET - 327/323 instruction
 
 SHC_3BB0A8C1_0x00524EF0 | 72.6% | 97.4% | 72.6% | MIX, RET - 116/110 instructions, 6 of mismatched kind, registers diverge after the first structural difference; declaration-order search over 2 run(s): no gain; status note: dop2_Codegen sinks the next pair's unitID load into the swap arm as a 16-bit copy, so it never becomes a register candidate and the bubble-sort counter takes ebx; the original loads all four pair values before the test and keeps the counter in the tribeID parameter slot (pointer, short-typed and reused-variable forms tried); no TU-symbol-count dependence
 
-SHC_3BB0A8C1_0x0051E300 | 73.7% | 87.2% | 70.5% | MIX - 989/994 instructions, 17 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; status note: zero kept in ebx as a byte-class constant (original: zero in edi, _logic in ebx, byte compares as immediates); the zero piece benefit is +2 where the original is <= 0
 
 SHC_3BB0A8C1_0x00539DF0 | 74.0% | 97.4% | 87.4% | MIX - 117/115 instructions, 6 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: Asm differs
 

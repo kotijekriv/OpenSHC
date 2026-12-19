@@ -46327,7 +46327,7 @@ SHC_3BB0A8C1_0x0051E2F2 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051E2F3 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0051E300 | 89.7% | the inline-assembly neighbour fills (TroopValueState.asm.hpp) assemble every ds: load with a redundant 0x3E segment prefix (5 bytes per fill, original none), so the jumps across them and the loop-head alignment padding differ; the instructions themselves match (989 / 989)
+SHC_3BB0A8C1_0x0051E300 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051E4D0 | 0.0% | Pending
 
