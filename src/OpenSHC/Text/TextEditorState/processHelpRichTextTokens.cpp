@@ -72,9 +72,9 @@ namespace Text {
         if (!this->isTextHelpDialogMode) {
             return 1;
         }
-        this->field_0x23964 = -1;
+        this->hoveredTextIndex = -1;
         this->currentLinkId = -1;
-        if (this->field_0x2396c) {
+        if (this->cursorLineMove) {
             DAT_00df334c = 1;
         }
         if (this->activeHelpHotspotIndex < 0) {
@@ -117,12 +117,12 @@ namespace Text {
                         xModify = this->lineLayoutTable[lineY].widthForCentering / 2;
                     }
                     hotspotIndexOffset = tokenStartIndex - currentHotspotIndex;
-                    if (this->field_0x2396c < 0) {
+                    if (this->cursorLineMove < 0) {
                         this->activeHelpHotspotIndex = previousHotspotIndex + DAT_00df3348;
                         if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
                             this->activeHelpHotspotIndex = currentHotspotIndex - 1;
                         }
-                        this->field_0x2396c = 0;
+                        this->cursorLineMove = 0;
                     }
                     hotspotStepCountUnk = 0;
                     int xPos = this->dialogContentX + xModify;
@@ -143,11 +143,10 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(wideTextBuffer, u__PIC__d__S__005a583c,
-                        this->DAT_PointerToTemporaryTextMemory[textMemIndex],
-                        this->graphicFileNames[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
+                        this->helpTextBuffer[textMemIndex], this->graphicFileNames[this->helpTextBuffer[textMemIndex]]);
                     ++textMemIndex;
                     Enums::HelpTextPicturePositionToken positionToken
-                        = (Enums::HelpTextPicturePositionToken)this->DAT_PointerToTemporaryTextMemory[textMemIndex];
+                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex];
                     switch (positionToken) {
                     case Enums::HTPPT_LEFT:
                         wcscat(wideTextBuffer, u_LEFT__005a5494);
@@ -170,14 +169,13 @@ namespace Text {
 
                 bool validImageIndex = false;
                 int imageIndex;
-                if (interactionModeUnk == 1
-                    && this->DAT_PointerToTemporaryTextMemory[textMemIndex + 1] == Enums::HTPPT_HERE) {
-                    imageIndex = this->DAT_PointerToTemporaryTextMemory[textMemIndex];
+                if (interactionModeUnk == 1 && this->helpTextBuffer[textMemIndex + 1] == Enums::HTPPT_HERE) {
+                    imageIndex = this->helpTextBuffer[textMemIndex];
                     validImageIndex = true;
                 } else if (!interactionModeUnk
                     && (imageCount == this->imageHotspotCount
-                        || this->DAT_PointerToTemporaryTextMemory[textMemIndex + 1] == Enums::HTPPT_HERE)) {
-                    imageIndex = this->DAT_PointerToTemporaryTextMemory[textMemIndex];
+                        || this->helpTextBuffer[textMemIndex + 1] == Enums::HTPPT_HERE)) {
+                    imageIndex = this->helpTextBuffer[textMemIndex];
                     if (imageCount == this->imageHotspotCount) {
                         this->imageHotspotTable[this->imageHotspotCount].yPos = lineY + 25;
                         this->imageHotspotTable[this->imageHotspotCount].imageIndex = imageIndex;
@@ -188,7 +186,7 @@ namespace Text {
                 if (validImageIndex) {
                     ++textMemIndex;
                     Enums::HelpTextPicturePositionToken positionToken
-                        = (Enums::HelpTextPicturePositionToken)this->DAT_PointerToTemporaryTextMemory[textMemIndex];
+                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex];
                     int imageWidth = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].width;
                     int imageHeight = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].height;
                     switch (positionToken) {
@@ -235,13 +233,13 @@ namespace Text {
                                 previousHotspotIndex = currentHotspotIndex;
                                 currentHotspotIndex = tokenStartIndex;
                                 ++hotspotStepCountUnk;
-                                if (0 < this->field_0x2396c && 2 <= hotspotStepCountUnk) {
+                                if (0 < this->cursorLineMove && 2 <= hotspotStepCountUnk) {
                                     hotspotStepCountUnk = -10000;
                                     this->activeHelpHotspotIndex = previousHotspotIndex + hotspotIndexOffset;
                                     if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
                                         this->activeHelpHotspotIndex = currentHotspotIndex - 1;
                                     }
-                                    this->field_0x2396c = 0;
+                                    this->cursorLineMove = 0;
                                 }
                             }
                             currentFontLineHeight = currentFontClass->lineHeight_0x14;
@@ -275,11 +273,11 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(
-                        wideTextBuffer, u__FONT__d__005a5454, this->DAT_PointerToTemporaryTextMemory[textMemIndex]);
+                        wideTextBuffer, u__FONT__d__005a5454, this->helpTextBuffer[textMemIndex]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                 } else {
-                    int fontSize = this->DAT_PointerToTemporaryTextMemory[textMemIndex];
+                    int fontSize = this->helpTextBuffer[textMemIndex];
                     if (fontSize < 15) {
                         fontSize += 5;
                     }
@@ -296,14 +294,13 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(wideTextBuffer, u__COLOUR__S__005a5824,
-                        DAT_UserHelpDefinedData.field_0x7a16c[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]
-                            .name_0x0);
+                        DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[textMemIndex]].name_0x0);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     break;
                 }
                 if (interactionModeUnk == 1) {
-                    int const colorIndex = this->DAT_PointerToTemporaryTextMemory[textMemIndex];
+                    int const colorIndex = this->helpTextBuffer[textMemIndex];
 
                     uint colorRed;
                     uint colorGreen;
@@ -313,9 +310,9 @@ namespace Text {
                         colorGreen = 210;
                         colorBlue = 164;
                     } else {
-                        colorRed = DAT_UserHelpDefinedData.field_0x7a16c[colorIndex].r_0x4;
-                        colorGreen = DAT_UserHelpDefinedData.field_0x7a16c[colorIndex].g_0x8;
-                        colorBlue = DAT_UserHelpDefinedData.field_0x7a16c[colorIndex].b_0xc;
+                        colorRed = DAT_UserHelpDefinedData.helpColors[colorIndex].r_0x4;
+                        colorGreen = DAT_UserHelpDefinedData.helpColors[colorIndex].g_0x8;
+                        colorBlue = DAT_UserHelpDefinedData.helpColors[colorIndex].b_0xc;
                     }
                     textMemIndex += 2;
                     color = RGB(colorRed, colorGreen, colorBlue);
@@ -329,18 +326,17 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(wideTextBuffer, u__LINKCOLOUR__S__005a5804,
-                        DAT_UserHelpDefinedData.field_0x7a16c[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]
-                            .name_0x0);
+                        DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[textMemIndex]].name_0x0);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     break;
                 }
                 if (interactionModeUnk == 1) {
-                    int const colorIndex = this->DAT_PointerToTemporaryTextMemory[textMemIndex];
+                    int const colorIndex = this->helpTextBuffer[textMemIndex];
                     textMemIndex += 2;
-                    linkColor = RGB(DAT_UserHelpDefinedData.field_0x7a16c[colorIndex].r_0x4,
-                        DAT_UserHelpDefinedData.field_0x7a16c[colorIndex].g_0x8,
-                        DAT_UserHelpDefinedData.field_0x7a16c[colorIndex].b_0xc);
+                    linkColor = RGB(DAT_UserHelpDefinedData.helpColors[colorIndex].r_0x4,
+                        DAT_UserHelpDefinedData.helpColors[colorIndex].g_0x8,
+                        DAT_UserHelpDefinedData.helpColors[colorIndex].b_0xc);
                 } else {
                     textMemIndex += 2;
                 }
@@ -351,12 +347,12 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(wideTextBuffer, u__LINK_S__005a57ec,
-                        DAT_UserHelpDefinedData.HelpSections[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
+                        DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     break;
                 }
-                currentLinkId = this->DAT_PointerToTemporaryTextMemory[textMemIndex];
+                currentLinkId = this->helpTextBuffer[textMemIndex];
                 if (interactionModeUnk == 1) {
                     DAT_TextManagerObject.helpTextLinkActive = TRUE;
                 }
@@ -368,7 +364,7 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(wideTextBuffer, u__INCLUDE_S__005a57cc,
-                        DAT_UserHelpDefinedData.HelpSections[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
+                        DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     break;
@@ -381,16 +377,16 @@ namespace Text {
                     if (interactionModeUnk == 1) {
                         int const visibleY = lineY - this->helpContentScrollOffsetY;
                         if (0 <= visibleY && visibleY < this->dialogContentHeight
-                            && !this->soundFilePlayedFlags[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]) {
-                            this->soundFilePlayedFlags[this->DAT_PointerToTemporaryTextMemory[textMemIndex]] = 1;
+                            && !this->soundFilePlayedFlags[this->helpTextBuffer[textMemIndex]]) {
+                            this->soundFilePlayedFlags[this->helpTextBuffer[textMemIndex]] = 1;
                         }
                     }
                     textMemIndex += 2;
                 } else {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    Global::PrintToDestination(wideTextBuffer, u__SOUND_S__005a57b0,
-                        this->soundFileNames[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
+                    Global::PrintToDestination(
+                        wideTextBuffer, u__SOUND_S__005a57b0, this->soundFileNames[this->helpTextBuffer[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                 }
@@ -415,7 +411,7 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(
-                        wideTextBuffer, u__STRING__d__005a5358, this->DAT_PointerToTemporaryTextMemory[textMemIndex]);
+                        wideTextBuffer, u__STRING__d__005a5358, this->helpTextBuffer[textMemIndex]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     break;
@@ -483,23 +479,23 @@ namespace Text {
                     currentHotspotIndex = tokenStartIndex;
                     if (interactionModeUnk == 1) {
                         ++hotspotStepCountUnk;
-                        if (0 < this->field_0x2396c && 2 <= hotspotStepCountUnk) {
+                        if (0 < this->cursorLineMove && 2 <= hotspotStepCountUnk) {
                             hotspotStepCountUnk = -10000;
                             this->activeHelpHotspotIndex = hotspotIndexOffset + previousHotspotIndex;
                             if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
                                 this->activeHelpHotspotIndex = currentHotspotIndex - 1;
                             }
-                            this->field_0x2396c = 0;
+                            this->cursorLineMove = 0;
                         }
                     }
                     if (currentHotspotIndex == this->activeHelpHotspotIndex && interactionModeUnk == 1) {
                         hotspotIndexOffset = 0;
-                        if (this->field_0x2396c < 0) {
+                        if (this->cursorLineMove < 0) {
                             this->activeHelpHotspotIndex = DAT_00df3348 + previousHotspotIndex;
                             if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
                                 this->activeHelpHotspotIndex = currentHotspotIndex - 1;
                             }
-                            this->field_0x2396c = 0;
+                            this->cursorLineMove = 0;
                         }
                         hotspotStepCountUnk = 0;
                     }
@@ -539,13 +535,13 @@ namespace Text {
                         previousHotspotIndex = currentHotspotIndex;
                         currentHotspotIndex = tokenStartIndex;
                         ++hotspotStepCountUnk;
-                        if (0 < this->field_0x2396c && 2 <= hotspotStepCountUnk) {
+                        if (0 < this->cursorLineMove && 2 <= hotspotStepCountUnk) {
                             hotspotStepCountUnk = -10000;
                             this->activeHelpHotspotIndex = previousHotspotIndex + hotspotIndexOffset;
                             if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
                                 this->activeHelpHotspotIndex = currentHotspotIndex - 1;
                             }
-                            this->field_0x2396c = 0;
+                            this->cursorLineMove = 0;
                         }
                     }
                     currentFontLineHeight = currentFontClass->lineHeight_0x14;
@@ -577,16 +573,16 @@ namespace Text {
                     }
                 } else if (this->useAlternateHelpTab) {
                     DAT_00df3348 = hotspotIndexOffset;
-                    if (0 < this->field_0x2396c && hotspotStepCountUnk == 1) {
+                    if (0 < this->cursorLineMove && hotspotStepCountUnk == 1) {
                         this->activeHelpHotspotIndex = hotspotIndexOffset + currentHotspotIndex;
                         if (this->activeHelpHotspotIndex > this->customHelpTextLength) {
                             this->activeHelpHotspotIndex = this->customHelpTextLength;
                         }
-                        this->field_0x2396c = 0;
+                        this->cursorLineMove = 0;
                     }
                     if (!hotspotHandled && this->activeHelpHotspotIndex && DAT_00df334c) {
                         --this->activeHelpHotspotIndex;
-                        this->field_0x23970 = 0;
+                        this->tokenAtCursor = 0;
                         DAT_TextManagerObject.helpTextLinkActive = FALSE;
                         return TRUE;
                     }
@@ -617,13 +613,13 @@ namespace Text {
                     ++hotspotStepCountUnk;
                     previousHotspotIndex = currentHotspotIndex;
                     currentHotspotIndex = tokenStartIndex;
-                    if (0 < this->field_0x2396c && 2 <= hotspotStepCountUnk) {
+                    if (0 < this->cursorLineMove && 2 <= hotspotStepCountUnk) {
                         hotspotStepCountUnk = -10000;
                         this->activeHelpHotspotIndex = previousHotspotIndex + hotspotIndexOffset;
                         if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
                             this->activeHelpHotspotIndex = currentHotspotIndex - 1;
                         }
-                        this->field_0x2396c = 0;
+                        this->cursorLineMove = 0;
                     }
                 }
                 if (leftPosition + textWidth > this->lineLayoutTable[lineY].rightBorder) {
@@ -646,13 +642,13 @@ namespace Text {
                                 previousHotspotIndex = currentHotspotIndex;
                                 currentHotspotIndex = tokenStartIndex + i;
                                 ++hotspotStepCountUnk;
-                                if (0 < this->field_0x2396c && 2 <= hotspotStepCountUnk) {
+                                if (0 < this->cursorLineMove && 2 <= hotspotStepCountUnk) {
                                     hotspotStepCountUnk = -10000;
                                     this->activeHelpHotspotIndex = previousHotspotIndex + hotspotIndexOffset;
                                     if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
                                         this->activeHelpHotspotIndex = currentHotspotIndex - 1;
                                     }
-                                    this->field_0x2396c = 0;
+                                    this->cursorLineMove = 0;
                                 }
                             }
                             do {
@@ -668,12 +664,12 @@ namespace Text {
                             if (interactionModeUnk == 1) {
                                 if (isPlainTextTokenUnk) {
                                     hotspotIndexOffset = (i - currentHotspotIndex) + tokenStartIndex;
-                                    if (this->field_0x2396c < 0) {
+                                    if (this->cursorLineMove < 0) {
                                         this->activeHelpHotspotIndex = DAT_00df3348 + previousHotspotIndex;
                                         if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
                                             this->activeHelpHotspotIndex = currentHotspotIndex - 1;
                                         }
-                                        this->field_0x2396c = 0;
+                                        this->cursorLineMove = 0;
                                     }
                                     hotspotStepCountUnk = 0;
                                     int xPos = this->dialogContentX + centeringXOffset;
@@ -700,10 +696,10 @@ namespace Text {
                                     charYPos - this->helpContentScrollY, newCharXPos - charXPos,
                                     currentFontLineHeight + 2)) {
                                 if (isPlainTextTokenUnk) {
-                                    this->field_0x23964 = tokenStartIndex + i;
+                                    this->hoveredTextIndex = tokenStartIndex + i;
                                     this->currentLinkId = currentLinkId;
                                 } else {
-                                    this->field_0x23964 = tokenStartIndex;
+                                    this->hoveredTextIndex = tokenStartIndex;
                                 }
                             }
                         }
@@ -733,12 +729,12 @@ namespace Text {
                     if (interactionModeUnk == 1) {
                         hotspotStepCountUnk = 0;
                         hotspotIndexOffset = tokenStartIndex - currentHotspotIndex + i;
-                        if (this->field_0x2396c < 0 && isPlainTextTokenUnk) {
+                        if (this->cursorLineMove < 0 && isPlainTextTokenUnk) {
                             this->activeHelpHotspotIndex = previousHotspotIndex + DAT_00df3348;
                             if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
                                 this->activeHelpHotspotIndex = currentHotspotIndex - 1;
                             }
-                            this->field_0x2396c = 0;
+                            this->cursorLineMove = 0;
                         }
                     }
                 }
@@ -751,10 +747,10 @@ namespace Text {
                     if (DAT_MouseState.isMouseInsideBox(oldCharPos - this->helpContentScrollX,
                             charYPos - this->helpContentScrollY, charXPos - oldCharPos, currentFontLineHeight + 2)) {
                         if (isPlainTextTokenUnk) {
-                            this->field_0x23964 = i + tokenStartIndex;
+                            this->hoveredTextIndex = i + tokenStartIndex;
                             this->currentLinkId = currentLinkId;
                         } else {
-                            this->field_0x23964 = tokenStartIndex;
+                            this->hoveredTextIndex = tokenStartIndex;
                         }
                     }
                 } else {
