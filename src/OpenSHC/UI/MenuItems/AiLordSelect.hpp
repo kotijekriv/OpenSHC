@@ -13,9 +13,13 @@ namespace UI {
     namespace MenuItems {
         namespace AiLordSelect {
 
+            void __cdecl ClearLobbyHoveredAI();
+
             void __cdecl MenuItemActionHandler_AiLordSelect_Main(int param_1, ...);
 
             void __cdecl MenuItemRenderFunction_AiLordSelect_Main(int param_1, ...);
+
+            void __cdecl SyncPlayerGroupArrays();
 
         } // namespace AiLordSelect
     } // namespace MenuItems

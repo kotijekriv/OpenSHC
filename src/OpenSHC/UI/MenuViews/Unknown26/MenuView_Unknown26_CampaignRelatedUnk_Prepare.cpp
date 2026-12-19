@@ -2,7 +2,8 @@
 
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/Campaign.func.hpp"
+#include "OpenSHC/Util/Timing.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 
@@ -14,10 +15,10 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004DCC70
             void MenuView_Unknown26_CampaignRelatedUnk_Prepare()
             {
-                MACRO_CALL(OpenSHC::UI::Credits_Func::ResetCredits)();
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::BuildIntroLogoSequence)(
-                    DAT_GameCore::instance.missionNumber1to20, DAT_GameCore::instance.section1066);
-                MACRO_CALL(OpenSHC::Rendering_Func::TicksStartCounter)();
+                OpenSHC::UI::Credits::ResetCredits();
+                OpenSHC::UI::MenuItems::Campaign::BuildIntroLogoSequence(
+                    DAT_GameCore.missionNumber1to20, DAT_GameCore.section1066);
+                OpenSHC::Util::Timing::TicksStartCounter();
             }
 
         }
