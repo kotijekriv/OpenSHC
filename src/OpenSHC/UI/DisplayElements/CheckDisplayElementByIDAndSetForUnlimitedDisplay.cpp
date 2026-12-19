@@ -1,6 +1,5 @@
 #include "../DisplayElements.func.hpp"
 
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/DisplayElement.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -19,10 +18,10 @@ namespace UI {
         void CheckDisplayElementByIDAndSetForUnlimitedDisplay(DisplayElementID displayElementID, dword elementState)
         {
             DisplayElement* const displayElement
-                = MACRO_CALL(OpenSHC::UI::DisplayElements_Func::FindDisplayElementWithID)(displayElementID);
+                = OpenSHC::UI::DisplayElements::FindDisplayElementWithID(displayElementID);
             if (displayElement != NULL) {
                 if (displayElement->elementStateUnk_0xc != elementState) {
-                    BOOL_RelatedToInitialGranaryAndKeepPlacement::instance = FALSE;
+                    BOOL_RelatedToInitialGranaryAndKeepPlacement = FALSE;
                 }
                 displayElement->elementStateUnk_0xc = elementState;
                 displayElement->displayDuration_0x14 = -1;
