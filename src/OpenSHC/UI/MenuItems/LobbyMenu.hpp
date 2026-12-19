@@ -16,9 +16,19 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+            BOOLEnum __cdecl AModalDialogIsActiveButIsNotQuitting();
+
+            void __cdecl InitSkirmishLobbyData();
+
             void __cdecl MenuItemRenderFunction_LobbyMenu_MapSelectHeader(int param_1, ...);
 
             void __cdecl MenuItemRenderFunction_LobbyMenu_PlayerListAndNpcButtons(int param_1, ...);
+
+            void __cdecl ResetAiVariationArrayValue(int playerID);
+
+            void __cdecl PutPlayerIntoRandomSlot(int param_1);
+
+            void __cdecl RemovePositionOfPlayer(int playerID);
 
             void __cdecl MenuItemRenderFunction_LobbyMenu_MapDesc(int param_1, ...);
 
@@ -28,11 +38,21 @@ namespace UI {
             void __cdecl MenuItemRenderFunction_LobbyMenu_MapDescScrollbar(
                 int param_1, int thumbYPos, int param_3, int thumbHeight, BOOLEnum isDragged);
 
+            void __cdecl QueueChangeGameIntensityOrBalance();
+
+            void __cdecl CallbackSetMultiplayerSpeedLevel();
+
+            void __cdecl SetupSkirmishBalanceAndOrIntensity();
+
             void __cdecl MenuItemRenderFunction_LobbyMenu_SkirmishTypeAndBalance(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_LobbyMenu_SkirmishTypeAndBalance(int param_1, ...);
 
+            void __cdecl SetAIPlayerNickNames();
+
             void __cdecl MenuItemRenderFunction_LobbyMenu_Unknown(int param_1, ...);
+
+            int __cdecl GetPlayerPosition(int playerID);
 
             void __cdecl MenuItemRenderFunction_LobbyMenu_ChatBox(int param_1, ...);
 
@@ -51,6 +71,8 @@ namespace UI {
             void __cdecl MenuItemActionHandler_LobbyMenu_MapSelectHeader(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons(int param_1, ...);
+
+            void __cdecl DisplayMapDescriptionAndAllocatePlayersToSlots();
 
             void __cdecl MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick(int param_1, ...);
 
