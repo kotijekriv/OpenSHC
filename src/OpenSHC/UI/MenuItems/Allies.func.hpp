@@ -8,21 +8,6 @@
 
 #pragma once
 
+#include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Game/Resources/ResourceTypeMin1.hpp"
 #include "OpenSHC/UI/MenuItems/Allies.hpp"
-namespace OpenSHC {
-namespace UI {
-    namespace MenuItems {
-        namespace Allies_Func {
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x004AC7A0,
-                &OpenSHC::UI::MenuItems::Allies::MenuItemRenderFunction_Allies_Main)
-            MenuItemRenderFunction_Allies_Main;
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x004B12D0,
-                &OpenSHC::UI::MenuItems::Allies::MenuItemActionHandler_Allies_Main)
-            MenuItemActionHandler_Allies_Main;
-
-        } // namespace Allies_Func
-    } // namespace MenuItems
-} // namespace UI
-} // namespace OpenSHC
