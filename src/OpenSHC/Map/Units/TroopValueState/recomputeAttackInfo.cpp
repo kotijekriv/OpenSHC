@@ -39,7 +39,6 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051E300
         void TroopValueState::recomputeAttackInfo(int playerID, int attackedPlayerID)
         {
-            int _tileDefaultHeight;
             BOOLEnum _teamsDifferent;
             uint _neighbourTotalHeight;
             // declared ahead of their first assignment: folding them in changes the code (each one measured)
@@ -299,6 +298,7 @@ namespace Map {
                             MACRO_ASM_FILL_DIAGONAL_PATH_CONNECTIONS();
                             bool wideHit = false;
                             bool hackHit = false;
+                            // the straight directions only: _direction + 1 and - 1 are the diagonals beside each
                             for (_direction = 0; _direction < 8; _direction += 2) {
                                 dword _toArea = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                     playerID, (dword)((int)(DAT_TroopValueState.attackInfo.startCon)),
@@ -400,9 +400,9 @@ namespace Map {
                                 DAT_TileMapState.AIZoneLayer[DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                         .hackValuesArray[_directionStep]
                                         .tile2] = 10;
-                                _tileDefaultHeight = DAT_TileMapState.AIZoneLayer[_tile];
+                                int _tileAIZone = DAT_TileMapState.AIZoneLayer[_tile];
                                 DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].hack2 = _directionStep + 1;
-                                if (_tileDefaultHeight) {
+                                if (_tileAIZone) {
                                     DAT_TileMapState.scanTileX = _tile
                                         - DAT_ViewportRenderState.translationMatrix[DAT_TileMapState.scanTileY]
                                               .addXgetTile;
@@ -518,9 +518,7 @@ namespace Map {
                                             = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY]
                                                                                          [_directionStep]
                                             + _tile;
-                                        DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].gateValuesCount
-                                            = DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].gateValuesCount
-                                            + 1;
+                                        DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].gateValuesCount++;
                                         if (DAT_TileMapState.AIZoneLayer[_tile] != 0) {
                                             DAT_TileMapState.scanTileX
                                                 = _tile - DAT_ViewportRenderState.translationMatrix[_someY].addXgetTile;
