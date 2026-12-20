@@ -18,11 +18,6 @@ namespace UI {
 
         using OpenSHC::Text::Enums::HelpTextToken;
 
-        // case 4 copies the section name through these two (two plain strcpy calls there lose the match)
-        inline static void setHelpFileTitle(char const* name) { strcpy(DAT_ResourceManager.strFileTitle, name); }
-
-        inline static void setHelpFileName(char const* name) { strcpy(DAT_ResourceManager.strFile, name); }
-
         // FUNCTION: STRONGHOLDCRUSADER 0x00462340
         void TextEditor::MenuItemActionHandler_TextEditor_Buttons(int buttonID)
         {
@@ -95,8 +90,10 @@ namespace UI {
                 break;
             case 4:
                 if (DAT_TextEditorState.customHelpTextLength != 0) {
-                    setHelpFileTitle(DAT_UserHelpDefinedData.HelpSections[DAT_TextEditorState.currentHelpSectionID]);
-                    setHelpFileName(DAT_UserHelpDefinedData.HelpSections[DAT_TextEditorState.currentHelpSectionID]);
+                    strcpy(DAT_ResourceManager.strFileTitle,
+                        DAT_UserHelpDefinedData.HelpSections[DAT_TextEditorState.currentHelpSectionID]);
+                    strcpy(DAT_ResourceManager.strFile,
+                        DAT_UserHelpDefinedData.HelpSections[DAT_TextEditorState.currentHelpSectionID]);
                     if (DAT_ResourceManager.showSaveHelpFileDialog()) {
                         if (strlen(DAT_ResourceManager.strFileTitle) != 0) {
                             DAT_TextEditorState.currentHelpSectionID

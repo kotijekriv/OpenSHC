@@ -18897,7 +18897,7 @@ SHC_3BB0A8C1_0x00462150 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00462190 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00462340 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00462340 | 99.3% | every instruction is the original's; left: reccmp a86aceb03e pairs the jump-table operands wrongly because one of our tables lies at 0x462ee4, the original's table address (not measured with f4a5d223)
 
 SHC_3BB0A8C1_0x00462550 | 0.0% | Pending
 
