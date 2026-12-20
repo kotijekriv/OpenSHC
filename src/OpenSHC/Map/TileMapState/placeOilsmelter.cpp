@@ -33,7 +33,8 @@ namespace Map {
             playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, 15);
         int buildingID = tileBuildingID;
         this->placedBuildingID = buildingID;
-        DAT_BuildingsState.buildings[buildingID].uidWhenPlaced = uniqueID;
+        int const smelterID = buildingID;
+        DAT_BuildingsState.buildings[tileBuildingID].uidWhenPlaced = uniqueID;
         do {
             this->getBuildingSizeIndexMappingData(index, buildingSize);
             int const tile
@@ -45,7 +46,6 @@ namespace Map {
             this->ChangedLayer[tile] = 2;
             index++;
         } while (index < this->constructionTileCount);
-        int const smelterID = buildingID;
         this->setMiscDisplayLayer(buildingID);
         this->updatePathLinkagesForBuilding(buildingID);
 
