@@ -24,7 +24,7 @@ namespace UI {
         inline static void setHelpFileName(char const* name) { strcpy(DAT_ResourceManager.strFile, name); }
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00462340
-        void TextEditor::MenuItemActionHandler_TextEditor_Buttons(int buttonID, ...)
+        void TextEditor::MenuItemActionHandler_TextEditor_Buttons(int buttonID)
         {
             switch (buttonID) {
             case -1: {
