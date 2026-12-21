@@ -186,11 +186,12 @@ namespace UI {
                 DAT_TextManagerObject.renderTextToScreen(".", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 11,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
                     Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
+                int const nameY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16;
+                int const nameX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16;
+                int const trail = DAT_GameCore.skirmishTrailProgress + 1;
                 DAT_TextManagerObject.renderTextToScreen(
-                    DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                        OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, DAT_GameCore.skirmishTrailProgress + 1),
-                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
-                    OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, trail),
+                    nameX, nameY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 // the year the mission starts in
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_GameCore.skirmishTrailStartDateInMonths[DAT_GameCore.skirmishTrailProgress] / 12,
