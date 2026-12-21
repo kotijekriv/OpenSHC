@@ -394,7 +394,7 @@ namespace Map {
 
         void spawnFloatingNumberAroundTile(int x, int y, int type);
 
-        void placeRock(uint x, uint y, int kind);
+        void placeRock(uint x, uint y, short kind);
 
         void applyRockGraphicsToFootprint(int rockID);
 
