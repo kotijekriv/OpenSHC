@@ -196,8 +196,6 @@ SHC_3BB0A8C1_0x004E5ED0 | 96.1% | 99.5% | 86.0% | MIX - 306/307 instructions, 1 
 
 SHC_3BB0A8C1_0x004CC990 | 96.2% | 99.0% | 93.4% | ALLOCATION - 103/103 instructions, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: Init store before guard
 
-SHC_3BB0A8C1_0x004D6F60 | 96.2% | 100.0% | 95.2% | 211/211 instructions; declaration-order search over 3 run(s): no gain; status note: Instructions and registers match (quick_diff 1.0, 211/211). Left: two stack slots swapped (the file handle's home and the row start pointer), and the two loop end addresses resolve to other symbols
-
 SHC_3BB0A8C1_0x00491840 | 96.5% | 100.0% | 80.0% | ALLOCATION - 143/143 instructions, kind identical, one register (edi for ebx) over 5 instructions; tried: pointer arithmetic for the player entry, != FALSE, the operands swapped, an (uint) index, a byte-offset read: identical code; status note: Reimplemented, register choice only: the death check's temporary (the slot times 0x39f4) is in edi, ebx in the original (#414)
 
 SHC_3BB0A8C1_0x0047D6A0 | 97.2% | 99.4% | 94.2% | MIX - 262/263 instructions, 3 of mismatched kind (je against test/jle); tried: a size_t length or `strlen(...) != 0` inline folds the test into the flags like the original but grows the frame by 4 (0x2c4 against 0x2c0), one more line differs; `!= 0` on the int: identical; declaration orders of elements, texts and port: identical code; status note: the original folds the modem name's test into the strlen's flags; the port and a parameter's /GS copy swap slots
