@@ -182,8 +182,6 @@ SHC_3BB0A8C1_0x005371F0 | 94.7% | 99.1% | 87.1% | MIX, RET - 349/349 instruction
 
 SHC_3BB0A8C1_0x00470040 | 94.9% | 97.9% | 74.4% | MIX - 389/389 instructions, 4 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 2 run(s): no gain; status note: Not register allocation only (frame and instruction count now equal, 389/389). Left: in the two menu-bar arms the original loads the window's top into edi ahead of the stores and adds it into the screen height's register; ours loads it late into ecx
 
-SHC_3BB0A8C1_0x004D76A0 | 95.1% | 99.7% | 82.3% | MIX - 785/784 instructions, 1 of mismatched kind; tried (quick): column + border + 6 operand order (identical code); declaration-order search over 2 run(s): no gain; status note: The invasion timer's event loop: the original keeps the event count in edi, the event index in ebx and i in edx; ours keeps the count in ebx, i in edi and the event index in eax (loop bound local, reused counter, a guard, the type in a local: no change). Three lea with base and index swapped ([eax + ebx + 6] for column + width + 6; operand order does not move them)
-
 SHC_3BB0A8C1_0x004692E0 | 95.2% | 99.3% | 91.5% | MIX - 135/135 instructions, 2 of mismatched kind; declaration-order search over 2 run(s): no gain; status note: One instruction: the original reads the stripe index as a sign-extended byte (movsx edi, byte ptr [esp + 0x10])
 
 SHC_3BB0A8C1_0x0043A9F0 | 95.5% | 99.2% | 86.3% | ALLOCATION - 376/376 instructions; declaration-order search over 6 run(s): no gain; status note: Register allocation: one fewer round-robin temp before the non-quarry text block (RegAssign cursor), lea ecx scheduled after push edx
