@@ -126,7 +126,8 @@ namespace Map {
             index++;
         } while (index < this->constructionTileCount);
 
-        int const height = (highest - lowest) / 2 + lowest;
+        // a byte, as the two layers it is stored in (an int loses the match)
+        byte const height = (highest - lowest) / 2 + lowest;
         MapOrientation const orientation = this->rockOrientation;
         int const rockID = DAT_LandscapeState.createRock(x, y, rockType, size, orientation);
         // the rock's organism value reuses the local (a local of its own loses the match)

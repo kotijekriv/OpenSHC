@@ -40569,7 +40569,7 @@ SHC_3BB0A8C1_0x004FB360 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004FB3F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004FB4D0 | 96.9% | the height midpoint loads the lowest height into ecx once, the original reads it from its stack slot twice (one instruction more), which also moves xor edi, edi
+SHC_3BB0A8C1_0x004FB4D0 | 98.9% | the midpoint adds the lowest height as a byte (add bl, byte ptr) where the original adds the dword from the same slot, and xor edi, edi comes one instruction later
 
 SHC_3BB0A8C1_0x004FB770 | 100.0% | Reimplemented
 
