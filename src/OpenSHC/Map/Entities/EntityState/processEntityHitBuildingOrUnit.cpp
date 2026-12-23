@@ -8,6 +8,7 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
 #include "OpenSHC/Map/Entities/EntityStateConstants.hpp"
@@ -104,6 +105,7 @@ namespace Map {
                 } else {
                     int const brazierTile = this->entityArray[entityID].tile;
                     short const building = DAT_TileMapState.BuildingLayer[brazierTile];
+                    bool removeBrazier = false;
                     if (building != 0) {
                         switch (DAT_BuildingsState.buildings[building].buildingType) {
                         case Map::Buildings::BT_STONEKEEP:
@@ -118,7 +120,10 @@ namespace Map {
                         case Map::Buildings::BT_TOWER4:
                         case Map::Buildings::BT_TOWER5:
                             this->entityArray[entityID].height = DAT_TileMapState.getTotalHeightAtTile(brazierTile);
-                            goto linkEntity;
+                            break;
+                        default:
+                            removeBrazier = true;
+                            break;
                         }
                     } else if (DAT_TileMapState.LogicLayer[brazierTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) {
                         int const height = DAT_TileMapState.HeightLayer[brazierTile];
@@ -127,16 +132,19 @@ namespace Map {
                         } else {
                             this->entityArray[entityID].height = height;
                         }
-                        goto linkEntity;
+                    } else {
+                        removeBrazier = true;
                     }
-                    if (DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
-                        int stone;
-                        int gold;
-                        DAT_BuildingsState.getBuildingCost(Map::M_MAPPER_BRAZIER, &stone, &gold);
-                        DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].startResources[15]
-                            += gold;
+                    if (removeBrazier) {
+                        if (DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
+                            int stone;
+                            int gold;
+                            DAT_BuildingsState.getBuildingCost(Map::M_MAPPER_BRAZIER, &stone, &gold);
+                            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                .startResources[Game::Resources::RT_GOLD] += gold;
+                        }
+                        this->markEntityDestroyed(entityID);
                     }
-                    this->markEntityDestroyed(entityID);
                 }
                 goto linkEntity;
             }
