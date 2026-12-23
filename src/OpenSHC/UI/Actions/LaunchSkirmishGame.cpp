@@ -134,14 +134,12 @@ namespace UI {
         }
 
         // what the map file would overwrite is saved around reading it
-        // more than the nine entries that are used: only then do the values saved around the map file lie in the
-        // stack frame as in the original
-        int savedTeams[10];
+        int savedTeams[9];
         int savedGroups[9];
         int savedAIs[9];
         int savedAIVariations[9];
         int savedLordTypes[9];
-        for (int i = 0; i < countof(DAT_GameState.mapAndTime.playerTeams); ++i) {
+        for (int i = 0; i < countof(savedTeams); ++i) {
             savedTeams[i] = DAT_GameState.mapAndTime.playerTeams[i];
             savedGroups[i] = DAT_GameState.mapAndTime.playerGroupArray[i];
             savedAIs[i] = DAT_GameSynchronyState.currentAIArray[i];
@@ -194,7 +192,7 @@ namespace UI {
         DAT_GameState.mapAndTime.isLadyEnabled = 0;
         DAT_GameState.mapAndTime.difficulty = 1;
         DAT_GameSynchronyState.skirmishTroopsCostGold = 1;
-        for (int i = 0; i < countof(DAT_GameState.mapAndTime.playerTeams); ++i) {
+        for (int i = 0; i < countof(savedTeams); ++i) {
             DAT_GameState.mapAndTime.playerTeams[i] = savedTeams[i];
             DAT_GameState.mapAndTime.playerGroupArray[i] = savedGroups[i];
             DAT_GameSynchronyState.currentAIArray[i] = savedAIs[i];
@@ -254,14 +252,16 @@ namespace UI {
 
         // every player takes the keep of the position chosen in the lobby
         int swapTargets[9];
+        // an array and not one local: only then do the values saved above lie in the stack frame as in the original
+        int chosenPositions[9];
         for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             swapTargets[playerID] = 0;
             DAT_GameState.playerDataArray[playerID].aiType = AI::AIT_NULL;
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
                 || DAT_GameSynchronyState.currentAIArray[playerID] != 0) {
-                int const position = OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition(playerID);
-                swapTargets[playerID] = position;
-                if (playerID == position) {
+                chosenPositions[playerID] = OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition(playerID);
+                swapTargets[playerID] = chosenPositions[playerID];
+                if (playerID == chosenPositions[playerID]) {
                     DAT_GameState.swapOwnership(playerID, playerID);
                     swapTargets[playerID] = 0;
                 }
