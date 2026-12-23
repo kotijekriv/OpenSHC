@@ -124,8 +124,8 @@ namespace UI {
         int const advantageBalance = DAT_GameSynchronyState.skirmishCurrentAdvantageBalance;
         int const intensity = DAT_GameSynchronyState.skirmishGameIntensityType;
         BOOLEnum const isSkirmishTrail = DAT_GameCore.isSkirmishTrail;
-        Game::TrailTypeInt const trailType = DAT_GameCore.currentTrailType;
         int trailProgress = DAT_GameCore.skirmishTrailProgress;
+        Game::TrailTypeInt const trailType = DAT_GameCore.currentTrailType;
         // the trail type is read again here on purpose: testing the local loses the match
         if (DAT_GameCore.currentTrailType == Game::TT_WARCHEST) {
             trailProgress = DAT_GameCore.warchestTrailProgress;
@@ -289,12 +289,12 @@ namespace UI {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                 int const position = OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition(playerID);
                 int const y = keepPositions[position].y;
-                int const x = keepPositions[position].x;
                 DAT_GameState.playerDataArray[playerID].tacticalPowersBarLevel = 0;
                 DAT_GameState.playerDataArray[playerID].skirmishPoints = DAT_GameSynchronyState.skirmishPoints;
+                int const x = keepPositions[position].x;
                 DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
-                DAT_TileMapState.clearKeepFootprintOnPlace = 1;
                 DAT_TileMapState.skipPlacementCheck = 1;
+                DAT_TileMapState.clearKeepFootprintOnPlace = 1;
                 DAT_TileMapState.placeBuilding(playerID, x, y, Map::M_MAPPER_KEEP2, 7, 15);
                 int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
                 DAT_EntityState.spawnProjectileEntity(0, playerID, playerID, x * 8 + 55, y * 8,
@@ -389,9 +389,9 @@ namespace UI {
                     troopSet = 18;
                 }
             } else if (DAT_GameSynchronyState.currentAIArray[playerID] != 0) {
+                troopSet = DAT_GameState.playerDataArray[playerID].aiType - 1;
                 advantage
                     = DAT_RenderingDefinedData.AIAdvantageArray[DAT_GameSynchronyState.skirmishCurrentAdvantageBalance];
-                troopSet = DAT_GameState.playerDataArray[playerID].aiType - 1;
             } else {
                 troopSet = 0;
             }
