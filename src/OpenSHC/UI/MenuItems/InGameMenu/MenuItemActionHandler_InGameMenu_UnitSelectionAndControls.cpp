@@ -552,8 +552,8 @@ namespace UI {
                                 int const archerID = DAT_UnitsState.selectionContainsCombatUnit(1);
                                 if (DAT_EntityState.isBrazierNearby(DAT_UnitsState.units[archerID].x,
                                         DAT_UnitsState.units[archerID].y,
-                                        DAT_UnitsState.units[archerID].buildingHeight
-                                            + DAT_UnitsState.units[archerID].terrainOrClimbHeight)) {
+                                        DAT_UnitsState.units[archerID].terrainOrClimbHeight
+                                            + DAT_UnitsState.units[archerID].buildingHeight)) {
                                     int const ditchDy
                                         = DAT_TileMapState.pitchDitches[id].y - DAT_UnitsState.units[archerID].y;
                                     int const ditchDx
@@ -666,10 +666,11 @@ namespace UI {
                                                 targetUnitID)
                                             || (DAT_UnitsState.selectionContainsEngineersOnly()
                                                 && !DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID))) {
-                                            if ((!DAT_ViewportRenderState.viewportState.mouseRayBuildingID)
-                                                || (buildingTarget)) {
+                                            // two tests: written with || the constants far below change registers
+                                            if (!DAT_ViewportRenderState.viewportState.mouseRayBuildingID)
                                                 break;
-                                            }
+                                            if (buildingTarget)
+                                                break;
                                         buildingUnderMouse:
                                             id = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
                                             combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
@@ -1427,7 +1428,7 @@ namespace UI {
                             attackRange
                                 = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[combatUnitID].x;
                             id = DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[combatUnitID].y;
-                            // the attack cursor written out here as well as in the arm below: a goto into that copy
+                            // the attack cursor written out here as well as in the arms below: a goto into a copy
                             // loses the original's layout, which has this one right after the range test
                             if (id * id + attackRange * attackRange <= attackRange2) {
                                 DAT_TileMapState.pendingUnitCommand = 0;
@@ -1445,51 +1446,57 @@ namespace UI {
                                 DAT_TileMapState.DAT_SelectionIconType = 17;
                                 cursorState = 4;
                             }
-                        } else {
-                            if (DAT_UnitsState.unitControlMode == 22) {
-                                DAT_TileMapState.pendingUnitCommand = -1;
-                                DAT_TileMapState.cursorOverlayImageBase = 65;
-                                DAT_TileMapState.flagAnimationDivisor = 16;
-                                DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
-                                DAT_TileMapState.DAT_SelectionIconType = 17;
-                                cursorState = 4;
-                                id = DAT_UnitsState.selectionContainsCombatUnit(1);
-                                switch (DAT_UnitsState.units[id].unitType) {
-                                case Map::Units::UT_E_ARCHER:
-                                case Map::Units::UT_E_XBOW:
-                                case Map::Units::UT_A_ARCHER:
-                                case Map::Units::UT_A_HARCHER:
-                                case Map::Units::UT_S_FBALLISTA:
-                                    attackRange = 2916;
-                                    break;
-                                // slinger and firethrower before the default, in the original's case order
-                                case Map::Units::UT_A_SLINGER:
-                                    attackRange = 484;
-                                    break;
-                                case Map::Units::UT_A_FIRETHROWER:
-                                    attackRange = 121;
-                                    break;
-                                default:
-                                    attackRange = 0;
-                                    break;
-                                case Map::Units::UT_S_CATAPULT:
-                                    attackRange = 5625;
-                                    break;
-                                case Map::Units::UT_S_TREBUCHET:
-                                case Map::Units::UT_S_BALLISTA:
-                                    attackRange = 7225;
-                                    break;
-                                case Map::Units::UT_S_MANGONEL:
-                                    attackRange = 4900;
-                                }
-                                int const mouseDx
-                                    = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[id].x;
-                                int const mouseDy
-                                    = DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[id].y;
-                                // out of range (the sum on the left, as in the original): the no-entry cursor stays
-                                if (mouseDy * mouseDy + mouseDx * mouseDx > attackRange)
-                                    goto moveToTile;
+                        } else if (DAT_UnitsState.unitControlMode == 22) {
+                            DAT_TileMapState.pendingUnitCommand = -1;
+                            DAT_TileMapState.cursorOverlayImageBase = 65;
+                            DAT_TileMapState.flagAnimationDivisor = 16;
+                            DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
+                            DAT_TileMapState.DAT_SelectionIconType = 17;
+                            cursorState = 4;
+                            id = DAT_UnitsState.selectionContainsCombatUnit(1);
+                            switch (DAT_UnitsState.units[id].unitType) {
+                            case Map::Units::UT_E_ARCHER:
+                            case Map::Units::UT_E_XBOW:
+                            case Map::Units::UT_A_ARCHER:
+                            case Map::Units::UT_A_HARCHER:
+                            case Map::Units::UT_S_FBALLISTA:
+                                attackRange = 2916;
+                                break;
+                            // slinger and firethrower before the default, in the original's case order
+                            case Map::Units::UT_A_SLINGER:
+                                attackRange = 484;
+                                break;
+                            case Map::Units::UT_A_FIRETHROWER:
+                                attackRange = 121;
+                                break;
+                            default:
+                                attackRange = 0;
+                                break;
+                            case Map::Units::UT_S_CATAPULT:
+                                attackRange = 5625;
+                                break;
+                            case Map::Units::UT_S_TREBUCHET:
+                            case Map::Units::UT_S_BALLISTA:
+                                attackRange = 7225;
+                                break;
+                            case Map::Units::UT_S_MANGONEL:
+                                attackRange = 4900;
                             }
+                            int const mouseDx
+                                = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[id].x;
+                            int const mouseDy
+                                = DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[id].y;
+                            // in range (the sum on the left, as in the original); else the no-entry cursor stays
+                            if (mouseDy * mouseDy + mouseDx * mouseDx <= attackRange) {
+                                DAT_TileMapState.pendingUnitCommand = 0;
+                                DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                DAT_TileMapState.cursorOverlayImageBase = 32;
+                                DAT_TileMapState.DAT_SelectionIconType = 9;
+                                DAT_TileMapState.attackTargetUnitID = 0;
+                                DAT_TileMapState.attackTargetUnitUID = 0;
+                                cursorState = 2;
+                            }
+                        } else {
                             DAT_TileMapState.pendingUnitCommand = 0;
                             DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                             DAT_TileMapState.cursorOverlayImageBase = 32;
