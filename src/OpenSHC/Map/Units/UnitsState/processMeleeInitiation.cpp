@@ -217,7 +217,7 @@ namespace Map {
                     }
                     _otherUnitID = DAT_TileMapState.UnitLayer[DAT_TileMapState.scanTile];
                     if (_otherUnitID > 0) {
-                        // a do loop behind its own test: a for loop loads `this` inside the loop, not in front of it
+                        // a do loop behind its own test: a for loop loads `this` behind that test, not in front of it
                         do {
                             if (_otherUnitID != unitID) {
                                 if (this->units[unitID].owner == 0) {
@@ -438,7 +438,7 @@ namespace Map {
                             this->units[unitID].attackedUnitUID = 0;
                             this->units[unitID].meleeAttackPending = 0;
                         }
-                        // look for someone new to fight on the 24 tiles around the unit
+                        // look for someone new to fight on the unit's own tile and the 24 around it
                         for (int _slot = -1; _slot < countof(DAT_UnitPropertiesDefinedData.meleeSearchSlotsByFacing[0]);
                             ++_slot) {
                             int _candidateTile;

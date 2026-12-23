@@ -33,7 +33,7 @@ namespace Map {
         this->missionScore = 0xffffffff;
         this->objectiveGoodsCount = 0;
         for (int i = 0; i < this->eventsCount; i++) {
-            // a goal with a time limit sets the deadline
+            // a lose event that comes by date alone sets the deadline
             if (this->scenarioEvents[i].header.tl_type == 3
                 && (this->scenarioEvents[i].data.scenario.scenarioEventType == SET_LOSE
                     || this->scenarioEvents[i].data.scenario.scenarioEventType == SET_LOSE_AND_MESSAGE)
@@ -46,7 +46,7 @@ namespace Map {
                     && this->scenarioEvents[i].data.scenario.scenarioEventType != SET_WIN_AND_MESSAGE)) {
                 continue;
             }
-            // only the last win condition counts
+            // only the last win event counts
             bool superseded = false;
             for (int later = i + 1; later < this->eventsCount; later++) {
                 if (this->scenarioEvents[later].header.tl_type == 3

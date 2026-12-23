@@ -142,7 +142,7 @@ namespace Map {
                 } else if (_distanceX != 0) {
                     _score = (((_distanceY * 2) / 5) * _distanceY) / _distanceX + _distanceX;
                 } else {
-                    /* fixme: bug: I think this needs to be set not to 0 but to _distanceY */
+                    // both distances are 0 here: the enemy stands at the same spot
                     _score = 0;
                 }
                 if (_score < _minDistance) {

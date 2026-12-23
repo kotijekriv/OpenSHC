@@ -85,16 +85,8 @@ namespace Map {
             }
             int _rangeSquared = DAT_EntityDefinedData.EntityTypeArrayForProjectileRange[_entityType]
                 * DAT_EntityDefinedData.EntityTypeArrayForProjectileRange[_entityType];
-            /*
-              fetch attacking explicitness
-             */
-
             if (this->units[unitID].targetingType == OpenSHC::Map::Units::UIT_UNIT_ATTACK_UNIT) {
-                /*
-                  if explicitness = 4 (user selected attack)...
-                   fetch the targetedUnitID
-                 */
-
+                // ordered to attack one certain unit (a hunter gives himself this order)
                 _targetID = this->units[unitID].targetedUnitID__OR__engineerMannedSiegeEngineRef;
                 if (this->units[_targetID].uid
                         == this->units[unitID]
@@ -148,7 +140,7 @@ namespace Map {
                         if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_HUNTER) {
                             return FALSE;
                         }
-                        /* no clear shot: aim at where the target stands */
+                        // no clear shot, or a mangonel or ballista: aim at where the target stands
                         this->units[unitID].shootTargetedUnit = -2;
                         this->units[unitID].shootTargetMicroX = this->units[_targetID].microXPosition;
                         this->units[unitID].shootTargetMicroY = this->units[_targetID].microYPosition;
@@ -171,10 +163,7 @@ namespace Map {
                 }
             }
             if (this->units[unitID].targetingType == OpenSHC::Map::Units::UIT_LIGHT_PITCH) {
-                /*
-                  get the workplace building id
-                 */
-
+                // get the pitch ditch to light
                 int _ditchID = this->units[unitID].targetID_OR_targetBuildingID;
                 int _brazierEntityID;
                 if (DAT_TileMapState.pitchDitches[_ditchID].uid
@@ -316,7 +305,7 @@ namespace Map {
                         /* targets that others already aim at score worse */
                         _score += this->units[_targetID].shooterCount * SHTP_PER_SHOOTER;
                         if (_entityType == OpenSHC::Map::Entities::ET_MANGONEL) {
-                            /* mangonels prefer siege engines, other targets only for a human player */
+                            // mangonels prefer engineers and siege engines, other targets only for an AI player
                             switch (this->units[_targetID].unitType) {
                             case OpenSHC::Map::Units::UT_E_ENGINEER:
                             case OpenSHC::Map::Units::UT_S_CATAPULT:
@@ -392,7 +381,7 @@ namespace Map {
                                 _score = _score * SHTP_TIER1_FACTOR + SHTP_TIER1_BIAS;
                                 break;
                             case OpenSHC::Map::Units::UT_LORD:
-                                /* a human player's fire ballista leaves the lord alone */
+                                // an AI player's fire ballista leaves the lord alone
                                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[_unitPlayerID] == -1) {
                                     continue;
                                 }
