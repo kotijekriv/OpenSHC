@@ -74,7 +74,7 @@ SHC_3BB0A8C1_0x0054A7B0 | 78.2% | 96.1% | 66.1% | improved this pass: _microY de
 
 SHC_3BB0A8C1_0x004205B0 | 78.8% | 94.4% | 75.6% | MIX, RET - 259/256 instructions, 7 of mismatched kind, registers diverge after the first structural difference; same crew-loop shape as UpdateBatteringRamBuilding; status note: Register allocation differs
 
-SHC_3BB0A8C1_0x004E8430 | 98.1% | 99.8% | 82.1% | ALLOCATION - 563/563 instructions; status note: one step in the scratch register rotation: the original loads the micro offsets into edx and eax, sets the three -1 locals through ecx and doubles the probe row in edx, ours use ecx and edx, eax and ecx; all else matches
+SHC_3BB0A8C1_0x004E8430 | 98.4% | 99.8% | 91.0% | ALLOCATION - 563/563 instructions; status note: one step in the scratch register rotation: the original loads the micro offsets into edx and eax, reads the ruin's type through ecx and doubles the probe row in edx, ours use ecx and edx, eax and ecx; all else matches
 
 SHC_3BB0A8C1_0x004AF860 | 80.6% | 97.1% | 72.0% | MIX, RET - 156/157 instructions, 5 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: the sum loop's registers: the original adds into esi with the sums in ecx and edx, so the duration stays in edi (ours: edi, edx and esi, ecx); the maximum's loop counts down in edi
 
