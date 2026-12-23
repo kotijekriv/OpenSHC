@@ -18,8 +18,8 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004AF860
     void DisplayElements::RenderDebugNumbersDisplayElement(int posX, int posY, DWORD elementState)
     {
-        // Declared first, ahead of the two buffer writes (declared at the wrap test, the sums take other registers).
-        int durationSum = 0;
+        // Holds the total until it is divided below: with a variable of its own the total takes another register.
+        int averageDuration = 0;
         int tickRateSum = 0;
         int const lastGameLoopDuration = DAT_GameLoopStopwatch.duration_0x0;
         DAT_GameLoopDurationBuffer[INT_GameLoopTimeDataIndex] = lastGameLoopDuration;
@@ -29,24 +29,17 @@ namespace UI {
             INT_GameLoopTimeDataIndex = 0;
         }
         for (int i = 0; i < countof(DAT_GameLoopDurationBuffer); ++i) {
-            durationSum += DAT_GameLoopDurationBuffer[i];
+            averageDuration += DAT_GameLoopDurationBuffer[i];
             tickRateSum += DAT_TickRateBuffer[i];
         }
-        int averageDuration = durationSum / countof(DAT_GameLoopDurationBuffer);
+        int const durationSum = averageDuration;
+        averageDuration /= countof(DAT_GameLoopDurationBuffer);
         if ((int)elementState != -1000) {
             DAT_TextManagerObject.renderNumberWithShadow(lastGameLoopDuration, posX, posY + 5, OpenSHC::Text::TTA_LEFT,
                 OpenSHC::Rendering::Colors::COL_0080FF, 0, 15, FALSE, 0);
         }
         // The maximum is never used, but the original computes it.
-        int maxDuration;
-        // match-driven: the three arms are identical.
-        if (lastGameLoopDuration > 5) {
-            maxDuration = -1;
-        } else if (lastGameLoopDuration > 3) {
-            maxDuration = -1;
-        } else {
-            maxDuration = -1;
-        }
+        int maxDuration = -1;
         for (int i = 0; i < countof(DAT_GameLoopDurationBuffer); ++i) {
             if (DAT_GameLoopDurationBuffer[i] > maxDuration) {
                 maxDuration = DAT_GameLoopDurationBuffer[i];
