@@ -61,14 +61,14 @@ namespace Rendering {
         if (DAT_BuildingsState.buildings[tileIndex].displayOwnerFlag != 0) {
             activeTicks = DAT_BuildingsState.buildings[tileIndex].tickRelatedVisuallyActiveIndicator;
             if (activeTicks <= 0) {
-                frame = 0;
+                frame = 32;
             } else if (activeTicks >= 5) {
-                frame = 0;
+                frame = 32;
             } else {
                 frame = 32 - activeTicks * 32 / 5;
-                if (frame == 32) {
-                    frame = 0;
-                }
+            }
+            if (frame == 32) {
+                frame = 0;
             }
             buildingType = DAT_BuildingsState.buildings[tileIndex].buildingType;
             if (buildingType == OpenSHC::Map::Buildings::BT_CAMPGROUND) {
