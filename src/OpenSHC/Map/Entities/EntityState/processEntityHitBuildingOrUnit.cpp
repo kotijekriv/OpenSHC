@@ -121,28 +121,11 @@ namespace Map {
                             goto linkEntity;
                         }
                     } else if (DAT_TileMapState.LogicLayer[brazierTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) {
-                        // Match-driven: equal arms keep each height in a register, and a struct member is not widened
-                        struct {
-                            short value;
-                        } height;
+                        int const height = DAT_TileMapState.HeightLayer[brazierTile];
                         if (DAT_TileMapState.DamageLayer[brazierTile] != 0) {
-                            height.value = DAT_TileMapState.HeightLayer[brazierTile] + 15;
-                            if (brazierTile > 12345678) {
-                                this->entityArray[entityID].height = height.value;
-                            } else if (brazierTile > 7654321) {
-                                this->entityArray[entityID].height = height.value;
-                            } else {
-                                this->entityArray[entityID].height = height.value;
-                            }
+                            this->entityArray[entityID].height = height + 15;
                         } else {
-                            height.value = DAT_TileMapState.HeightLayer[brazierTile];
-                            if (height.value > 12345) {
-                                this->entityArray[entityID].height = height.value;
-                            } else if (height.value > 1234) {
-                                this->entityArray[entityID].height = height.value;
-                            } else {
-                                this->entityArray[entityID].height = height.value;
-                            }
+                            this->entityArray[entityID].height = height;
                         }
                         goto linkEntity;
                     }
