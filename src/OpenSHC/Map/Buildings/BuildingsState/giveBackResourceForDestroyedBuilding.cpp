@@ -112,10 +112,12 @@ namespace Map {
                     = DAT_BuildingsState.buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
                           .requiredWood
                     * percentage / 100;
-                int const stone
+                // The siege mode adjusts its own copies of the stone and gold shares
+                int siegeStone
                     = DAT_BuildingsState.buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
                           .requiredStone_0x4
                     * percentage / 100;
+                int const stone = siegeStone;
                 int const iron
                     = DAT_BuildingsState.buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
                           .requiredIron_0x8
@@ -124,21 +126,11 @@ namespace Map {
                     = DAT_BuildingsState.buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
                           .requiredPitch_0xc
                     * percentage / 100;
-                int const gold
+                int siegeGold
                     = DAT_BuildingsState.buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
                           .requiredGold
                     * percentage / 100;
-                // The siege mode adjusts copies, which the original stores before testing the mode
-                int siegeStone;
-                int siegeGold;
-                // match-driven: identical arms of an arbitrary test, so that wood outranks stone for a register
-                if (wood == 0) {
-                    siegeStone = stone;
-                    siegeGold = gold;
-                } else {
-                    siegeStone = stone;
-                    siegeGold = gold;
-                }
+                int const gold = siegeGold;
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                     this->resourceGainForKillingPitAndPitchDitch(
                         (BuildingType)this->buildings[buildingIDORIfNegResourceType].buildingType, &siegeStone,
