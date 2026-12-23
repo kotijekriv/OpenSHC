@@ -118,8 +118,6 @@ SHC_3BB0A8C1_0x00527330 | 88.0% | 97.6% | 86.8% | MIX - 82/82 instructions, 4 of
 
 SHC_3BB0A8C1_0x004DD350 | 88.6% | 100.0% | 80.5% | ALLOCATION, RET - 294/294 instructions; declaration-order search over 2 run(s): no gain; status note: same instructions as the original; the inline briefing x/y loads are round-robin temps, so scratch registers from the objectives offset (edx vs ecx) to the final render are one step off
 
-SHC_3BB0A8C1_0x004BDE40 | 88.7% | 99.0% | 74.3% | ALLOCATION - 390/390 instructions, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: goods-score switches: the *5 arm shares the default's store in the original, ours shares the *50 one (temp registers alternate); no case order changes it
-
 SHC_3BB0A8C1_0x004A4470 | 88.8% | 99.4% | 66.3% | MIX - 258/257 instructions, 3 of mismatched kind; declaration-order search over 1 run(s): no gain; status note: first pass: PathConnectionLayer test is cmp word mem,0 (original movsx+test), so direction takes ecx instead of edx
 
 SHC_3BB0A8C1_0x0043C1E0 | 89.1% | 98.8% | 80.2% | ORDER, RET - 343/343 instructions; declaration-order search over 2 run(s): no gain; status note: wife-type text as a switch (the original's arm order); left: the husband type store is scheduled before the wife's load in the original, and edx/esi naming in that block
