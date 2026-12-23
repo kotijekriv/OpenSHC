@@ -64,13 +64,6 @@ namespace Map {
             BuildingType buildingType, uint width, int playerID_dup, int variationIndex)
         {
             // Places a new building of the type at (x, y) and returns its ID, or 0 if it cannot be placed.
-            //
-            // Matching note: the original places the outpost case after the final return and jumps back to the
-            // tail; we emit it in source order. Moving the case, a default label, an early break in the dog cage
-            // case, wrapping it in a block, do/while or inner switch, splitting its two labels, a goto to a copy
-            // after the return and a loop over the dogs all keep it inline. Ending only the outpost case with its
-            // own copy of the tail and return does outline it, but also merges the tail into the category cases
-            // (much worse).
             if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                 playerID_dup = 0;
             }
@@ -153,9 +146,8 @@ namespace Map {
             this->buildings[buildingID].randomSeed = SEC_RNG.currentNumber2;
             SEC_RNG.nextRandomNumber2();
 
-            // Rendering data. The store through a short pointer is load-bearing: the plain field store (the
-            // field is a short) changes register allocation, measured 0.98 -> 0.80
-            *(short*)&this->buildings[buildingID].spriteSheetID
+            // Rendering data
+            this->buildings[buildingID].spriteSheetID
                 = DAT_BuildingDefinedData.Building_SpriteSheet_ID_Array_1[buildingType].shortValue;
             this->buildings[buildingID].spriteID = DAT_BuildingDefinedData.Building_Sprite_ID_Array_1[buildingType]
                 + this->buildings[buildingID].ffBuildingVariation;
@@ -206,6 +198,7 @@ namespace Map {
             this->determineBuildingEntranceFromKeepArea(buildingID, 1, FALSE);
 
             // Building type specific setup
+            int dogID = 0;
             switch (buildingType) {
             case BT_DAIRYFARM:
                 this->tileGraphicsRefreshCountdown = 3;
@@ -350,16 +343,16 @@ namespace Map {
                     buildingX + halfSize, this->buildings[buildingID].y + halfSize, OpenSHC::DE::SHCDE::FX_FLIES);
                 break;
             }
-            case BT_DOGCAGE: {
+            case BT_DOGCAGE:
                 this->setBuildingInitialEntryTileTry(buildingID, 0);
                 this->determineBuildingEntranceFromKeepArea(buildingID, 1, FALSE);
                 for (int i = 0; i < 4; ++i) {
                     this->buildings[buildingID].insideUnitID[i] = 0;
                     this->buildings[buildingID].insideUnitUID[i] = 0;
                 }
-                // Four dogs, written out as the copies differ (dogs 3 and 4 read the height through the global
-                // instance, only the last sets unitRef); a loop or a dogID per dog loses the match.
-                int dogID = DAT_UnitsState.spawnUnit(0, playerID, this->buildings[buildingID].buildingEntryX * 8,
+                // Every cage holds four dogs. Written out because the copies differ (dogs 3 and 4 read the height
+                // through the global instance)
+                dogID = DAT_UnitsState.spawnUnit(0, playerID, this->buildings[buildingID].buildingEntryX * 8,
                     this->buildings[buildingID].buildingEntryY * 8, this->buildings[buildingID].terrainHeight,
                     OpenSHC::Map::Units::UT_CAGEDOG);
                 if (dogID != 0) {
@@ -406,12 +399,8 @@ namespace Map {
                     DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 3;
                     this->buildings[buildingID].insideUnitID[3] = dogID;
                     this->buildings[buildingID].insideUnitUID[3] = DAT_UnitsState.units[dogID].uid;
-                    // the UID first (the original's order, ID first, loses the match)
-                    this->buildings[buildingID].unitRefUID = DAT_UnitsState.units[dogID].uid;
-                    this->buildings[buildingID].unitRefID = dogID;
                 }
                 break;
-            }
             case BT_OUTPOST_EUROPEAN:
             case BT_OUTPOST_ARABIAN:
                 this->buildings[buildingID].enabledUnitGroupMask = 255;
@@ -422,6 +411,12 @@ namespace Map {
                 SEC_RNG.nextRandomNumber2();
                 this->buildings[buildingID].actionTimer = OPG_TICKS_BETWEEN_CHECKS;
                 break;
+            }
+            // A dog cage refers to its fourth dog.
+            // Matching note: behind the switch, since only then the outpost case is laid out after the final return
+            if (dogID != 0) {
+                this->buildings[buildingID].unitRefID = dogID;
+                this->buildings[buildingID].unitRefUID = DAT_UnitsState.units[dogID].uid;
             }
 
             DAT_BuildingsState.miscDisplayLayersRebuilt = 1;
