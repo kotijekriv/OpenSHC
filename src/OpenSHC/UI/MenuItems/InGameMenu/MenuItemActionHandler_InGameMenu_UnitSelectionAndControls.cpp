@@ -371,13 +371,15 @@ namespace UI {
                                     && DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
                                         != DAT_GameState.mapAndTime.playerTeams[playerID]) {
                                     // two locals used twice each, as for the player's own keep above
-                                    int const keepX = DAT_GameState.playerDataArray[playerID]
-                                                          .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
-                                                          .xEntry;
-                                    int const keepY = DAT_GameState.playerDataArray[playerID]
-                                                          .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
-                                                          .yEntry;
-                                    if ((tileX - keepX) * (tileX - keepX) + (tileY - keepY) * (tileY - keepY) < 625) {
+                                    int const enemyKeepX = DAT_GameState.playerDataArray[playerID]
+                                                               .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                                                               .xEntry;
+                                    int const enemyKeepY = DAT_GameState.playerDataArray[playerID]
+                                                               .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                                                               .yEntry;
+                                    if ((tileX - enemyKeepX) * (tileX - enemyKeepX)
+                                            + (tileY - enemyKeepY) * (tileY - enemyKeepY)
+                                        < 625) {
                                         if (!DAT_GameState.mapAndTime.skirmishExtremeMode2) {
                                             outOfRange = true;
                                         } else {
@@ -571,7 +573,7 @@ namespace UI {
                             }
                             DAT_MouseState.setupHitBox(4, 4);
                             targetUnitID = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_ENEMY_TEAM);
-                            // negated, with the arms swapped: the original lays the not-a-target arm out first
+                            // negated, with the arms swapped: the original lays the target arm out first
                             if (!(targetUnitID
                                     && OpenSHC::UI::MenuItems::InGameMenu::IsUnitNotBehindHoveredWallTile(targetUnitID)
                                     && (!DAT_UnitsState.selectionContainsEngineersOnly()
@@ -608,7 +610,7 @@ namespace UI {
                                                 i < DAT_UnitsState.units[targetUnitID]
                                                     .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
                                                 ++i) {
-                                                // 109 for an engineer; UnitState names it only for the jester
+                                                // an engineer of the crew who is still fading in or out
                                                 if (DAT_UnitsState
                                                         .units[DAT_UnitsState.units[targetUnitID].manningEngineerRef[i]]
                                                         .state.generic
@@ -1057,7 +1059,8 @@ namespace UI {
                                                 }
                                             } else {
                                                 id = DAT_UnitsState.checkAnySelectedUnitCannotClimb();
-                                                // the cannot-climb arm first, as the original lays it out
+                                                // every selected unit can climb, the function's name says the opposite:
+                                                // it answers TRUE only when no selected unit fails the climb test
                                                 if (id) {
                                                     id = DAT_PathFindingState
                                                              .calculateCanPlayerUnitsNavigateToAreaFromArea(
@@ -1069,8 +1072,8 @@ namespace UI {
                                                                & 7)
                                                                 + 1
                                                             != DAT_GameSynchronyState.currentPlayerSlotID) {
-                                                        // the original has the wall range check once, in the
-                                                        // attack-ground branch below
+                                                        // the attack-ground branch's wall range check; the other arm
+                                                        // has its own copy, with the fire thrower among the archers
                                                         goto wallAttackRange;
                                                     }
                                                 } else {
@@ -1314,8 +1317,8 @@ namespace UI {
                                             && (!(DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState
                                                           .mouseAtomRefFloorTile]
                                                 & L_STOCKPILE)))) {
-                                    // the original has this block once; the unit attack checks above jump here for a
-                                    // wall
+                                    // the original has this block twice: here and in the unit attack checks above,
+                                    // where one arm jumps to this one
                                 wallAttackRange:
                                     unitType = DAT_UnitsState.units[combatUnitID].unitType;
                                     switch (unitType) {
@@ -1548,11 +1551,11 @@ namespace UI {
                             DAT_TileMapState.DAT_SelectionIconType = 17;
                             cursorState = 4;
                         } else {
-                            // at most two passes: the second moves the cursor to the campground, when a lord is
-                            // selected, nothing can reach the cursor tile and that tile is a manor house
+                            // at most two passes: when a lord is selected, nothing can reach the cursor tile and that
+                            // tile is a manor house, the first pass ends with the cursor moved to the campground
                             BOOLEnum secondPass = FALSE;
-                            // a while loop: secondPass is set before the pass's last exit test (and read after the
-                            // loop), which a for loop's increment would not do
+                            // no loop condition: secondPass is set in the middle of the pass, before its last exit
+                            // test, and read again after the loop
                             for (;;) {
                                 int const blocked
                                     = DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.cursorTile]
@@ -1771,8 +1774,8 @@ namespace UI {
                             targetUnitID = DAT_UnitsState.getSelectedLordIDIfOwnedByCurrentPlayer();
                             if ((targetUnitID) && (!lordMayAct)) {
                                 DAT_MouseState.resetMouseCursorState();
-                                // the original jumps to the cursor switch here and lays the command out behind the
-                                // lord check; without the goto the command comes first
+                                // no command for this lord; the original lays the lord check out behind the head of the
+                                // command
                                 goto cursorOverlay;
                             } else {
                             issueCommand:
@@ -1865,7 +1868,7 @@ namespace UI {
                                             }
                                             if (DAT_TileMapState.pendingUnitCommand == 6) {
                                                 commandType = Map::Units::UIT_ATTACK_WALL;
-                                                // the original has this command once, for both pending commands
+                                                // the original has this command once, for unit controls 1 and 5
                                                 goto tileCommand;
                                             }
                                             if ((DAT_ViewportRenderState.viewportState.enemyMoatAtCursor)
