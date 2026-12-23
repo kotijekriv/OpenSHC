@@ -30,8 +30,8 @@ namespace UI {
                     notDamaged = TRUE;
                 }
                 int const buildingID = DAT_BuildingsState.menuSelectedBuildingID;
-                // No repairs with an enemy within 30 (15 in a multiplayer game). Set before the call: written inline in
-                // the call it moves the registers.
+                // No repairs with an enemy within 30 (15 in a skirmish or multiplayer game). Set before the call:
+                // written inline in the call it moves the registers.
                 int requiredDistance;
                 if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
                     requiredDistance = 15;

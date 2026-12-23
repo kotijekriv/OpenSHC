@@ -144,7 +144,7 @@ namespace UI {
                     17, TRUE, 0);
                 return;
             }
-            // the amount buttons
+            // 100 and up: confirm, close and cancel; 50 to 54: the amount buttons
             if (actionParam >= 100) {
                 OpenSHC::UI::MenuItems::ButtonRenderers::RenderButtonImageWithBlending();
                 return;

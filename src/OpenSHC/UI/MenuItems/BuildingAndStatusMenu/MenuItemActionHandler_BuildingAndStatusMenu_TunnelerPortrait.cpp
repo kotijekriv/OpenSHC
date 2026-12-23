@@ -33,7 +33,7 @@ namespace UI {
                     >= DAT_GameState.mapAndTime.armySizeLimit) {
                     return;
                 }
-                // The last argument (1) only checks that a recruit is free; it converts nobody.
+                // The last argument (1) only checks the gold and for a free recruit; it converts nobody.
                 if (DAT_UnitsState.nonEuroRecruit((Map::Units::UnitType)unitType,
                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .buildingEntryInfos[Game::Player::Enums::BEIE_TUNNELERSGUILD]

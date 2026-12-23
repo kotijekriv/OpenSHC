@@ -25,7 +25,7 @@ namespace UI {
                     DAT_MouseState.resetMouseButtonStates();
                     return;
                 }
-                // the next mission of the trail, while there is one: 20, 30 and 50 missions long
+                // starts the mission picked on the crusade map; the trails are 20, 30 and 50 missions long
                 // one call per trail, which MSVC merges (one call with mission and length locals: 100.0% -> 80.9%)
                 if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
                     if (DAT_GameCore.extremeTrailProgress < 20) {

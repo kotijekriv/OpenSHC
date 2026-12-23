@@ -190,7 +190,7 @@ namespace UI {
                 return;
             }
             case 168:
-                // the attacking force's gold slider, on a siege map
+                // the starting gold slider, on a siege map
                 // textGroup first (168, 169, 61): a shared tail (textIndex first: quick_diff 0.9573 -> 0.9197)
                 if (DAT_MapPropertiesState.SEC_U3_MapType2_1 != OpenSHC::Map::MT_SIEGE) {
                     return;
@@ -206,7 +206,7 @@ namespace UI {
                     OpenSHC::UI::Enums::MMT_OVERLAY_SLIDER, DAT_ButtonX - 2, DAT_ButtonY + 25);
                 return;
             case 169:
-                // the attacking force's partial pitch slider, on a siege map
+                // the starting pitch slider, on a siege map (kept as partial pitch)
                 if (DAT_MapPropertiesState.SEC_U3_MapType2_1 != OpenSHC::Map::MT_SIEGE) {
                     return;
                 }

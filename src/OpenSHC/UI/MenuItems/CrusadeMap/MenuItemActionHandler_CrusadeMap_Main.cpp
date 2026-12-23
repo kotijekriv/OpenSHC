@@ -100,7 +100,7 @@ namespace UI {
                 }
                 return;
             }
-            // the lord picked: his face goes into the player's face slot, then the mission briefing
+            // Start Game: the face of the player's lord goes into the player's face slot, then the mission briefing
             if (button == 10) {
                 OpenSHC::OS::_memcpy(DAT_TextureRenderCoreObject.bitmapsFaces_0x94
                         + (DAT_GameSynchronyState.currentPlayerSlotID + 19) * 66 * 64,

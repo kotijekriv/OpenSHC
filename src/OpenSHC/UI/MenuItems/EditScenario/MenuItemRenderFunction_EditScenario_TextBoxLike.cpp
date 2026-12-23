@@ -43,7 +43,7 @@ namespace UI {
             AlphaAndButtonSurfaceObj.renderBasicButton(-1, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             // each case renders its own text (one call after the switch: quick_diff 0.9606 -> 0.9356)
             switch (box) {
-            // boxes 0 to 7 show a text slot, with the cursor while it is typed into
+            // boxes 0 to 3, 6 and 7 show a text slot, with the cursor while it is typed into
             case 0: {
                 if (DAT_UserTextHandlerState.textArrayIndex == OpenSHC::Text::TAIT_UNKNOWN_15) {
                     DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + 4 + cursorOffset, DAT_ButtonY + 2,
@@ -96,7 +96,7 @@ namespace UI {
                         DAT_MapPropertiesState.SEC_SiegeInformation[DAT_MapPropertiesState.indexStored - 20]
                             = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE));
                         int const unitPoints = DAT_MapPropertiesState.sumUnitPoints();
-                        // the starting units may cost 500 points at most
+                        // the attacking force may have 500 units at most, siege engines included
                         if (unitPoints > 500) {
                             DAT_MapPropertiesState.SEC_SiegeInformation[DAT_MapPropertiesState.indexStored - 20]
                                 += 500 - unitPoints;

@@ -379,7 +379,7 @@ namespace UI {
                                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                                            .id;
                     if (keepID > 0) {
-                        // the tile in front of the keep's entrance
+                        // the target: in front of a manor house, inside any other keep
                         BuildingTypeShort const keepType = DAT_BuildingsState.buildings[keepID].buildingType;
                         uint targetX = 0;
                         uint targetY = 0;
@@ -427,7 +427,7 @@ namespace UI {
                             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ACTION, 15),
                             DAT_MissionAestheticsDefinedData.RandomEvent15VideoName, S_GENERAL_MESSAGE3_WAV_005AA2C0);
                     } else {
-                        // "There is fire in the castle and we have not built any wells   my Liege!"
+                        // "There is fire in the castle and we have not built any wells my Liege!"
                         DAT_VideoBikQueue.playEventVideoBik(
                             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ACTION, 17),
                             DAT_MissionAestheticsDefinedData.RandomEvent15VideoName, S_GENERAL_MESSAGE3_WAV_005AA2C0);

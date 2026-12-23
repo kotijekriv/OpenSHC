@@ -26,7 +26,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00465A20
             void MenuItemRenderFunction_BuildingAndStatusMenu_BuySellMenuButtonsAndHands(int button)
             {
-                // 2 and 3 are the hands, shown only while some goods may be sold.
+                // 2 and 3 are the hands, shown only while at least two goods may be traded.
                 if (button == 2 || button == 3) {
                     DAT_ButtonUnknownZero = 1;
                     if (!DAT_GameState.anyGoodsAreAllowedForSale()) {

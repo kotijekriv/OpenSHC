@@ -78,7 +78,7 @@ namespace UI {
                     } else if (permission == Map::Units::ERS_CAN_NOT_RECRUIT
                         || permission == Map::Units::ERS_UNABLE_MISSING_PEASANTS
                         || permission == Map::Units::ERS_UNABLE_BECAUSE_MAX_ARMY) {
-                        // A mercenary the player can't hire now is drawn faded and can't be pressed.
+                        // A mercenary the player can't hire now is drawn faded; a click on it still says why.
                         ButtonGmData* const buttonGmData
                             = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                         DAT_ButtonCurrentlyInteracting = FALSE;

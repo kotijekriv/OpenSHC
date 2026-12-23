@@ -76,7 +76,7 @@ namespace UI {
                 DAT_SentOrRequestedGoodsAmount += 500;
                 return;
             }
-            // cancel: the choice is cleared, and an ally whose request this dialog answers gets command 3
+            // cancel: the choice is cleared, and an ally whose request this dialog answers gets a refusal
             if (button == 102) {
                 DAT_RequestedGoodsByWhoArray[0] = -1;
                 DAT_SentOrRequestedGoodsAmount = 0;
@@ -119,7 +119,8 @@ namespace UI {
                             = DAT_BuildingsState.getResourceSpace(DAT_GameSynchronyState.currentPlayerSlotID,
                                 (OpenSHC::Game::Resources::ResourceType)(DAT_RequestedGoodsByWhoArray[0] + 1));
                         if (space == -1) {
-                            // no building to put it in: the fail state says which one is missing
+                            // no building to put it in: here and below the fail state is set for the resource one
+                            // number too low, as in the original, so it can name the wrong building
                             OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetStorageMarketFailState(
                                 OpenSHC::Game::Player::Enums::SMFS_NO_STORAGE_BUILDING,
                                 (OpenSHC::Game::Resources::ResourceType)DAT_RequestedGoodsByWhoArray[0]);
@@ -181,7 +182,7 @@ namespace UI {
                     return;
                 }
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ALLIES, FALSE);
-                // sending: the ally needs room for it and the player has to have it; gold needs no room
+                // sending: the player has to have all of it, the ally gets what it has room for; gold needs no room
                 int const resource = DAT_RequestedGoodsByWhoArray[0] + 1;
                 int storedAs = resource;
                 if (resource == OpenSHC::Game::Resources::RT_PARTIALPITCH) {

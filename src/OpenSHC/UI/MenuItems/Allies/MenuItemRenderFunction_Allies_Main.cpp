@@ -263,7 +263,8 @@ namespace UI {
                         resource + OpenSHC::Game::Resources::RT_WOOD, x + 45, y, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE);
                 }
-                // its orders: "No Orders", or "Orders:", "Attack" or "Defend", and the target: "You" or a picture
+                // its orders: "No Orders", or "Orders:" and "Defend", or "Orders:" and "Attack" with the target: "You"
+                // or a picture
                 y += 32;
                 if (DAT_GameState.playerDataArray[button].allyRequestType == 0) {
                     DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_ALLIES, 2, x, y,

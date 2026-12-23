@@ -30,7 +30,7 @@ namespace UI {
         {
             if (DAT_MenuTextInputState.currentModalDialog == OpenSHC::UI::Enums::MMT_NO_MENU
                 && DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
-                // a mission not reached yet is drawn greyed, with no text
+                // a mission not reached yet is an empty row that takes no clicks
                 if (!DAT_GameCore.unlockAllHistoricalCampaigns
                     && INT_00b96100 - row - 1 > (&DAT_GameCore.scenarioProgress.progressCallToArms)[INT_00b95b2c]) {
                     DAT_ButtonCurrentlyInteracting = FALSE;

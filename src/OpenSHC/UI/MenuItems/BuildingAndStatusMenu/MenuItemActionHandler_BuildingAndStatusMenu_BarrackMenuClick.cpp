@@ -49,7 +49,7 @@ namespace UI {
                     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrue();
                     DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_BUTTON_CLICK_01);
                     DWORD const now = timeGetTime();
-                    // the unit's own voice line, unless the same unit was clicked less than 8 seconds ago; near the
+                    // the unit's own voice line, unless the same unit spoke last, less than 8 seconds ago; near the
                     // army limit the genie speaks instead, at most every 30 seconds
                     if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].armySize
                                 + DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]

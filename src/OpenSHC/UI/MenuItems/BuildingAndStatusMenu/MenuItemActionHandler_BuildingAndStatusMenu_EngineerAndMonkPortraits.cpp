@@ -35,7 +35,7 @@ namespace UI {
                     >= DAT_GameState.mapAndTime.armySizeLimit) {
                     return;
                 }
-                // The last argument (TRUE) only checks that a recruit is free; it converts nobody.
+                // The last argument (TRUE) only checks the gold and for a free recruit; it converts nobody.
                 if (DAT_UnitsState.nonEuroRecruit((Map::Units::UnitType)unitType,
                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .buildingEntryInfos[Game::Player::Enums::BEIE_ENGINEERSGUILD]
@@ -46,7 +46,7 @@ namespace UI {
                     DAT_GameSynchronyState.queueCommand(Synchrony::GCT_RECRUIT_UNIT);
                     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckIfEnoughGoldForLadderman();
                     DAT_SFXState.scheduleSFX(Audio::SFX::SEID_BUTTON_CLICK_01);
-                    // The unit answers when it differs from the last one clicked, or 8 seconds after that.
+                    // The unit answers when another unit answered last, or more than 8 seconds after its last answer.
                     if (unitType != INT_00df3368 || timeGetTime() - DWORD_00df3364 > 8000) {
                         // One call per voice: choosing the file first loads it into a register instead.
                         if (unitType == Map::Units::UT_E_LADDER) {

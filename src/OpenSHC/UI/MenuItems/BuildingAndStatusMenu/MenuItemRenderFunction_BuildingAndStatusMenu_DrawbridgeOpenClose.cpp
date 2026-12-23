@@ -22,7 +22,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004652D0
             void MenuItemRenderFunction_BuildingAndStatusMenu_DrawbridgeOpenClose(int openOrClose)
             {
-                // The button shows its second picture while the player's gate click is on this button.
+                // The button shows its second picture while the player's last drawbridge click is on this button.
                 int pictureOffset = 0;
                 if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gateOpenOrCloseClick
                     == openOrClose) {

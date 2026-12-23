@@ -62,7 +62,7 @@ namespace UI {
             if (button >= 5) {
                 return;
             }
-            // the campaign's name, "Heads on Spikes" to "Crusader States"
+            // the campaign's name, "The Call to Arms" to "Crusader States"
             // one call per hover state, the two the same, for the match
             if (!DAT_ButtonCurrentlyInteracting) {
                 int const textY = DAT_ButtonY + 15;

@@ -15,7 +15,7 @@ namespace UI {
         void BuildMenu::MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops(int slotID)
         {
             DAT_UnitsState.unitControlMode = 1;
-            // 20 selection slots: slotID 0-19 keeps only a slot's unit type selected, 20-39 drops it
+            // 8 selection slots: slotID 0 to 7 keeps only a slot's unit type selected, 20 to 27 drops it
             if (slotID < 20) {
                 UnitTypeInt const unitType
                     = DAT_RenderingDefinedData.SelectionSlotUnitTypes[DAT_UnitsState.selectionSlots[slotID]];

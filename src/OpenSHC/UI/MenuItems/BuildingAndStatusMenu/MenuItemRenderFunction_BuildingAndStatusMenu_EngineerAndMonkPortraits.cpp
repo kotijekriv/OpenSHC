@@ -44,7 +44,8 @@ namespace UI {
                             buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting), DAT_ButtonX,
                             DAT_ButtonY);
                     } else {
-                        // Without the gold the portrait is drawn faded and can't be pressed.
+                        // The engineer with 4 to 29 gold: drawn faded, and a click says that gold is missing. With too
+                        // little for a ladderman or a monk the flag above is off, and no portrait is drawn.
                         ButtonGmData* const buttonGmData
                             = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                         DAT_ButtonCurrentlyInteracting = FALSE;

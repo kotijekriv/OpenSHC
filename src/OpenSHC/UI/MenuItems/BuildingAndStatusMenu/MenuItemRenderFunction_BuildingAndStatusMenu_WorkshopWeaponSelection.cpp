@@ -61,7 +61,7 @@ namespace UI {
                     }
                 }
                 DAT_ButtonUnknownZero = 0;
-                // The weapon the workshop makes now shows its pressed picture.
+                // The weapon the workshop is to make next shows its pressed picture.
                 if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].workshopSelectedWeapon
                     == weapon) {
                     pictureOffset = 1;

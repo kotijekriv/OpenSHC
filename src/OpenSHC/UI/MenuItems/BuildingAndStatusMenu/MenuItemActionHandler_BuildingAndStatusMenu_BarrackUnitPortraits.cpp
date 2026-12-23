@@ -76,7 +76,7 @@ namespace UI {
                     } else if (permission == Map::Units::ERS_CAN_NOT_RECRUIT
                         || permission == Map::Units::ERS_UNABLE_MISSING_PEASANTS
                         || permission == Map::Units::ERS_UNABLE_BECAUSE_MAX_ARMY) {
-                        // A unit the player can't recruit now shows its greyed picture and can't be pressed.
+                        // A unit the player can't recruit now shows its greyed picture; a click on it still says why.
                         ButtonGmData* const buttonGmData
                             = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                         DAT_ButtonCurrentlyInteracting = FALSE;

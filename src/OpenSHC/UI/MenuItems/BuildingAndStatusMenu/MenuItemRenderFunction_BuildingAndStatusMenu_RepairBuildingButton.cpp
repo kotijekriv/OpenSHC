@@ -41,8 +41,8 @@ namespace UI {
                 if (!DAT_BuildingsState.updateRepairCostAndReturnIfDamaged(buildingID)) {
                     notDamaged = TRUE;
                 }
-                // The button is live when there is damage to repair and no enemy is within 30 (15 in a multiplayer
-                // game).
+                // The button is live when there is damage to repair and no enemy is within 30 (15 in a skirmish or
+                // multiplayer game).
                 int requiredDistance;
                 if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
                     requiredDistance = 15;

@@ -31,7 +31,7 @@ namespace UI {
                 || DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
                 return;
             }
-            // buttons 18 and 13, the next and back hands, are pictures; the other buttons are text
+            // buttons 18 and 13, the back and next hands, are pictures; the other buttons are text
             if (buttonID == 18 || buttonID == 13) {
                 OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();

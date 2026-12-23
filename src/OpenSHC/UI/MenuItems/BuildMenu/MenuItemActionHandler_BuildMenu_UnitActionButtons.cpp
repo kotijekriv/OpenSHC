@@ -138,7 +138,7 @@ namespace UI {
                     DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                     return;
                 case 30:
-                    // Patrol, only when the first selected unit is the player's (UT_INVALID means another player's).
+                    // Disband, only when the first selected unit is the player's (UT_INVALID means another player's).
                     if (DAT_UnitsState.getUnitTypeOfFirstSelectedUnit() != Map::Units::UT_INVALID) {
                         DAT_UnitsState.queueDisbandAndAttackCommand2Params(DAT_TribesState.DAT_CurrentTribeID, 30);
                         DAT_TribesState.playPatrolCommandSpeech(DAT_TribesState.DAT_CurrentTribeID);

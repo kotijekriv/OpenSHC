@@ -67,8 +67,8 @@ namespace UI {
                         DAT_TileMapState.demolishBlocked = 1;
                     }
                 }
-                // Without a new click, deleting goes on only while the button is held over a wall or moat; otherwise
-                // both flags are cleared and nothing is deleted.
+                // Without a new click, deleting goes on only while the button is still held after a click on a wall or
+                // moat; otherwise both flags are cleared and nothing is deleted.
                 if (!DAT_MouseState.leftClickStart
                     && ((!DAT_TileMapState.placementOnWall && !DAT_TileMapState.placementOnMoat)
                         || !DAT_MouseState.leftClickState)) {
@@ -103,7 +103,7 @@ namespace UI {
                         DAT_UnitsState.units[unitID].movementStatus = 1;
                         DAT_UnitsState.units[unitID].animationCycleNumber = 0;
                         DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_STONE_DEATH_01;
-                        // EntityType has no constant for 30.
+                        // 30 is ET_SMOKE_PUFF.
                         DAT_EntityState.spawnProjectileEntity(0, 0, 0, DAT_UnitsState.units[unitID].microXPosition,
                             DAT_UnitsState.units[unitID].microYPosition,
                             DAT_UnitsState.units[unitID].buildingHeight
@@ -131,7 +131,7 @@ namespace UI {
                 DAT_TileMapState.evaluateBuildingPlacementAtCursor(DAT_GameSynchronyState.currentPlayerSlotID,
                     DAT_TileMapState.DAT_ClickedTileX, DAT_TileMapState.DAT_ClickedTileY);
                 if (DAT_TileMapState.buildingPlacementFail != 0) {
-                    // BuildingFailReasonEnum has no constant for 1000.
+                    // 1000 is BFRE_TOO_MANY_DOG_CAGES.
                     if (DAT_TileMapState.buildingPlacementFailReason == 1000) {
                         DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(
                             1, OpenSHC::DE::SHCDE::TEXT_MISC2, 2, 0, 100, 6000);

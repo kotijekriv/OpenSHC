@@ -73,7 +73,7 @@ namespace UI {
                                     .availableHorses,
                                 DAT_ButtonX + 8, DAT_ButtonY + 40, Text::TTA_LEFT, 0, 18, FALSE, 0);
                         } else {
-                            // None left: the greyed picture, 9 on, which can't be pressed.
+                            // None left: the greyed picture, 9 on.
                             ButtonGmData* const buttonGmData
                                 = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                             DAT_ButtonCurrentlyInteracting = FALSE;
@@ -122,7 +122,7 @@ namespace UI {
                             .currentResources[resourceType],
                         DAT_ButtonX + 8, DAT_ButtonY + 40, Text::TTA_LEFT, 0, 18, FALSE, 0);
                 } else {
-                    // None left: the greyed picture, 9 on, which can't be pressed.
+                    // None left: the greyed picture, 9 on.
                     ButtonGmData* const buttonGmData
                         = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                     DAT_ButtonCurrentlyInteracting = FALSE;

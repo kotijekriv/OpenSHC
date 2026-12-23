@@ -46,7 +46,8 @@ namespace UI {
                             buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting), DAT_ButtonX,
                             DAT_ButtonY);
                     } else {
-                        // Without the gold the portrait is drawn faded and can't be pressed.
+                        // Not reached in the game: the flag above stands for the same 30 gold, and without them no
+                        // portrait is drawn.
                         ButtonGmData* const buttonGmData
                             = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                         DAT_ButtonCurrentlyInteracting = FALSE;
