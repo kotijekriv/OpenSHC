@@ -52,8 +52,6 @@ SHC_3BB0A8C1_0x00524EF0 | 72.6% | 97.4% | 72.6% | MIX, RET - 116/110 instruction
 
 SHC_3BB0A8C1_0x0051E300 | 73.7% | 87.2% | 70.5% | MIX - 989/994 instructions, 17 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; status note: zero kept in ebx as a byte-class constant (original: zero in edi, _logic in ebx, byte compares as immediates); the zero piece benefit is +2 where the original is <= 0
 
-SHC_3BB0A8C1_0x00539DF0 | 74.0% | 97.4% | 87.4% | MIX - 117/115 instructions, 6 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: Asm differs
-
 SHC_3BB0A8C1_0x004D5810 | 74.1% | 96.7% | 66.7% | MIX - 1265/1260 instructions, 7 of mismatched kind, a run is duplicated on one side only; declaration-order search over 3 run(s): no gain; status note: Register allocation and stack slots differ: x, columnOffset and the sort's pass counter sit in other slots, x and y swap ebp and edi, the star loop keeps other values in registers
 
 SHC_3BB0A8C1_0x00447FA0 | 75.1% | 95.9% | 73.3% | MIX - 269/267 instructions, 6 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: arms rebuilt in the original's layout (troops arm last, the % call in each bonus arm); left: which constant gets the callee-saved registers - the original keeps 0 in ebx throughout (firstGroupIcon spilled) and 1 in edi in the bonus arms, ours keeps 1 and firstGroupIcon in ebx
