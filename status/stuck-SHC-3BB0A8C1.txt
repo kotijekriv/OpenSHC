@@ -94,8 +94,6 @@ SHC_3BB0A8C1_0x0052A7D0 | 83.7% | 97.7% | 75.5% | MIX - 308/306 instructions, 6 
 
 SHC_3BB0A8C1_0x004BFE20 | 84.0% | 93.5% | 80.0% | MIX - 89/80 instructions, 11 of mismatched kind, a run is duplicated on one side only; status note: we tail-merge the 0x13 arm into the identical 0x25 tail, the original keeps its own call sequence; break/if forms and case order score lower
 
-SHC_3BB0A8C1_0x00544750 | 99.8% | 100.0% | 91.7% | ALLOCATION - 1043/1043 instructions, kind identical; status note: the two loads of the engineer's x sum (position offset, tower x) take edx and ecx where the original has ecx and edx; every other instruction is identical
-
 SHC_3BB0A8C1_0x004476B0 | 84.6% | 97.7% | 76.5% | MIX - 265/261 instructions, 4 of mismatched kind, a run is duplicated on one side only; status note: needed gets a higher colouring key than employees (18 vs 16) and takes eax, so employees/needed swap eax/edx; with equal registers in both needed arms the ButtonX/ButtonY loads are head-merged (delta 4)
 
 SHC_3BB0A8C1_0x00456FD0 | 84.8% | 97.2% | 80.3% | ORDER - 178/178 instructions; declaration-order search over 1 run(s): no gain; status note: this/entry ptr ebx-ebp swap

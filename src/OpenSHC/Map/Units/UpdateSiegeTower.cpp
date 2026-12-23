@@ -47,8 +47,8 @@ namespace Map {
     {
         // counted by the AI check only, as in UpdateBatteringRam
         int owner = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
-        DAT_GameState.playerDataArray[owner].armySize += 1;
-        DAT_GameState.playerDataArray[owner].currentSiegeWeaponCount += 1;
+        DAT_GameState.playerDataArray[owner].armySize++;
+        DAT_GameState.playerDataArray[owner].currentSiegeWeaponCount++;
         int engineersInPlace = 0;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime = 1;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex = 0;
@@ -229,7 +229,7 @@ namespace Map {
                 if ((dx > dy ? dx : dy) < OpenSHC::Map::Units::SCRW_ENGINEER_DISTANCE
                     && crewCount[DAT_UnitsState.units[i].owner] < 4) {
                     crew[DAT_UnitsState.units[i].owner][crewCount[DAT_UnitsState.units[i].owner]] = i;
-                    crewCount[DAT_UnitsState.units[i].owner] += 1;
+                    crewCount[DAT_UnitsState.units[i].owner]++;
                 }
             }
             int crewOwner = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
@@ -477,11 +477,10 @@ namespace Map {
                     int x;
                     int y;
                     do {
-                        int const towerID = DAT_CurrentUnitSlotID;
                         int tryX = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[offsetIndex][0]
-                            + DAT_UnitsState.units[towerID].x;
+                            + DAT_UnitsState.units[DAT_CurrentUnitSlotID].x;
                         int tryY = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[offsetIndex][1]
-                            + DAT_UnitsState.units[towerID].y;
+                            + DAT_UnitsState.units[DAT_CurrentUnitSlotID].y;
                         offsetIndex = (offsetIndex + 1) % 16;
                         DAT_PathFindingState.findWalkableTileThatDoesNotContainUnit(
                             DAT_CurrentUnitSlotID, tryX, tryY, 1);
@@ -494,7 +493,7 @@ namespace Map {
                             if (tile != 0) {
                                 break;
                             }
-                            attempts += 1;
+                            attempts++;
                             if (attempts == 16) {
                                 // no free tile around the tower: leave the engineer on the tower's own tile
                                 tile = DAT_UnitsState.units[DAT_CurrentUnitSlotID].tile;
@@ -564,9 +563,9 @@ namespace Map {
                     = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected / 2 + 81;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].imageID2YOffset_OR_trailImageID = -51;
             }
-            DAT_GameState.playerDataArray[owner].countEntities -= 1;
+            DAT_GameState.playerDataArray[owner].countEntities--;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime = 0;
-            DAT_GameState.playerDataArray[owner].armySize -= 1;
+            DAT_GameState.playerDataArray[owner].armySize--;
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                 .currentHealth
                 = (short)(DAT_BuildingsState
@@ -597,14 +596,14 @@ namespace Map {
                     DAT_UnitsState.units[engineer].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
                     if (owner == DAT_GameSynchronyState.currentPlayerSlotID) {
                         DAT_GameState.mapAndTime.hitsDealtToPlayerArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID]
-                                .lastEncounteredEnemyPlayerID] += 1;
+                                .lastEncounteredEnemyPlayerID]++;
                     } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].lastEncounteredEnemyPlayerID
                         == DAT_GameSynchronyState.currentPlayerSlotID) {
-                        DAT_GameState.mapAndTime.emenyHitArray[owner] += 1;
+                        DAT_GameState.mapAndTime.emenyHitArray[owner]++;
                     }
                 }
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber += 1;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber++;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber <= 20) {
                 return;
             }
