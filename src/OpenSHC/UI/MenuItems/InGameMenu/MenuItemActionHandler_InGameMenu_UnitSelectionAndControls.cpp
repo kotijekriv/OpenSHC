@@ -125,8 +125,9 @@ namespace UI {
             DAT_TileMapState.DAT_SelectionIconType = 0;
             if ((int)(now - DAT_TileMapState.cursorAnimationTime) > 70) {
                 DAT_TileMapState.cursorAnimationTime = now;
-                ++DAT_TileMapState.cursorOverlayAnimationFrame;
-                if (DAT_TileMapState.cursorOverlayAnimationFrame > 16) {
+                int const nextFrame = DAT_TileMapState.cursorOverlayAnimationFrame + 1;
+                DAT_TileMapState.cursorOverlayAnimationFrame = nextFrame;
+                if (nextFrame > 16) {
                     DAT_TileMapState.cursorOverlayAnimationFrame = 1;
                 }
                 ++DAT_TileMapState.flagAnimationFrame;
