@@ -31,7 +31,7 @@ namespace Rendering {
 
         using Rendering::Colors::COL_CCFAFF;
 
-        // Mode 1 gives the text's height, 2 its width. Inlined, so the text is read before the constant arguments.
+        // Mode 1 gives the text's height, 2 its width. Inlined, which gives the original's order of loads and pushes.
         inline static int measureText(char* text, int mode)
         {
             return DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(
