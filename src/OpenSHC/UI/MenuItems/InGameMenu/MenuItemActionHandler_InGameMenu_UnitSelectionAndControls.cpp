@@ -94,7 +94,6 @@ namespace UI {
             BOOLEnum canMove;
             int combatUnitID;
             uint clickStarted;
-            void keepInMemory(void* value);
             DWORD now = timeGetTime();
             int cursorState = -2;
             // the state the mouse buttons below act on
@@ -305,11 +304,6 @@ namespace UI {
                 // bool, not BOOLEnum: the original keeps both in bytes
                 bool outOfRange = false;
                 bool rangeChecked = false;
-                // outOfRange has its address taken in code that is never run: it then lives in memory only (stores of
-                // immediates, compares against memory), as the original has it
-                if (false) {
-                    keepInMemory(&outOfRange);
-                }
                 if (DAT_TileMapState.activeTacticalPower == 6
                     && (DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]
                         & L_WALL_OR_GATEHOUSE)) {
@@ -1111,24 +1105,22 @@ namespace UI {
                                                                 break;
                                                         default:
                                                             if (DAT_GameSynchronyState.currentGameMode
-                                                                    == Game::GM_SOLITARY
-                                                                || DAT_GameState.mapAndTime.skirmishStrongWalls == 0
-                                                                || unitType == Map::Units::UT_S_BATTERINGRAM) {
-                                                                id = 100000000;
-                                                                attackRange
-                                                                    = DAT_BuildingsState.canUnitReachAdjacentTile(
-                                                                        DAT_ViewportRenderState.viewportState
-                                                                            .mouseAtomRefFloorTile,
-                                                                        combatUnitID);
-                                                                if (!attackRange) {
-                                                                    id = DAT_UnitsState.selectionHasNoRangedUnits();
-                                                                    // -1 or 2916, as above
-                                                                    id = id ? -1 : 2916;
-                                                                }
-                                                            } else {
+                                                                    != Game::GM_SOLITARY
+                                                                && DAT_GameState.mapAndTime.skirmishStrongWalls
+                                                                && unitType != Map::Units::UT_S_BATTERINGRAM) {
                                                                 id = -1;
                                                                 siegeUnitSelectedUnk = TRUE;
+                                                                break;
                                                             }
+                                                        // falls through: the rest needs a tile next to the wall
+                                                        case Map::Units::UT_S_TOWER:
+                                                            id = 100000000;
+                                                            if (!DAT_BuildingsState.canUnitReachAdjacentTile(
+                                                                    DAT_ViewportRenderState.viewportState
+                                                                        .mouseAtomRefFloorTile,
+                                                                    combatUnitID))
+                                                                id = DAT_UnitsState.selectionHasNoRangedUnits() ? -1
+                                                                                                                : 2916;
                                                             break;
                                                         case Map::Units::UT_S_CATAPULT:
                                                             id = 5625;
@@ -1138,18 +1130,6 @@ namespace UI {
                                                             break;
                                                         case Map::Units::UT_S_MANGONEL:
                                                             id = 4900;
-                                                            break;
-                                                        case Map::Units::UT_S_TOWER:
-                                                            id = 100000000;
-                                                            attackRange = DAT_BuildingsState.canUnitReachAdjacentTile(
-                                                                DAT_ViewportRenderState.viewportState
-                                                                    .mouseAtomRefFloorTile,
-                                                                combatUnitID);
-                                                            if (!attackRange) {
-                                                                id = DAT_UnitsState.selectionHasNoRangedUnits();
-                                                                // -1 or 2916, as above
-                                                                id = id ? -1 : 2916;
-                                                            }
                                                             break;
                                                         case Map::Units::UT_S_BALLISTA:
                                                         case Map::Units::UT_S_FBALLISTA:
@@ -1749,10 +1729,7 @@ namespace UI {
                                 DAT_TileMapState.pendingUnitCommand = 0;
                                 DAT_TileMapState.cursorOverlayImageBase = 0;
                                 DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                                if (DAT_ModifierKeyState.shift)
-                                    DAT_TileMapState.unitSelectionMode = 3;
-                                else
-                                    DAT_TileMapState.unitSelectionMode = 0;
+                                DAT_TileMapState.unitSelectionMode = DAT_ModifierKeyState.shift ? 3 : 0;
                                 DAT_GameCore.menuSwitchDelay = -1;
                                 if (DAT_UnitsState.totalUnitsInSelection <= 0
                                     || DAT_MouseState.leftClickStartMoment == -1
@@ -1778,11 +1755,6 @@ namespace UI {
                             } else {
                             issueCommand:
                                 BOOLEnum setRallying = FALSE;
-                                // the same for setRallying: the original reloads it from the stack before the exit
-                                // calls, all but one (0x437305)
-                                if (false) {
-                                    keepInMemory(&setRallying);
-                                }
                                 DAT_MouseState.resetMouseCursorState();
                                 switch (DAT_UnitsState.unitControlMode) {
                                 case 1:
