@@ -19,16 +19,17 @@ namespace AI {
 
     // aiPlaceAIVBuilding, executeDefaultCastleAIV, aiPlaceAdditionalOxtether, aiPlaceIronMine, aiPlacePitchrig,
     // aiPlaceQuarryAndOxtether, aiPlaceWoodcuttershut, findSuitableFarmLocationAndPlaceFarm: an AI does not rebuild
-    // while an enemy is closer to its lord than AIVBC_ENEMY_TOO_CLOSE_DISTANCE, does not build while fewer than
-    // AIVBC_MIN_FREE_BUILDING_SLOTS building slots are free, and requests AIVBC_STONE_TO_REQUEST stone for walls
+    // (default castle: not build at all) while an enemy is closer to its lord than AIVBC_ENEMY_TOO_CLOSE_DISTANCE (in
+    // eighths of a tile), does not build while fewer than AIVBC_MIN_FREE_BUILDING_SLOTS building slots are free, and
+    // requests AIVBC_STONE_TO_REQUEST stone for walls
     typedef enum AIVBuildConditions {
         AIVBC_ENEMY_TOO_CLOSE_DISTANCE = 120,
         AIVBC_MIN_FREE_BUILDING_SLOTS = 20,
         AIVBC_STONE_TO_REQUEST = 5
     } AIVBuildConditions;
 
-    // aiPlaceAIVBuilding, executeDefaultCastleAIV: how many build decisions an AIV step waits after it was placed
-    // (or failed) before it is checked again
+    // aiPlaceAIVBuilding, executeDefaultCastleAIV: how many build decisions an AIV step waits after it was placed (a
+    // building: after it was destroyed) or failed, before it is placed again; executeDefaultCastleAIV only sets it
     typedef enum AIVStepWait {
         AIVSW_MOAT = 50,
         AIVSW_PITCH_DITCH = 200,
@@ -71,9 +72,9 @@ namespace AI {
 
     // findAppropriateWoodCutterGridLocation: a cell scores its trees times AIVWS_TREE_WEIGHT minus its search
     // distance times AIVWS_DISTANCE_WEIGHT, a cell used for a woodcutter recently has its score divided (or a
-    // negative score multiplied) by AIVWS_RECENTLY_USED_FACTOR, and the search stops after more than
-    // AIVWS_ENOUGH_FOUND cells, more than AIVWS_SOME_FOUND beyond AIVWS_SOME_FOUND_DISTANCE, or any beyond
-    // AIVWS_ANY_FOUND_DISTANCE
+    // negative score multiplied) by AIVWS_RECENTLY_USED_FACTOR, and the search no longer spreads from a found cell
+    // after more than AIVWS_ENOUGH_FOUND of them, more than AIVWS_SOME_FOUND beyond AIVWS_SOME_FOUND_DISTANCE, or any
+    // beyond AIVWS_ANY_FOUND_DISTANCE
     typedef enum AIVWoodcutterScore {
         AIVWS_TREE_WEIGHT = 5,
         AIVWS_DISTANCE_WEIGHT = 3,

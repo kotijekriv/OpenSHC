@@ -47,8 +47,8 @@ namespace Game {
     // campfire
     typedef enum AleRate { ALER_INITIAL = 30, ALER_WITH_KEEP_AND_CAMPGROUND = 36 } AleRate;
 
-    // computeArmySizeLimit: troop limit per player outside the campaign, ASZL_TOTAL_FOR_ALL_PLAYERS divided by the
-    // living players minus ASZL_DEDUCTION_PER_PLAYER
+    // computeArmySizeLimit: troop limit per player in skirmish and multiplayer games, ASZL_TOTAL_FOR_ALL_PLAYERS
+    // divided by the living players minus ASZL_DEDUCTION_PER_PLAYER
     typedef enum ArmySizeLimit {
         ASZL_UNLIMITED = 10000,
         ASZL_TOTAL_FOR_ALL_PLAYERS = 2400,
@@ -141,7 +141,7 @@ namespace Game {
     } SignpostRules;
 
     // migrateGameStateForMapVersion, resetVariousCountsAndStatisticsAndStartGoodsAndResources: start values of the
-    // AI hold-back ticks and the countdown of the nervous AI video
+    // AI hold-back ticks (-1000: the timer is not running) and the countdown of the nervous AI video
     typedef enum AIPlayerTimers {
         AIPT_HOLD_BACK_TICKS_START = -1000,
         AIPT_NERVOUS_BIK_COUNTDOWN_START = 48
@@ -164,7 +164,8 @@ namespace Game {
     // processPeasantSpawnAndDespawnCycle, resetVariousCountsAndStatisticsAndStartGoodsAndResources: a peasant arrives
     // when the clock is full (and fewer than PSCL_MAX_WAITING_PEASANTS wait at the campfire) and one leaves when it
     // is empty (and more than PSCL_MIN_PEOPLE_TO_LEAVE peasants and workers remain); either resets it to
-    // PSCL_RESET. In the campaign a population above PSCL_SOLITARY_LARGE_POPULATION uses the slower clock table
+    // PSCL_RESET. Outside skirmish and multiplayer a population above PSCL_SOLITARY_LARGE_POPULATION uses the clock
+    // table that fills faster
     typedef enum PeasantSpawnClock {
         PSCL_FULL = 4000,
         PSCL_RESET = 2000,
@@ -186,8 +187,8 @@ namespace Game {
     typedef enum HousingCrowding { CRWD_WITHOUT_HOUSING = 150 } HousingCrowding;
 
     // spawnChicken: chickens wanted around the food buildings, by the total food: CHKC_*_CHICKENS below each food
-    // limit, otherwise the food per CHKC_POPULATION_MULTIPLIER peasants plus CHKC_PLENTY_FOOD_BASE, at most
-    // CHKC_MAXIMUM
+    // limit, otherwise the food divided by CHKC_POPULATION_MULTIPLIER times the population, plus
+    // CHKC_PLENTY_FOOD_BASE, at most CHKC_MAXIMUM
     typedef enum ChickenCount {
         CHKC_FEW_FOOD_LIMIT = 10,
         CHKC_FEW_FOOD_CHICKENS = 1,
@@ -212,9 +213,9 @@ namespace Game {
         DRKL_HUGE_WORKFORCE = 4
     } DrunkardLimit;
 
-    // spawnMotherOrChild: mothers and children only appear while no enemy troops are near (in single player
-    // skirmish: until the enemy troop value exceeds FMSP_ENEMY_TROOP_VALUE_UNSAFE, again once it is at most
-    // FMSP_ENEMY_TROOP_VALUE_SAFE), up to FMSP_MAX_MOTHERS_AND_CHILDREN; children need a popularity of at least
+    // spawnMotherOrChild: mothers and children only appear while no enemy troops are on the map (in single player
+    // skirmish: until the enemy troop value near the campfire exceeds FMSP_ENEMY_TROOP_VALUE_UNSAFE, again once it is
+    // at most FMSP_ENEMY_TROOP_VALUE_SAFE), up to FMSP_MAX_MOTHERS_AND_CHILDREN; children need a popularity of at least
     // FMSP_MIN_POPULARITY_FOR_CHILDREN percent and come every 1 to FMSP_CHILD_COUNTDOWN_RANDOM_RANGE checks
     typedef enum FamilySpawn {
         FMSP_ENEMY_TROOP_VALUE_UNSAFE = 100,
@@ -350,8 +351,8 @@ namespace Game {
     // updatePopularity: weekly popularity change per fear factor level
     typedef enum FearFactorPopularityEffect { FFPE_PER_LEVEL = 25 } FearFactorPopularityEffect;
 
-    // updatePopularity: weekly popularity penalty during the plague, by how long the healers have been active: the
-    // penalty of the first limit the activity is at or below, nothing above the last
+    // updatePopularity: weekly popularity penalty during the plague, by the healers' activity (it grows with every
+    // treatment and, once begun, every week): the penalty of the first limit it is at or below, nothing above the last
     typedef enum PlaguePopularityEffect {
         PLPE_NO_HEALERS = -150,
         PLPE_ACTIVITY_1_LIMIT = 5,

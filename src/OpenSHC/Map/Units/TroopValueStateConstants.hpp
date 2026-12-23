@@ -174,10 +174,10 @@ namespace Map {
         // recountAttackTroopValue, initializeAttackWaveSlot: the AI recounts its attack troops every this many calls
         typedef enum TroopRecount { TRCT_INTERVAL = 16 } TroopRecount;
 
-        // recountAttackTroopValue: the attack force is too weak when the player's army is more than
-        // AFTW_ENEMY_SIZE_MULTIPLIER times the AI's, the AI has fewer than AFTW_MAX_AI_TROOPS troops (fewer than
-        // AFTW_MAX_AI_TROOPS_DIFFICULTY_0 on difficulty 0) and players 2 to 5 together have a troop value below
-        // AFTW_MIN_AI_TROOP_VALUE
+        // recountAttackTroopValue: the attack force is too weak when the AI has no attack troops at all, or when the
+        // player's army is more than AFTW_ENEMY_SIZE_MULTIPLIER times the AI's, the AI has fewer than
+        // AFTW_MAX_AI_TROOPS troops (fewer than AFTW_MAX_AI_TROOPS_DIFFICULTY_0 on difficulty 0) and players 2 to 5
+        // together have a troop value below AFTW_MIN_AI_TROOP_VALUE
         typedef enum AttackForceTooWeak {
             AFTW_ENEMY_SIZE_MULTIPLIER = 3,
             AFTW_MAX_AI_TROOPS = 6,
@@ -195,7 +195,7 @@ namespace Map {
 
         // attack wave timing
         typedef enum AttackWaveTiming {
-            // aiControlNonSkirmishUnitMovement: ticks the AI holds back after all its waves ended
+            // aiControlNonSkirmishUnitMovement: ticks the player's soldiers cheer after all attack waves ended
             AWTM_HOLD_BACK_TICKS = 600,
             // aiControlNonSkirmishUnitMovement: a too weak wave ends once it is older than this
             AWTM_WEAK_WAVE_MAX_AGE = 10,

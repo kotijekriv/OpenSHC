@@ -76,9 +76,9 @@ namespace AI {
     typedef enum AIOxTethers { AOXT_MAX_OXTETHERS = 10, AOXT_STONE_PER_TETHER = 20 } AIOxTethers;
 
     // aiShouldAttackOrWaitForTeamCoordination, setAttackCoordinationLevel: an AI waits at most AACO_MAX_PATIENCE
-    // checks for its team; its willingness to coordinate is AttCoordinationPreference plus AACO_WILLINGNESS_PER_WAVE
-    // per attack wave, capped at AACO_MAX_WILLINGNESS percent, and the full coordination level is chosen below the
-    // willingness divided by AACO_FULL_COORDINATION_DIVISOR
+    // checks for its team (no limit in a campaign mission); its willingness to coordinate is AttCoordinationPreference
+    // plus AACO_WILLINGNESS_PER_WAVE per attack wave, capped at AACO_MAX_WILLINGNESS percent, and the full coordination
+    // level is chosen below the willingness divided by AACO_FULL_COORDINATION_DIVISOR
     typedef enum AIAttackCoordination {
         AACO_MAX_PATIENCE = 48,
         AACO_WILLINGNESS_PER_WAVE = 4,
@@ -100,7 +100,7 @@ namespace AI {
 
     // setCurrentAttackRaidParameter: the random part of a raid. None with less than ARSZ_POOR_GOLD gold, multiplied
     // by ARSZ_RICH_MULTIPLIER from ARSZ_RICH_GOLD gold on; against a target with less than ARSZ_POOR_TARGET_GOLD gold
-    // the raid shrinks by RaidUnitsBase divided by ARSZ_POOR_TARGET_DIVISOR instead
+    // the raid shrinks by up to RaidUnitsBase divided by ARSZ_POOR_TARGET_DIVISOR instead
     typedef enum AIRaidSize {
         ARSZ_POOR_GOLD = 1000,
         ARSZ_RICH_GOLD = 5000,
@@ -120,7 +120,7 @@ namespace AI {
     } AIWoodcutterLimit;
 
     // aiUpdateTaxesAndRations: food levels up to which the AI gives less rations (at critical, low and high
-    // popularity), and the tax setting it will not lower taxes below, by its idle peasants
+    // popularity), and the tax setting it will not lower taxes below at high popularity, by its idle peasants
     typedef enum AITaxesAndRations {
         ATXR_CRITICAL_NORMAL_RATIONS_MAX_FOOD = 4,
         ATXR_CRITICAL_EXTRA_RATIONS_MAX_FOOD = 8,
@@ -155,8 +155,8 @@ namespace AI {
     // ATBC_SET3_MAX_ROLL the third, up to ATBC_SET2_MAX_ROLL the second, above that the first
     typedef enum AITargetBuildingChoice { ATBC_SET3_MAX_ROLL = 1, ATBC_SET2_MAX_ROLL = 3 } AITargetBuildingChoice;
 
-    // computeNervousness: the AI becomes nervous when the troop value near its keep exceeds the enemy troop value plus
-    // a margin; the margin grows with the enemy troop value, tier by tier
+    // computeNervousness: the AI becomes nervous unless the troop value near its keep exceeds the enemy troop value
+    // plus a margin that grows with it, tier by tier; isNotNervousByEnemyTroopValue is TRUE when the AI is nervous
     typedef enum AINervousness {
         ANRV_TIER1_ENEMY_BELOW = 50,
         ANRV_TIER1_MARGIN = -20,
@@ -177,9 +177,9 @@ namespace AI {
     // AAPC_RANDOM_INTERVAL - 1 checks, fixed per tribe by its seed
     typedef enum AIAttackPathCheck { AAPC_RANDOM_INTERVAL = 6, AAPC_MIN_INTERVAL = 7 } AIAttackPathCheck;
 
-    // hasNoTroopsOrAllAreDiggers: after ATLC_BREACHED_BACKUP_TICKS ticks of a breached attack (ATLC_BACKUP_TICKS
-    // otherwise) only the backup troops divided by ATLC_LATE_BACKUP_DIVISOR are counted; with at most ATLC_FEW_TROOPS
-    // troops and mostly diggers the attack has no troops left
+    // hasNoTroopsOrAllAreDiggers: once an attack has lasted more than ATLC_BACKUP_TICKS weekly turns (with the castle
+    // breached: ATLC_BREACHED_BACKUP_TICKS) the backup troops count only divided by ATLC_LATE_BACKUP_DIVISOR; with at
+    // most ATLC_FEW_TROOPS troops and mostly diggers the attack has no troops left
     typedef enum AITroopsLeftCheck {
         ATLC_BREACHED_BACKUP_TICKS = 16,
         ATLC_BACKUP_TICKS = 12,
@@ -188,18 +188,20 @@ namespace AI {
     } AITroopsLeftCheck;
 
     // moveAttackingUnitsToNextRallyPoint, sendUnitsToAttackBreachedCastle: distances at which a tribe counts as
-    // arrived (in tiles); with an enemy at most AARD_ENEMY_NEAR away it does not move on to the next rally point
+    // arrived (in tiles); with an enemy at most AARD_ENEMY_NEAR away (in eighths of a tile) it does not move on to the
+    // next rally point
     typedef enum AIArrivalDistance {
         AARD_RALLY_POINT_REACHED = 5,
         AARD_ENEMY_NEAR = 96,
         AARD_ATTACK_VECTOR_REACHED = 4
     } AIArrivalDistance;
 
-    // randomlySelectAttackUnitTypeToRecruit: engineers wanted per attack wave (up to AttMaxEngineers), and the number
-    // of moats the target must own before diggers are recruited
+    // randomlySelectAttackUnitTypeToRecruit: engineers wanted per attack wave (up to AttMaxEngineers); diggers are only
+    // recruited when the target owns more than AAUN_MIN_TARGET_MOATS moat tiles
     typedef enum AIAttackUnitNeeds { AAUN_ENGINEERS_PER_WAVE = 4, AAUN_MIN_TARGET_MOATS = 5 } AIAttackUnitNeeds;
 
-    // recomputeAIPathCostToAttackedKeep: border distance around the attacked keep, by the AI zone path distance to it
+    // recomputeAIPathCostToAttackedKeep: border distance around the attacked keep, by the longest path found from the
+    // attacked player's AI zone
     typedef enum AIAttackBorderDistance {
         AABD_FAR_PATH_ABOVE = 120,
         AABD_FAR = 98,
@@ -210,7 +212,7 @@ namespace AI {
 
     // recruitHarrassingSiegeEngines: gold needed, the most engineers working on harassing siege engines, the engineers
     // the tribe needs before a tent is placed, and the recruit turns the AI waits after each step. UpdateEngineer
-    // removes the engineers of an AI player above AHSE_MAX_ENGINEERS
+    // removes such engineers above AHSE_MAX_ENGINEERS
     typedef enum AIHarassingSiegeEngines {
         AHSE_MIN_GOLD = 500,
         AHSE_MAX_ENGINEERS = 20,
@@ -231,9 +233,10 @@ namespace AI {
         ABTS_DISTANCE_WEIGHT = 2
     } AIBalancedTargetScore;
 
-    // sellExcessGoods: nervous with less than AEXG_LOW_GOLD gold, the AI keeps its food divided by
+    // sellExcessGoods: nervous with less than AEXG_LOW_GOLD gold, the AI keeps food up to its limit divided by
     // AEXG_NERVOUS_FOOD_DIVISOR and up to AEXG_NERVOUS_WEAPONS_KEPT weapons and sells everything else; at critical
-    // popularity it keeps all food, sells all weapons and keeps everything else divided by AEXG_CRITICAL_DIVISOR
+    // popularity it keeps food up to its limit, sells all weapons and keeps the rest up to its limit divided by
+    // AEXG_CRITICAL_DIVISOR
     typedef enum AIExcessGoods {
         AEXG_LOW_GOLD = 500,
         AEXG_NERVOUS_FOOD_DIVISOR = 4,
@@ -243,9 +246,9 @@ namespace AI {
 
     // planToBuyWhenLowOnResourceAndSnoozeBuildings: when the AI snoozes building types and plans to buy what it lacks.
     // With fewer than ARSH_FEW_PEOPLE people and unmanned farms or more than ARSH_MANY_WOODCUTTERS woodcutters no
-    // quarries; with that, at least ARSH_ENOUGH_WOOD wood and less than ARSH_LITTLE_FOOD food no woodcutters; no wells
-    // with all farms unmanned and less than ARSH_LOW_GOLD gold. After more than the ARSH_NO_*_TURNS turns without a
-    // resource its workshops are snoozed and ARSH_*_TO_BUY of it is bought
+    // quarries; with few people, unmanned farms, at least ARSH_ENOUGH_WOOD wood and less than ARSH_LITTLE_FOOD food no
+    // woodcutters; no wells with all farms unmanned, less than ARSH_LOW_GOLD gold and nothing on fire. After more than
+    // the ARSH_NO_*_TURNS turns without a resource its workshops are snoozed and ARSH_*_TO_BUY of it is bought
     typedef enum AIResourceShortage {
         ARSH_FEW_PEOPLE = 10,
         ARSH_MANY_WOODCUTTERS = 2,
@@ -267,7 +270,7 @@ namespace AI {
     // playAnger1BikFromPlayer, playAnger2BikFromPlayerToPlayer, playNervous1BikFromPlayer, playNervous2BikFromPlayer,
     // playRequestHelpBikFromPlayer, playThanksBikFromPlayerToPlayer, playVictory2BikFromPlayerToPlayer,
     // sendAITauntResponse: how long an AI waits before repeating a message, in weekly AI turns, or in milliseconds of
-    // real time for the _MS values
+    // real time for the _MS values; AMCD_TAUNT_RESPONSE_DELAY_MS is the pause before it answers a player's taunt
     typedef enum AIMessageCooldown {
         AMCD_ANGER2 = 96,
         AMCD_NERVOUS1 = 48,
@@ -290,8 +293,9 @@ namespace AI {
     // shouldNotBuildKillingPits: the most killing pits an AI builds
     typedef enum AIKillingPits { AKLP_MAX_KILLING_PITS = 100 } AIKillingPits;
 
-    // shouldWaitWithBuildingAPositiveFearFactor, shouldWaitWithBuildingNegativeFearFactor: build attempts an AI skips
-    // between two good-things or bad-things buildings; bad things are only built from AFFB_BAD_THINGS_MIN_POPULARITY on
+    // shouldWaitWithBuildingAPositiveFearFactor, shouldWaitWithBuildingNegativeFearFactor: every how many build
+    // attempts a good-things or bad-things building is let through; bad things are only built from
+    // AFFB_BAD_THINGS_MIN_POPULARITY on
     typedef enum AIFearFactorBuildingDelay {
         AFFB_GOOD_THINGS_DELAY = 200,
         AFFB_BAD_THINGS_DELAY = 100,
@@ -300,8 +304,9 @@ namespace AI {
 
     // teamIsWeakRelativeToEnemy: team strength, in percent of the enemy's, from which the team counts as strong enough.
     // An already nervous AI calms down from the ATWK_CALM_* values, another one becomes nervous below the
-    // ATWK_NERVOUS_* values (and only against at least ATWK_MIN_ENEMY_RANGED_VALUE of ranged troops); the thresholds
-    // are lower with an enclosed keep and higher during the first ATWK_EARLY_GAME_TICKS ticks
+    // ATWK_NERVOUS_* values (and only against at least ATWK_MIN_ENEMY_RANGED_VALUE of, despite the name, troops that
+    // are not ranged); the thresholds are lower with an enclosed keep and higher during the first ATWK_EARLY_GAME_TICKS
+    // ticks
     typedef enum AITeamWeakness {
         ATWK_EARLY_GAME_TICKS = 12000,
         ATWK_CALM_ENCLOSED = 70,
@@ -315,7 +320,8 @@ namespace AI {
 
     // updateAIPlayerState: an attack is called off after AATM_MAX_ATTACK_TICKS; without siege engines the assault delay
     // counter jumps to AATM_NO_SIEGE_ASSAULT_DELAY; the wall assault orders are renewed every
-    // AATM_WALL_ASSAULT_INTERVAL ticks; a retreat ends after AATM_MAX_RETREAT_TICKS
+    // AATM_WALL_ASSAULT_INTERVAL ticks; a retreat ends at the latest after AATM_MAX_RETREAT_TICKS. A tick here is a
+    // weekly AI turn
     typedef enum AIAttackTiming {
         AATM_MAX_ATTACK_TICKS = 200,
         AATM_NO_SIEGE_ASSAULT_DELAY = 100,
@@ -324,8 +330,8 @@ namespace AI {
     } AIAttackTiming;
 
     // updateAIStrengthState: the strength score from gold, population, food and troops, the scores up to which the AI
-    // feels weak and default (above it feels strong), and the ticks at the start of a game in which it only recruits
-    // defensive troops
+    // feels weak and default (above it feels strong), and the ticks at the start of a game in which it chooses
+    // defensive troops until it has DefTotal of them
     typedef enum AIStrengthScore {
         ASSC_GOLD_MEDIUM = 200,
         ASSC_GOLD_HIGH = 2000,
@@ -348,10 +354,11 @@ namespace AI {
         ASSC_DEFENSIVE_ONLY_TICKS = 4800
     } AIStrengthScore;
 
-    // updateAIStrengthState: a nervous AI stays nervous for ANAC_DURATION monthly turns. Above ANAC_LOW_GOLD gold it
-    // shares its gold divided by ANAC_SHARE_DIVISOR with its team every other turn, once it has more than
-    // ANAC_SHARE_GOLD and its team is at most ANAC_SHARE_MAX_TEAM_STRENGTH percent as strong as the enemy; with less
-    // gold it demolishes buildings while the counter is at most ANAC_DEMOLISH_FROM
+    // updateAIStrengthState: a nervous AI stays nervous until its team is no longer weak; its counter starts at
+    // ANAC_DURATION and drops by one a month, down to 1. Above ANAC_LOW_GOLD gold it shares its gold divided by
+    // ANAC_SHARE_DIVISOR with its team every other turn, once it has more than ANAC_SHARE_GOLD and its team is at most
+    // ANAC_SHARE_MAX_TEAM_STRENGTH percent as strong as the enemy; with less gold it demolishes buildings while the
+    // counter is at most ANAC_DEMOLISH_FROM
     typedef enum AINervousActions {
         ANAC_DURATION = 8,
         ANAC_LOW_GOLD = 500,
@@ -367,7 +374,8 @@ namespace AI {
     // enemy castle at which siege tents and tunnels are placed
     typedef enum AISiegeStrategicDistance { ASSD_SIEGE_TENT = 60, ASSD_TUNNEL = 50 } AISiegeStrategicDistance;
 
-    // aiCommandTribe12AggressiveApproach: castle distances tried in turn for the aggressive approach tile
+    // aiCommandTribe12AggressiveApproach: the approach tile is 40 to 45 from the castle; how far from the tribe it has
+    // to be at least, tried in turn
     typedef enum AIAggressiveApproachDistance {
         AAAD_FIRST = 200,
         AAAD_SECOND = 150,

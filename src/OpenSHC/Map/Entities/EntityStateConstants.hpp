@@ -15,12 +15,12 @@ namespace Map {
         // his apothecary.
         typedef enum PoisonCloudCure { PCCU_RADIUS = 7, PCCU_HEALER_RANGE_FROM_WORKPLACE = 30 } PoisonCloudCure;
 
-        // processEntityHitBuildingOrUnit: a landing poison cloud harms units on the surrounding tiles whose height
-        // differs from the cloud's by less than this
+        // processEntityHitBuildingOrUnit: a drifting poison cloud harms units on the 24 surrounding tiles whose total
+        // height differs from that of the cloud's tile by less than this
         typedef enum PoisonCloudReach { PCR_MAX_HEIGHT_DIFFERENCE = 120 } PoisonCloudReach;
 
-        // processEntityHitBuildingOrUnit: siege stones and missiles faster than this hit every unit on the tile they
-        // pass, and large units on the diagonal neighbours
+        // processEntityHitBuildingOrUnit: siege stones, and missiles faster than this, are tried against each unit on
+        // the tile they pass and each large unit on the diagonal neighbours, until one takes the hit
         typedef enum ProjectileUnitHit { PUH_FAST_VELOCITY_ABOVE = 80 } ProjectileUnitHit;
 
         // processEntityHitBuildingOrUnit: damage a missile deals to the building it hits; a building hit by a fire
@@ -33,7 +33,7 @@ namespace Map {
         } ProjectileBuildingDamage;
 
         // processEntityHitBuildingOrUnit: damage a siege stone deals to the building or wall it hits, and the
-        // collateral damage to the buildings around it (none to the owner's team)
+        // collateral damage to the buildings around it (both are 0 when what it hits belongs to the owner's team)
         typedef enum SiegeStoneBuildingDamage {
             SSBD_DEFAULT = 10,
             SSBD_DEFAULT_COLLATERAL = 10,
@@ -44,7 +44,8 @@ namespace Map {
             SSBD_MANGONEL_COLLATERAL = 0
         } SiegeStoneBuildingDamage;
 
-        // processEntityHitBuildingOrUnit: added to DAT_GameCore.battleIntensityAccumulator when a flying cow lands
+        // processEntityHitBuildingOrUnit: added to DAT_GameCore.battleIntensityAccumulator when a flying cow lands on
+        // solid ground
         typedef enum FlyingCowImpact { FCI_BATTLE_INTENSITY = 500 } FlyingCowImpact;
 
         // isBrazierNearby: a unit is near a brazier within BRR_TILES tiles and a height difference below

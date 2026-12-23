@@ -50,10 +50,10 @@ namespace Map {
 
     // lightUpTree: tree fires
     typedef enum TreeFire {
-        // no further tree catches fire while this many trees are burning
+        // no further tree catches fire while this many are burning (apple trees neither count nor are held back)
         TRFI_MAX_BURNING_TREES = 20,
         TRFI_BURNING_COUNTDOWN = 20,
-        // distance in tiles at which a burning tree sets fire around it
+        // how far a burning tree sets fire around it: 1 is only its own tile, 2 also the tiles next to it
         TRFI_TREE_FIRE_SPREAD_DISTANCE = 2,
         TRFI_APPLE_TREE_FIRE_SPREAD_DISTANCE = 1
     } TreeFire;

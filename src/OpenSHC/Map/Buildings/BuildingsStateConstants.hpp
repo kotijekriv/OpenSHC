@@ -124,8 +124,8 @@ namespace Map {
             DBRF_WOOD_QUARTERS = 2
         } DestroyedBuildingRefund;
 
-        // updateBuildings: an AI catapult or fire ballista that belongs to no attack wave is removed after this many
-        // ticks
+        // updateBuildings: an AI siege tent for a catapult or fire ballista that belongs to no attack wave is removed
+        // after this many ticks
         typedef enum AISiegeEngineRemoval { AISR_AFTER_TICKS = 2400 } AISiegeEngineRemoval;
 
         // updateLordLadyJesterAndGhostUnits: population a solitary castle needs before a ghost haunts its shrine
