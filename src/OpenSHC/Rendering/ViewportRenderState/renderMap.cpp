@@ -332,8 +332,8 @@ namespace Rendering {
                             keepInMemory(&organism);
                         }
                         int heightIndex;
-                        whiteCapImage = 0;
                         organismID = *organism;
+                        whiteCapImage = 0;
                         INT_00ed3154 = 0;
                         if ((DAT_00ed3148
                                 & (Map::LogicHelpers::L_SEA | Map::LogicHelpers::L_DEFAULT_EARTH_OR_TEXTURE
@@ -624,8 +624,8 @@ namespace Rendering {
                             }
                         }
                     }
-                    BOOLEnum terrainDrawnUnk = FALSE;
                     BOOLEnum wallDrawnUnk = FALSE;
+                    BOOLEnum terrainDrawnUnk = FALSE;
                     DAT_RenderMap_ImageID = (uint)DAT_TileMapState.ConstructionGFXLayer[layerTileIndex];
                     if (DAT_RenderMap_ImageID != 0) {
                         if (DAT_TileMapState.buildingPlacementFail == FALSE
@@ -2457,8 +2457,8 @@ namespace Rendering {
         DAT_MouseState.commandCursorOverlay = -1;
         this->clearAllFloatingLayerElements();
         DAT_TextureRenderCoreObject.resetMapSurfaceHeightRange();
-        DAT_TileMapState.showMoatOverlay = 0;
         DAT_TextureRenderCoreObject.isZoom2 = 0;
+        DAT_TileMapState.showMoatOverlay = 0;
     }
 
 }
