@@ -134,12 +134,14 @@ namespace UI {
         }
 
         // what the map file would overwrite is saved around reading it
-        int savedTeams[9];
+        // more than the nine entries that are used: only then do the values saved around the map file lie in the
+        // stack frame as in the original
+        int savedTeams[10];
         int savedGroups[9];
         int savedAIs[9];
         int savedAIVariations[9];
         int savedLordTypes[9];
-        for (int i = 0; i < countof(savedTeams); ++i) {
+        for (int i = 0; i < countof(DAT_GameState.mapAndTime.playerTeams); ++i) {
             savedTeams[i] = DAT_GameState.mapAndTime.playerTeams[i];
             savedGroups[i] = DAT_GameState.mapAndTime.playerGroupArray[i];
             savedAIs[i] = DAT_GameSynchronyState.currentAIArray[i];
@@ -192,7 +194,7 @@ namespace UI {
         DAT_GameState.mapAndTime.isLadyEnabled = 0;
         DAT_GameState.mapAndTime.difficulty = 1;
         DAT_GameSynchronyState.skirmishTroopsCostGold = 1;
-        for (int i = 0; i < countof(savedTeams); ++i) {
+        for (int i = 0; i < countof(DAT_GameState.mapAndTime.playerTeams); ++i) {
             DAT_GameState.mapAndTime.playerTeams[i] = savedTeams[i];
             DAT_GameState.mapAndTime.playerGroupArray[i] = savedGroups[i];
             DAT_GameSynchronyState.currentAIArray[i] = savedAIs[i];
@@ -293,8 +295,8 @@ namespace UI {
                 DAT_GameState.playerDataArray[playerID].skirmishPoints = DAT_GameSynchronyState.skirmishPoints;
                 int const x = keepPositions[position].x;
                 DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
-                DAT_TileMapState.skipPlacementCheck = 1;
                 DAT_TileMapState.clearKeepFootprintOnPlace = 1;
+                DAT_TileMapState.skipPlacementCheck = 1;
                 DAT_TileMapState.placeBuilding(playerID, x, y, Map::M_MAPPER_KEEP2, 7, 15);
                 int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
                 DAT_EntityState.spawnProjectileEntity(0, playerID, playerID, x * 8 + 55, y * 8,
