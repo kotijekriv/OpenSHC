@@ -48,7 +48,7 @@ namespace Map {
     using OpenSHC::Map::Rocks::Enums::RT_NONE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB4D0
-    void TileMapState::placeRock(uint x, uint y, short kind)
+    void TileMapState::placeRock(uint x, uint y, ushort kind)
     {
         int size = 1;
         RockType rockType = RT_NONE;
@@ -56,12 +56,16 @@ namespace Map {
             return;
         }
         if (kind == 0) {
+            size = 1;
             rockType = RT_1X1_A;
         } else if (kind == 1) {
+            size = 1;
             rockType = RT_1X1_B;
         } else if (kind == 2) {
+            size = 1;
             rockType = RT_1X1_C;
         } else if (kind == 3) {
+            size = 1;
             rockType = RT_1X1_D;
         } else if (kind == 4) {
             size = 2;
@@ -126,25 +130,22 @@ namespace Map {
             index++;
         } while (index < this->constructionTileCount);
 
-        // a byte, as the two layers it is stored in (an int loses the match)
-        byte const height = (highest - lowest) / 2 + lowest;
+        int const averageHeight = (highest - lowest) / 2 + lowest;
         MapOrientation const orientation = this->rockOrientation;
         int const rockID = DAT_LandscapeState.createRock(x, y, rockType, size, orientation);
-        // the rock's organism value reuses the local (a local of its own loses the match)
-        lowest = rockID + 2000;
         index = 0;
         do {
             this->getBuildingSizeIndexMappingData(index, size);
             index++;
             int const tile
                 = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
-            this->HeightLayer[tile] = height;
-            this->DefaultHeightLayer[tile] = height;
+            this->HeightLayer[tile] = averageHeight;
+            this->DefaultHeightLayer[tile] = averageHeight;
             this->LogicLayer[tile] &= ~(L_SEA | L_PLAIN2_AND_PITCH | L_UNNAMED_0x40 | L_BOULDERS | L_PEBBLES | L_IRON
                 | L_RIVER | L_FORD | L_MARSH | L_MOAT | L_OIL);
             this->Logic2Layer[tile] = 0;
             this->LogicLayer[tile] |= L_ROCKY;
-            this->OrganismLayer[tile] = lowest;
+            this->OrganismLayer[tile] = rockID + 2000;
         } while (index < this->constructionTileCount);
         DAT_PathFindingState.updateWalkAndPathLayer(9, x, y);
         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
