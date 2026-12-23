@@ -514,21 +514,14 @@ namespace Map {
                         if (this->processUnitMove(
                                 DAT_CurrentUnitSlotID, this->units[DAT_CurrentUnitSlotID].stateBasedSpeed)
                             != 0) {
-                            if (this->units[DAT_CurrentUnitSlotID].state.generic
-                                    == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION
-                                && this->units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown != 0
-                                && this->units[DAT_CurrentUnitSlotID].fadeType == 0) {
+                            int const slot = DAT_CurrentUnitSlotID;
+                            if (this->units[slot].state.generic == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION
+                                && this->units[slot].disappearFadeAlphaCountdown != 0
+                                && this->units[slot].fadeType == 0) {
+                                // through the global: the original reads the slot again around this store
                                 this->units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
                             }
-                            // match-driven: the step in two identical arms, merged again by MSVC. The original's
-                            // dead lea of the unit's address, where the steps below leave the counter's address,
-                            // suggests a second read of the unit here. Each of the 15 fields tried gives the same
-                            // code, so which one it was is not known.
-                            if (this->units[DAT_CurrentUnitSlotID].stateBasedSpeed != 0) {
-                                ++this->units[DAT_CurrentUnitSlotID].loopFrame16;
-                            } else {
-                                ++this->units[DAT_CurrentUnitSlotID].loopFrame16;
-                            }
+                            ++this->units[slot].loopFrame16;
                             if (this->units[DAT_CurrentUnitSlotID].loopFrame16 >= 16) {
                                 this->units[DAT_CurrentUnitSlotID].loopFrame16 = 0;
                             }
