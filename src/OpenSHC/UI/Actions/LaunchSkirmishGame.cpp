@@ -81,10 +81,10 @@ namespace UI {
         };
 
         char mapFileName[1008];
-        // the counter of the human and AI keep loop below, declared first as in the original (its register)
-        int playerID = 1;
-
         SEC_SkirmishLobbySetupStructure.commitSkirmishSettings();
+        // One counter for every player loop of the function, as in the original (esi throughout). In the keep
+        // loop it then outranks the loop's player pointer for esi, and the pointer and y get ebx and edi.
+        int playerID = 1;
         Game::Skirmish::SkirmishLobbySetupStructure lobbySetup;
         memcpy(&lobbySetup, &SEC_SkirmishLobbySetupStructure, sizeof(lobbySetup));
         int const autoSaveMinutes = DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes;
@@ -102,7 +102,7 @@ namespace UI {
 
         // the lobby's teams; players without one get a team of their own
         int lastTeam = 0;
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             char const group = DAT_GameSynchronyState.DAT_PlayerGroupArray[playerID];
             DAT_GameState.mapAndTime.playerGroupArray[playerID] = group;
             if (group > 0) {
@@ -112,23 +112,24 @@ namespace UI {
                 }
             }
         }
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState.DAT_PlayerGroupArray[playerID] == 0) {
                 ++lastTeam;
                 DAT_GameState.mapAndTime.playerTeams[playerID] = lastTeam;
             }
         }
 
-        int const advantageBalance = DAT_GameSynchronyState.skirmishCurrentAdvantageBalance;
         int const currentPlayerSlotID = DAT_GameSynchronyState.currentPlayerSlotID;
         int const seed = SEC_RNG.seed;
+        int const advantageBalance = DAT_GameSynchronyState.skirmishCurrentAdvantageBalance;
         int const intensity = DAT_GameSynchronyState.skirmishGameIntensityType;
         BOOLEnum const isSkirmishTrail = DAT_GameCore.isSkirmishTrail;
         Game::TrailTypeInt const trailType = DAT_GameCore.currentTrailType;
         int trailProgress = DAT_GameCore.skirmishTrailProgress;
-        if (trailType == Game::TT_WARCHEST) {
+        // the trail type is read again here on purpose: testing the local loses the match
+        if (DAT_GameCore.currentTrailType == Game::TT_WARCHEST) {
             trailProgress = DAT_GameCore.warchestTrailProgress;
-        } else if (trailType == Game::TT_EXTREME) {
+        } else if (DAT_GameCore.currentTrailType == Game::TT_EXTREME) {
             trailProgress = DAT_GameCore.extremeTrailProgress;
         }
 
@@ -174,18 +175,12 @@ namespace UI {
         DAT_AIVState.wipeAIVsAndHeatMaps();
         DAT_GameCore.isTimeHalted = FALSE;
         DAT_GameCore.section1095 = 0;
-        DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes = autoSaveMinutes;
-        DAT_GameSynchronyState.currentPlayerSlotID = currentPlayerSlotID;
         SEC_RNG.seed = seed;
+        DAT_GameSynchronyState.currentPlayerSlotID = currentPlayerSlotID;
+        DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes = autoSaveMinutes;
         SEC_RNG.seedAndFillRandomNumberTable();
         DAT_GameSynchronyState.skirmishPoints = skirmishPoints;
         DAT_GameState.mapAndTime.skirmishFogOfWar = fogOfWar;
-        for (int i = 0; i < countof(savedTeams); ++i) {
-            DAT_GameState.mapAndTime.playerTeams[i] = savedTeams[i];
-            DAT_GameState.mapAndTime.playerGroupArray[i] = savedGroups[i];
-            DAT_GameSynchronyState.currentAIArray[i] = savedAIs[i];
-            DAT_GameCore.selectedLordTypes[i] = savedLordTypes[i];
-        }
         DAT_GameCore.gameMode_2 = Game::GM_SKIRMISH_AND_MULTIPLAYER;
         DAT_GameCore.xbowProducible_logic = TRUE;
         DAT_GameCore.pikeProducible_logic = TRUE;
@@ -197,17 +192,26 @@ namespace UI {
         DAT_GameState.mapAndTime.isLadyEnabled = 0;
         DAT_GameState.mapAndTime.difficulty = 1;
         DAT_GameSynchronyState.skirmishTroopsCostGold = 1;
+        for (int i = 0; i < countof(savedTeams); ++i) {
+            DAT_GameState.mapAndTime.playerTeams[i] = savedTeams[i];
+            DAT_GameState.mapAndTime.playerGroupArray[i] = savedGroups[i];
+            DAT_GameSynchronyState.currentAIArray[i] = savedAIs[i];
+            DAT_GameCore.selectedLordTypes[i] = savedLordTypes[i];
+        }
         DAT_GameCore.missionNumber1to20 = DAT_GameSynchronyState.skirmishTechLevel + 22;
-        if (DAT_GameSynchronyState.skirmishTechLevel == 2) {
+        // a switch for the original's `sub eax, 2`
+        switch (DAT_GameSynchronyState.skirmishTechLevel) {
+        case 2:
             DAT_GameCore.swordProducible_logic = FALSE;
             DAT_GameCore.pikeProducible_logic = FALSE;
+            break;
         }
 
         // the map's keeps are removed and their positions kept for the players
         KeepPosition keepPositions[9];
         int keepCount = 0;
         int playerCount = 0;
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             int const keep
                 = DAT_GameState.playerDataArray[playerID].buildingEntryInfos[Game::Player::Enums::BEIE_KEEP].id;
             keepPositions[playerID].x = -1;
@@ -237,16 +241,18 @@ namespace UI {
             }
         }
         if (playerCount < keepCount) {
-            for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
-                if (DAT_GameSynchronyState.playerPositionsArray[playerID - 1] < 0 && keepPositions[playerID].x != -1) {
-                    DAT_GameState.destroyPlayerCompletely(playerID);
+            // counted from 0 with the player as i + 1: MSVC then walks a pointer through keepPositions, as the
+            // original does
+            for (int i = 0; i < countof(DAT_GameState.mapAndTime.playerTeams) - 1; ++i) {
+                if (DAT_GameSynchronyState.playerPositionsArray[i] < 0 && keepPositions[i + 1].x != -1) {
+                    DAT_GameState.destroyPlayerCompletely(i + 1);
                 }
             }
         }
 
         // every player takes the keep of the position chosen in the lobby
         int swapTargets[9];
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             swapTargets[playerID] = 0;
             DAT_GameState.playerDataArray[playerID].aiType = AI::AIT_NULL;
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
@@ -261,7 +267,7 @@ namespace UI {
         }
         // swap the remaining players into their chosen positions, one step per pass
         for (int pass = 0; pass < 8; ++pass) {
-            for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+            for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
                 if ((DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
                         || DAT_GameSynchronyState.currentAIArray[playerID] != 0)
                     && swapTargets[playerID] != 0) {
@@ -279,22 +285,21 @@ namespace UI {
         }
         DAT_AIVState.setAIVFilePresenceByFileHashArray();
 
-        for (; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                 int const position = OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition(playerID);
-                int const x = keepPositions[position].x;
                 int const y = keepPositions[position].y;
+                int const x = keepPositions[position].x;
                 DAT_GameState.playerDataArray[playerID].tacticalPowersBarLevel = 0;
+                DAT_GameState.playerDataArray[playerID].skirmishPoints = DAT_GameSynchronyState.skirmishPoints;
                 DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
                 DAT_TileMapState.clearKeepFootprintOnPlace = 1;
                 DAT_TileMapState.skipPlacementCheck = 1;
-                DAT_GameState.playerDataArray[playerID].skirmishPoints = DAT_GameSynchronyState.skirmishPoints;
                 DAT_TileMapState.placeBuilding(playerID, x, y, Map::M_MAPPER_KEEP2, 7, 15);
-                int const height
-                    = DAT_TileMapState.DefaultHeightLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x]
-                    + 90;
-                DAT_EntityState.spawnProjectileEntity(0, playerID, playerID, x * 8 + 55, y * 8, height, x * 8 + 55,
-                    y * 8, height, Map::Entities::ET_FLAG_4, 0);
+                int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+                DAT_EntityState.spawnProjectileEntity(0, playerID, playerID, x * 8 + 55, y * 8,
+                    DAT_TileMapState.DefaultHeightLayer[tile] + 90, x * 8 + 55, y * 8,
+                    DAT_TileMapState.DefaultHeightLayer[tile] + 90, Map::Entities::ET_FLAG_4, 0);
                 if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
                     int const keep
                         = DAT_GameState.playerDataArray[playerID].buildingEntryInfos[Game::Player::Enums::BEIE_KEEP].id;
@@ -305,13 +310,13 @@ namespace UI {
                 int const position = OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition(playerID);
                 DAT_GameState.playerDataArray[playerID].skirmishPoints = DAT_GameSynchronyState.skirmishPoints;
                 DAT_TileMapState.clearKeepFootprintOnPlace = 1;
-                DAT_TileMapState.skipPlacementCheck = 1;
                 DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
+                DAT_TileMapState.skipPlacementCheck = 1;
                 DAT_GameState.playerDataArray[playerID].aiType
                     = (AI::AITypeInt)(DAT_GameSynchronyState.currentAIArray[playerID] + 1);
                 DAT_GameState.playerDataArray[playerID].aivID = DAT_AIVState.setupAIVMetadata(playerID);
-                int const x = keepPositions[position].x;
                 int const y = keepPositions[position].y;
+                int const x = keepPositions[position].x;
                 DAT_AIVState.setKeepOffsetAndOrientation(DAT_GameState.playerDataArray[playerID].aivID, x, y);
                 if (whichCastle == 0) {
                     DAT_AIVState.selectBestAIVwithRandomStart(DAT_GameState.playerDataArray[playerID].aivID);
@@ -327,15 +332,12 @@ namespace UI {
                     int const keep
                         = DAT_GameState.playerDataArray[playerID].buildingEntryInfos[Game::Player::Enums::BEIE_KEEP].id;
                     if (keep != 0) {
-                        int const keepX = DAT_BuildingsState.buildings[keep].x;
                         int const keepY = DAT_BuildingsState.buildings[keep].y;
-                        int const height
-                            = DAT_TileMapState
-                                  .DefaultHeightLayer[DAT_ViewportRenderState.translationMatrix[keepY].addXgetTile
-                                      + keepX + 6]
-                            + 90;
-                        DAT_EntityState.spawnProjectileEntity(0, playerID, playerID, keepX * 8 + 55, keepY * 8, height,
-                            keepX * 8 + 55, keepY * 8, height, Map::Entities::ET_FLAG_4, 0);
+                        int const keepX = DAT_BuildingsState.buildings[keep].x;
+                        int const tile = DAT_ViewportRenderState.translationMatrix[keepY].addXgetTile + keepX + 6;
+                        DAT_EntityState.spawnProjectileEntity(0, playerID, playerID, keepX * 8 + 55, keepY * 8,
+                            DAT_TileMapState.DefaultHeightLayer[tile] + 90, keepX * 8 + 55, keepY * 8,
+                            DAT_TileMapState.DefaultHeightLayer[tile] + 90, Map::Entities::ET_FLAG_4, 0);
                     }
                 } else {
                     DAT_TileMapState.placeBuilding(playerID, x, y, Map::M_MAPPER_KEEP2, 7, 15);
@@ -345,18 +347,18 @@ namespace UI {
 
         // with mapU4Int0 set (meaning unknown) the first empty slot gets a keep and a flag on position 5's site
         if (DAT_GameCore.mapU4Int0 != 0) {
-            for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+            for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
                     && DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
-                    DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
                     DAT_GameState.mapAndTime.neutralKeepPlayerID = playerID;
+                    DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
                     DAT_TileMapState.placeBuilding(
                         playerID, keepPositions[5].x, keepPositions[5].y, Map::M_MAPPER_KEEP2, 7, 15);
+                    DAT_GameState.playerDataArray[playerID].buildingEntryInfos[Game::Player::Enums::BEIE_KEEP].id = 0;
                     int const tile = DAT_ViewportRenderState.translationMatrix[keepPositions[5].y].addXgetTile
                         + keepPositions[5].x;
                     int const building = DAT_TileMapState.BuildingLayer[tile];
                     int const height = DAT_TileMapState.DefaultHeightLayer[tile] + 124;
-                    DAT_GameState.playerDataArray[playerID].buildingEntryInfos[Game::Player::Enums::BEIE_KEEP].id = 0;
                     DAT_BuildingsState.buildings[building].flagEntityID = (short)DAT_EntityState.spawnProjectileEntity(
                         0, playerID, 5, keepPositions[5].x * 8 + 55, keepPositions[5].y * 8, height,
                         keepPositions[5].x * 8 + 55, keepPositions[5].y * 8, height, Map::Entities::ET_FLAG_4, 0);
@@ -374,7 +376,7 @@ namespace UI {
             DAT_GameState.mapAndTime.euroRecruitable[i] = 1;
             DAT_GameState.mapAndTime.mercRecruitable[i] = 1;
         }
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             int advantage = 100;
             int troopSet;
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
@@ -421,7 +423,7 @@ namespace UI {
         DAT_GameState.mapAndTime.traderState = 0;
         DAT_GameState.mapAndTime.traderTimer = 0;
 
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             if ((DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
                     || DAT_GameSynchronyState.currentAIArray[playerID] != 0)
                 && DAT_GameState.playerDataArray[playerID].buildingEntryInfos[Game::Player::Enums::BEIE_KEEP].id != 0) {
@@ -462,7 +464,7 @@ namespace UI {
             DAT_GameState.playerDataArray[0].gameEndState = 1;
         }
 
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
                 && DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
                 DAT_GameSynchronyState.finalResults.active[playerID] = 0;
@@ -493,13 +495,13 @@ namespace UI {
                 DAT_GameSynchronyState.finalResults.finalKillMatrix[killer][victim] = 0;
             }
         }
-        DAT_GameSynchronyState.finalResults.tail.tail1.monthStart = DAT_GameState.mapAndTime.month;
         DAT_GameSynchronyState.finalResults.tail.tail1.yearStart = DAT_GameState.mapAndTime.year;
+        DAT_GameSynchronyState.finalResults.tail.tail1.monthStart = DAT_GameState.mapAndTime.month;
 
         DAT_TroopValueState.clearAttackInfo();
         DAT_AIVState.recomputeHeatmaps(1);
         DAT_AICState.recomputeAttackAIZone();
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
                 && DAT_GameSynchronyState.currentAIArray[playerID] != 0) {
                 DAT_AIVState.recomputeAIAvailableGridTiles(playerID);
@@ -512,11 +514,11 @@ namespace UI {
         DAT_GameState.mapAndTime.skirmishNoDogs = DAT_GameSynchronyState.skirmishNoDogs;
         DAT_GameState.mapAndTime.skirmishNoCowThrowing = DAT_GameSynchronyState.skirmishNoCowThrowing;
         DAT_GameState.mapAndTime.skirmishExtremeMode = DAT_GameSynchronyState.skirmishExtremeMode;
+        DAT_GameState.mapAndTime.skirmishExtremeMode2 = DAT_GameSynchronyState.skirmishExtremeMode2;
         DAT_GameState.mapAndTime.skirmishNoRushTicks
             = DAT_RenderingDefinedData.NoRushTicks[DAT_GameSynchronyState.skirmishNoRushSetting];
-        DAT_GameState.mapAndTime.skirmishExtremeMode2 = DAT_GameSynchronyState.skirmishExtremeMode2;
-        DAT_GameState.mapAndTime.countUpTo201 = 0;
         DAT_GameState.mapAndTime.skirmishNoRushTicksLeft = DAT_GameState.mapAndTime.skirmishNoRushTicks;
+        DAT_GameState.mapAndTime.countUpTo201 = 0;
         DAT_MenuTextInputState.clearPreviousModalDialogs();
         DAT_GameSynchronyState.timeSkirmishGameStart = timeGetTime();
         DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = UI::Enums::BASMTT_HUNTERSHUT;
