@@ -32,15 +32,15 @@ namespace UI {
             DAT_ButtonCurrentlyInteracting = FALSE;
             // -1: the plain tiled button (the slider's track)
             AlphaAndButtonSurfaceObj.renderBasicButton(-1, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-            // the thumb: x and y before its colour; in the call they lose the match
-            int const thumbX = thumbXPos + DAT_ButtonX;
-            int const buttonY = DAT_ButtonY;
-            ushort color = COL_GREYISH_YELLOW.shortValue;
-            if (isDragged) {
-                color = COL_DARK_LIME.shortValue;
+            // the thumb, in another colour while dragged
+            if (!isDragged) {
+                DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + thumbXPos + 1, DAT_ButtonY + 2,
+                    DAT_ButtonX + thumbXPos + thumbWidth - 2, DAT_ButtonY + DAT_ButtonH - 4,
+                    COL_GREYISH_YELLOW.shortValue);
+            } else {
+                DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + thumbXPos + 1, DAT_ButtonY + 2,
+                    DAT_ButtonX + thumbXPos + thumbWidth - 2, DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
             }
-            DAT_PencilRenderCore.drawColorBox(
-                thumbX + 1, buttonY + 2, thumbX + thumbWidth - 2, buttonY + DAT_ButtonH - 4, color);
             DAT_TextManagerObject.renderNumberWithShadow(volume, DAT_ButtonW + DAT_ButtonX + 20, DAT_ButtonY + 7,
                 OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, FALSE, 0);
         }
