@@ -520,10 +520,10 @@ namespace Map {
                                 && this->units[DAT_CurrentUnitSlotID].fadeType == 0) {
                                 this->units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
                             }
-                            // match-driven: the step in two identical arms, merged again by MSVC after register
-                            // allocation. The original reads a second field of the unit here: it leaves the unit's
-                            // address behind (a dead lea) where the steps below leave the counter's address. A test of
-                            // any field of the unit gives that code, so which one it was is not known.
+                            // match-driven: the step in two identical arms, merged again by MSVC. The original's
+                            // dead lea of the unit's address, where the steps below leave the counter's address,
+                            // suggests a second read of the unit here. Each of the 15 fields tried gives the same
+                            // code, so which one it was is not known.
                             if (this->units[DAT_CurrentUnitSlotID].stateBasedSpeed != 0) {
                                 ++this->units[DAT_CurrentUnitSlotID].loopFrame16;
                             } else {
