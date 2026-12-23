@@ -330,6 +330,7 @@ namespace Rendering {
                             void keepInMemory(short* const*);
                             keepInMemory(&organism);
                         }
+                        int heightIndex;
                         whiteCapImage = 0;
                         organismID = *organism;
                         INT_00ed3154 = 0;
@@ -343,7 +344,6 @@ namespace Rendering {
                                 INT_00ed314c = randomUnk & 0xf;
                                 INT_00ed315c = randomUnk & 0x7f;
                                 DAT_RenderMap_YOffset = 0;
-                                DAT_RenderMap_RowsLeft = 8;
                                 if ((DAT_TileMapState.Logic2Layer[layerTileIndex] & Map::LogicHelpers::L2_PLATEAU_HIGH)
                                     != 0) {
                                     INT_00ed3154 = (DAT_TileMapState.MiscDisplayLayer[layerTileIndex]
@@ -351,7 +351,7 @@ namespace Rendering {
                                             != 0
                                         ? 90
                                         : 0;
-                                    INT_00ed314c += this->animationFrame16;
+                                    INT_00ed314c = (randomUnk & 0xf) + this->animationFrame16;
                                     if (INT_00ed314c >= 16) {
                                         INT_00ed314c -= 16;
                                     }
@@ -412,6 +412,7 @@ namespace Rendering {
                                         }
                                     }
                                 }
+                                DAT_RenderMap_RowsLeft = 8;
                                 DAT_SFXState.notifyAmbientSoundEvent(2);
                             } else if ((DAT_00ed3148 & Map::LogicHelpers::L_RIVER) != 0) {
                                 DAT_RenderMap_YOffset
@@ -511,32 +512,18 @@ namespace Rendering {
                                         + gfxTile;
                                 }
                             } else {
-                                int heightIndex = (uint)DAT_TileMapState.HeightLayer[layerTileIndex];
-                                if ((DAT_00ed3148 & Map::LogicHelpers::L_CRENEL) != 0
-                                    && (DAT_TileMapState.MiscDisplayLayer[layerTileIndex]
-                                           & Map::LogicHelpers::MD_SEA_EDGES)
-                                        != 0) {
-                                    heightIndex -= 8;
-                                }
-                                DAT_RenderMap_YOffset = DAT_TileMapState.heightBasedScreenYOffset[heightIndex];
-                                if ((DAT_TileMapState.MiscDisplayLayer[layerTileIndex]
-                                        & Map::LogicHelpers::MD_GATEHOUSE_RAISED)
-                                        != 0
-                                    && !DAT_TileMapState.disableElevationRendering) {
-                                    INT_00ed3154 = 90;
-                                } else {
-                                    INT_00ed3154 = 0;
-                                }
-                                DAT_RenderMap_RowsLeft = (uint)DAT_TileMapState.ShowHiLayer[layerTileIndex];
+                                goto plainTile;
                             }
                         } else {
-                            int heightIndex2 = (uint)DAT_TileMapState.HeightLayer[layerTileIndex];
+                            // also reached from the terrain chain above
+                        plainTile:
+                            heightIndex = (uint)DAT_TileMapState.HeightLayer[layerTileIndex];
                             if ((DAT_00ed3148 & Map::LogicHelpers::L_CRENEL) != 0
                                 && (DAT_TileMapState.MiscDisplayLayer[layerTileIndex] & Map::LogicHelpers::MD_SEA_EDGES)
                                     != 0) {
-                                heightIndex2 -= 8;
+                                heightIndex -= 8;
                             }
-                            DAT_RenderMap_YOffset = DAT_TileMapState.heightBasedScreenYOffset[heightIndex2];
+                            DAT_RenderMap_YOffset = DAT_TileMapState.heightBasedScreenYOffset[heightIndex];
                             if ((DAT_TileMapState.MiscDisplayLayer[layerTileIndex]
                                     & Map::LogicHelpers::MD_GATEHOUSE_RAISED)
                                     != 0
@@ -587,9 +574,8 @@ namespace Rendering {
                                     }
                                 } else {
                                     if ((DAT_00ed3148 & Map::LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
-                                        int const wallFlags = DAT_00ed3148;
-                                        if ((wallFlags & Map::LogicHelpers::L_STAIRS) != 0) {
-                                            DAT_00ed3148 = wallFlags & Map::LogicHelpers::L_SEA;
+                                        if ((DAT_00ed3148 & Map::LogicHelpers::L_STAIRS) != 0) {
+                                            DAT_00ed3148 &= Map::LogicHelpers::L_SEA;
                                             if ((DAT_GmImageAddressToBeRendered == GMFirstPictureIndex[12] + 134U)
                                                 || (DAT_GmImageAddressToBeRendered == GMFirstPictureIndex[12] + 136U)) {
                                                 DAT_GmImageAddressToBeRendered = GMFirstPictureIndex[157] + 42;
@@ -597,8 +583,8 @@ namespace Rendering {
                                                 DAT_GmImageAddressToBeRendered = GMFirstPictureIndex[157] + 40;
                                             }
                                         } else {
-                                            if ((wallFlags & Map::LogicHelpers::L_CRENEL) != 0) {
-                                                DAT_00ed3148 = wallFlags & Map::LogicHelpers::L_SEA;
+                                            if ((DAT_00ed3148 & Map::LogicHelpers::L_CRENEL) != 0) {
+                                                DAT_00ed3148 &= Map::LogicHelpers::L_SEA;
                                                 if (DAT_TileMapState.DamageLayer[layerTileIndex] != 0) {
                                                     DAT_GmImageAddressToBeRendered
                                                         = (INT_00ed314c & 1) + 44 + GMFirstPictureIndex[157];
@@ -737,19 +723,22 @@ namespace Rendering {
                                     && DAT_TileMapState.showMoatOverlay != 0))
                             && (edgeFlags & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE)) == 0
                             && !_flatView) {
-                            int const wallHeight = DAT_TileMapState.WallGFXLayer[layerTileIndex];
+                            int const edgeLift = DAT_TileMapState.WallGFXLayer[layerTileIndex]
+                                - DAT_TileMapState
+                                      .heightBasedScreenYOffset[DAT_TileMapState.WallGFXLayer[layerTileIndex]];
                             DAT_GmImageAddressToBeRendered = DAT_TileMapState.AlphaGFXLayer[layerTileIndex];
-                            int const edgeLift = wallHeight - DAT_TileMapState.heightBasedScreenYOffset[wallHeight];
                             if ((edgeDisplay & Map::LogicHelpers::MD_SEA_CLIFF) != 0) {
                                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_CASTLE_ANIMS,
                                     DAT_GmImageAddressToBeRendered, DAT_RenderMap_DrawSomeX,
-                                    edgeLift - wallHeight + INT_00ed3154 + DAT_RenderMap_DrawSomeY + 7);
+                                    edgeLift - DAT_TileMapState.WallGFXLayer[layerTileIndex] + INT_00ed3154
+                                        + DAT_RenderMap_DrawSomeY + 7);
                             } else if ((edgeDisplay & Map::LogicHelpers::MD_SEA_UNNAMED_0x80) != 0) {
                                 int const cliffImage = GMFirstPictureIndex[54] + DAT_GmImageAddressToBeRendered - 1;
                                 // renders wall connections
                                 DAT_TextureRenderCoreObject.renderFunctionResponsibleForManyGameObjects(
                                     DAT_RenderMap_DrawSomeX,
-                                    edgeLift - wallHeight - DAT_GMImageHeaders.imh[cliffImage].height + INT_00ed3154
+                                    edgeLift - DAT_TileMapState.WallGFXLayer[layerTileIndex]
+                                        - DAT_GMImageHeaders.imh[cliffImage].height + INT_00ed3154
                                         + DAT_RenderMap_DrawSomeY + 98,
                                     DAT_GMImageHeaders.imh[cliffImage].width,
                                     DAT_GMImageHeaders.imh[cliffImage].height - edgeLift,
@@ -758,11 +747,13 @@ namespace Rendering {
                             } else if ((edgeDisplay & Map::LogicHelpers::MD_SEA_SHORE) != 0) {
                                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_CASTLE_ANIMS,
                                     DAT_GmImageAddressToBeRendered, DAT_RenderMap_DrawSomeX + 16,
-                                    edgeLift - wallHeight + INT_00ed3154 + DAT_RenderMap_DrawSomeY);
+                                    edgeLift - DAT_TileMapState.WallGFXLayer[layerTileIndex] + INT_00ed3154
+                                        + DAT_RenderMap_DrawSomeY);
                             } else if ((edgeDisplay & Map::LogicHelpers::MD_SEA_SHORE_EDGE) != 0) {
                                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_CASTLE_ANIMS,
                                     DAT_GmImageAddressToBeRendered, DAT_RenderMap_DrawSomeX,
-                                    edgeLift - wallHeight + INT_00ed3154 + DAT_RenderMap_DrawSomeY - 1);
+                                    edgeLift - DAT_TileMapState.WallGFXLayer[layerTileIndex] + INT_00ed3154
+                                        + DAT_RenderMap_DrawSomeY - 1);
                             }
                         }
                     }
@@ -806,38 +797,67 @@ namespace Rendering {
                                         this->floatersArray[floaterID].imageID, floaterFlags,
                                         this->floatersArray[floaterID].gmID, 0);
                                 } else {
+                                    // both arms write the drawing calls out: one shared copy compiles to different code
                                     if ((floaterFlags & 4) != 0) {
                                         DAT_RenderedUnitOwner = (floaterFlags & 0x10) != 0
                                             ? 0
                                             : DAT_GameSynchronyState.currentPlayerSlotID;
                                         DAT_CurrentlyRenderedSpriteID = this->floatersArray[floaterID].gmID;
                                         floaterFlags = this->floatersArray[floaterID].variation;
-                                    }
-                                    if ((floaterFlags & 0x20) != 0) {
-                                        int floaterImage = this->floatersArray[floaterID].imageID;
-                                        GmID floaterGmID = (GmID)this->floatersArray[floaterID].gmID;
-                                        DAT_TextureRenderCoreObject.renderGMWithAlphaMask((GmID)floaterGmID,
-                                            floaterImage,
-                                            this->floatersArray[floaterID].originX + DAT_RenderMap_DrawSomeX,
-                                            (this->floatersArray[floaterID].originY - floaterYOffset)
-                                                + DAT_RenderMap_DrawSomeY,
-                                            floaterGmID, ((int)floaterFlags >> 16) + floaterImage, 0);
-                                    } else {
-                                        if ((floaterFlags & 0xffff0000) != 0) {
-                                            DAT_TextureRenderCoreObject.renderGMWithBlending(
-                                                (GmID)this->floatersArray[floaterID].gmID,
-                                                this->floatersArray[floaterID].imageID,
+                                        if ((floaterFlags & 0x20) != 0) {
+                                            int floaterImage = this->floatersArray[floaterID].imageID;
+                                            GmID floaterGmID = (GmID)this->floatersArray[floaterID].gmID;
+                                            DAT_TextureRenderCoreObject.renderGMWithAlphaMask((GmID)floaterGmID,
+                                                floaterImage,
                                                 this->floatersArray[floaterID].originX + DAT_RenderMap_DrawSomeX,
                                                 (this->floatersArray[floaterID].originY - floaterYOffset)
                                                     + DAT_RenderMap_DrawSomeY,
-                                                (int)floaterFlags >> 16);
+                                                floaterGmID, ((int)floaterFlags >> 16) + floaterImage, 0);
                                         } else {
-                                            DAT_TextureRenderCoreObject.renderGM(
-                                                (eGM)this->floatersArray[floaterID].gmID,
-                                                this->floatersArray[floaterID].imageID,
+                                            if ((floaterFlags & 0xffff0000) != 0) {
+                                                DAT_TextureRenderCoreObject.renderGMWithBlending(
+                                                    (GmID)this->floatersArray[floaterID].gmID,
+                                                    this->floatersArray[floaterID].imageID,
+                                                    this->floatersArray[floaterID].originX + DAT_RenderMap_DrawSomeX,
+                                                    (this->floatersArray[floaterID].originY - floaterYOffset)
+                                                        + DAT_RenderMap_DrawSomeY,
+                                                    (int)floaterFlags >> 16);
+                                            } else {
+                                                DAT_TextureRenderCoreObject.renderGM(
+                                                    (eGM)this->floatersArray[floaterID].gmID,
+                                                    this->floatersArray[floaterID].imageID,
+                                                    this->floatersArray[floaterID].originX + DAT_RenderMap_DrawSomeX,
+                                                    (this->floatersArray[floaterID].originY - floaterYOffset)
+                                                        + DAT_RenderMap_DrawSomeY);
+                                            }
+                                        }
+                                    } else {
+                                        if ((floaterFlags & 0x20) != 0) {
+                                            int floaterImage = this->floatersArray[floaterID].imageID;
+                                            GmID floaterGmID = (GmID)this->floatersArray[floaterID].gmID;
+                                            DAT_TextureRenderCoreObject.renderGMWithAlphaMask((GmID)floaterGmID,
+                                                floaterImage,
                                                 this->floatersArray[floaterID].originX + DAT_RenderMap_DrawSomeX,
                                                 (this->floatersArray[floaterID].originY - floaterYOffset)
-                                                    + DAT_RenderMap_DrawSomeY);
+                                                    + DAT_RenderMap_DrawSomeY,
+                                                floaterGmID, ((int)floaterFlags >> 16) + floaterImage, 0);
+                                        } else {
+                                            if ((floaterFlags & 0xffff0000) != 0) {
+                                                DAT_TextureRenderCoreObject.renderGMWithBlending(
+                                                    (GmID)this->floatersArray[floaterID].gmID,
+                                                    this->floatersArray[floaterID].imageID,
+                                                    this->floatersArray[floaterID].originX + DAT_RenderMap_DrawSomeX,
+                                                    (this->floatersArray[floaterID].originY - floaterYOffset)
+                                                        + DAT_RenderMap_DrawSomeY,
+                                                    (int)floaterFlags >> 16);
+                                            } else {
+                                                DAT_TextureRenderCoreObject.renderGM(
+                                                    (eGM)this->floatersArray[floaterID].gmID,
+                                                    this->floatersArray[floaterID].imageID,
+                                                    this->floatersArray[floaterID].originX + DAT_RenderMap_DrawSomeX,
+                                                    (this->floatersArray[floaterID].originY - floaterYOffset)
+                                                        + DAT_RenderMap_DrawSomeY);
+                                            }
                                         }
                                     }
                                 }
@@ -858,9 +878,9 @@ namespace Rendering {
                                             || (birdType == OpenSHC::Map::Entities::ET_SEAGULL))
                                     || (birdType == OpenSHC::Map::Entities::ET_COW_FLYING))
                                 && DAT_EntityState.entityArray[entityID].imageID != 0) {
-                                DAT_RenderedUnitOwner = DAT_EntityState.entityArray[entityID].renderColorPlayerID;
-                                int entityYOffset = DAT_RenderMap_YOffset;
                                 DAT_CurrentlyRenderedSpriteID = (GmIDInt)DAT_EntityState.entityArray[entityID].gmID;
+                                int entityYOffset = DAT_RenderMap_YOffset;
+                                DAT_RenderedUnitOwner = DAT_EntityState.entityArray[entityID].renderColorPlayerID;
                                 if ((DAT_TileMapState.LogicLayer[layerTileIndex]
                                         & Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE)
                                     != 0) {
@@ -1560,6 +1580,7 @@ namespace Rendering {
                                         case 2: {
                                             int offsetX = 0;
                                             int offsetY = 0;
+                                            int const frame = DAT_TileMapState.cursorOverlayAnimationFrame;
                                             switch (DAT_UnitsState.units[unitID].unitType) {
                                             case OpenSHC::Map::Units::UT_S_CATAPULT:
                                                 offsetX = 41;
@@ -1589,8 +1610,7 @@ namespace Rendering {
                                                 break;
                                             }
                                             DAT_TextureRenderCoreObject.renderGMWithAlphaMask(
-                                                OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                                                DAT_TileMapState.cursorOverlayAnimationFrame + 116,
+                                                OpenSHC::IO::Graphics::GID_FLOATS_NEW, frame + 116,
                                                 DAT_UnitsState.units[unitID].drawX + offsetX,
                                                 (DAT_UnitsState.units[unitID].hitboxYOffset - offsetY)
                                                     + DAT_UnitsState.units[unitID].drawY,
@@ -1602,6 +1622,7 @@ namespace Rendering {
                                         case 3: {
                                             int offsetX = 0;
                                             int offsetY = 0;
+                                            int const frame = DAT_TileMapState.cursorOverlayAnimationFrame;
                                             switch (DAT_UnitsState.units[unitID].unitType) {
                                             case OpenSHC::Map::Units::UT_S_CATAPULT:
                                                 offsetX = 41;
@@ -1631,8 +1652,7 @@ namespace Rendering {
                                                 break;
                                             }
                                             DAT_TextureRenderCoreObject.renderGMWithAlphaMask(
-                                                OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                                                DAT_TileMapState.cursorOverlayAnimationFrame + 148,
+                                                OpenSHC::IO::Graphics::GID_FLOATS_NEW, frame + 148,
                                                 DAT_UnitsState.units[unitID].drawX + offsetX,
                                                 (DAT_UnitsState.units[unitID].hitboxYOffset - offsetY)
                                                     + DAT_UnitsState.units[unitID].drawY,
@@ -1976,13 +1996,22 @@ namespace Rendering {
                                     DAT_GmImageAddressToBeRendered = GMFirstPictureIndex[9] + 31;
                                 } else {
                                     DAT_GmImageAddressToBeRendered += this->animationFrame16;
+                                    // both arms write the rest out, as the drawing calls above
                                     if (DAT_GmImageAddressToBeRendered >= 51) {
                                         DAT_GmImageAddressToBeRendered -= 16;
-                                    }
-                                    DAT_GmImageAddressToBeRendered += GMFirstPictureIndex[9] - 1;
-                                    if (32 < DAT_RenderMap_RowsLeft
-                                        && (DAT_RenderMap_DrawSomeY - DAT_RenderMap_RowsLeft) < drawLimitUnk - 160) {
-                                        DAT_SFXState.notifyAmbientSoundEvent(6);
+                                        DAT_GmImageAddressToBeRendered += GMFirstPictureIndex[9] - 1;
+                                        if (32 < DAT_RenderMap_RowsLeft
+                                            && (DAT_RenderMap_DrawSomeY - DAT_RenderMap_RowsLeft)
+                                                < drawLimitUnk - 160) {
+                                            DAT_SFXState.notifyAmbientSoundEvent(6);
+                                        }
+                                    } else {
+                                        DAT_GmImageAddressToBeRendered += GMFirstPictureIndex[9] - 1;
+                                        if (32 < DAT_RenderMap_RowsLeft
+                                            && (DAT_RenderMap_DrawSomeY - DAT_RenderMap_RowsLeft)
+                                                < drawLimitUnk - 160) {
+                                            DAT_SFXState.notifyAmbientSoundEvent(6);
+                                        }
                                     }
                                 }
                                 DAT_RenderMap_SecondBlitImageIndex = DAT_GmImageAddressToBeRendered;
@@ -2029,12 +2058,12 @@ namespace Rendering {
                     }
                     DAT_RenderMap_YOffset
                         = DAT_TileMapState.heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[layerTileIndex]];
+                    uint buildingID2 = (uint)DAT_TileMapState.BuildingLayer[layerTileIndex];
                     INT_00ed3154
                         = (DAT_TileMapState.MiscDisplayLayer[layerTileIndex] & Map::LogicHelpers::MD_GATEHOUSE_RAISED)
                             != 0
                         ? 90
                         : 0;
-                    uint buildingID2 = (uint)DAT_TileMapState.BuildingLayer[layerTileIndex];
                     if (_flatView) {
                         if (buildingID2 != 0) {
                             int flatType2 = DAT_MapRenderDefinedData.BuildingRenderSomeTypeArray
@@ -2225,16 +2254,17 @@ namespace Rendering {
                                 } else {
                                     floaterY = floaterYOffset2;
                                 }
-                                floaterFlags2 = this->floatersArray[floaterID2].variation;
                                 if ((DAT_TileMapState.MiscDisplayLayer[layerTileIndex]
                                         & Map::LogicHelpers::MD_BATCHED_SPRITES)
                                     != 0) {
                                     this->scheduleUnitForBatchedRendering(0,
                                         this->floatersArray[floaterID2].originX + DAT_RenderMap_DrawSomeX,
                                         (this->floatersArray[floaterID2].originY - floaterY) + DAT_RenderMap_DrawSomeY,
-                                        this->floatersArray[floaterID2].imageID, floaterFlags2,
-                                        this->floatersArray[floaterID2].gmID, 0);
+                                        this->floatersArray[floaterID2].imageID,
+                                        this->floatersArray[floaterID2].variation, this->floatersArray[floaterID2].gmID,
+                                        0);
                                 } else {
+                                    floaterFlags2 = this->floatersArray[floaterID2].variation;
                                     if ((floaterFlags2 & 4) != 0) {
                                         DAT_RenderedUnitOwner = (floaterFlags2 & 0x10) != 0
                                             ? 0
@@ -2365,8 +2395,8 @@ namespace Rendering {
         } else {
             mouseX = this->viewportState.currentCameraOffsetX + DAT_MouseState.screenSpaceX;
             mouseY = this->viewportState.currentCameraOffsetY + DAT_MouseState.screenSpaceY;
-            cursorY = this->viewportState.currentCameraOffsetY + DAT_MouseState.screenSpaceY * 2;
             cursorX = this->viewportState.currentCameraOffsetX + 160 + DAT_MouseState.screenSpaceX * 2;
+            cursorY = this->viewportState.currentCameraOffsetY + DAT_MouseState.screenSpaceY * 2;
         }
         // read through the global object, as in the original
         if (DAT_ViewportRenderState.viewportState.isMouseInViewport != 0) {
