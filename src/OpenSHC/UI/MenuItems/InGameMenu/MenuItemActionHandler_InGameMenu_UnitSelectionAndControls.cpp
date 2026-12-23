@@ -946,7 +946,6 @@ namespace UI {
                                             case Map::Units::UT_E_XBOW:
                                             case Map::Units::UT_A_ARCHER:
                                             case Map::Units::UT_A_HARCHER:
-                                            case Map::Units::UT_S_FBALLISTA:
                                                 attackRange = 2916;
                                                 break;
                                             case Map::Units::UT_A_SLINGER:
@@ -964,6 +963,9 @@ namespace UI {
                                                 break;
                                             case Map::Units::UT_S_MANGONEL:
                                                 attackRange = 4900;
+                                                break;
+                                            case Map::Units::UT_S_FBALLISTA:
+                                                attackRange = 2916;
                                                 break;
                                             default:
                                                 attackRange = 100000000;
@@ -1143,21 +1145,22 @@ namespace UI {
                                                                 != Game::GM_SOLITARY) {
                                                             id = -1;
                                                         }
-                                                        dy = (DAT_ViewportRenderState.viewportState
-                                                                     .mouseAtomRefFloorTile
-                                                                 - DAT_ViewportRenderState
-                                                                     .translationMatrix[DAT_ViewportRenderState
-                                                                             .tileTranslationMatrix_YComponent
-                                                                                 [DAT_ViewportRenderState.viewportState
-                                                                                         .mouseAtomRefFloorTile]]
-                                                                     .addXgetTile)
+                                                        int const wallDx
+                                                            = (DAT_ViewportRenderState.viewportState
+                                                                      .mouseAtomRefFloorTile
+                                                                  - DAT_ViewportRenderState
+                                                                      .translationMatrix[DAT_ViewportRenderState
+                                                                              .tileTranslationMatrix_YComponent
+                                                                                  [DAT_ViewportRenderState.viewportState
+                                                                                          .mouseAtomRefFloorTile]]
+                                                                      .addXgetTile)
                                                             - DAT_UnitsState.units[combatUnitID].x;
-                                                        attackRange
+                                                        int const wallDy
                                                             = DAT_ViewportRenderState.tileTranslationMatrix_YComponent
                                                                   [DAT_ViewportRenderState.viewportState
                                                                           .mouseAtomRefFloorTile]
                                                             - DAT_UnitsState.units[combatUnitID].y;
-                                                        if (attackRange * attackRange + dy * dy <= id) {
+                                                        if (wallDy * wallDy + wallDx * wallDx <= id) {
                                                             lordMayAct = TRUE;
                                                             DAT_TileMapState.pendingUnitCommand = 6;
                                                             DAT_TileMapState.cursorOverlayImageBase = 32;
@@ -1191,7 +1194,6 @@ namespace UI {
                                     case Map::Units::UT_E_XBOW:
                                     case Map::Units::UT_A_ARCHER:
                                     case Map::Units::UT_A_HARCHER:
-                                    case Map::Units::UT_S_FBALLISTA:
                                         attackRange = 2916;
                                         break;
                                     case Map::Units::UT_A_SLINGER:
@@ -1209,6 +1211,9 @@ namespace UI {
                                         break;
                                     case Map::Units::UT_S_MANGONEL:
                                         attackRange = 4900;
+                                        break;
+                                    case Map::Units::UT_S_FBALLISTA:
+                                        attackRange = 2916;
                                         break;
                                     default:
                                         attackRange = 100000000;
@@ -1371,17 +1376,18 @@ namespace UI {
                                         && DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
                                         id = -1;
                                     }
-                                    dy = (DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile
-                                             - DAT_ViewportRenderState
-                                                 .translationMatrix[DAT_ViewportRenderState
-                                                         .tileTranslationMatrix_YComponent[DAT_ViewportRenderState
-                                                                 .viewportState.mouseAtomRefFloorTile]]
-                                                 .addXgetTile)
+                                    int const wallDx
+                                        = (DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile
+                                              - DAT_ViewportRenderState
+                                                  .translationMatrix[DAT_ViewportRenderState
+                                                          .tileTranslationMatrix_YComponent[DAT_ViewportRenderState
+                                                                  .viewportState.mouseAtomRefFloorTile]]
+                                                  .addXgetTile)
                                         - DAT_UnitsState.units[combatUnitID].x;
-                                    attackRange = DAT_ViewportRenderState.tileTranslationMatrix_YComponent
-                                                      [DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]
+                                    int const wallDy = DAT_ViewportRenderState.tileTranslationMatrix_YComponent
+                                                           [DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]
                                         - DAT_UnitsState.units[combatUnitID].y;
-                                    if (attackRange * attackRange + dy * dy <= id) {
+                                    if (wallDy * wallDy + wallDx * wallDx <= id) {
                                         lordMayAct = TRUE;
                                         DAT_TileMapState.pendingUnitCommand = 6;
                                         DAT_TileMapState.cursorOverlayImageBase = 32;
@@ -1402,18 +1408,13 @@ namespace UI {
                             case Map::Units::UT_E_XBOW:
                             case Map::Units::UT_A_ARCHER:
                             case Map::Units::UT_A_HARCHER:
-                            case Map::Units::UT_S_FBALLISTA:
                                 attackRange2 = 2916;
                                 break;
-                            // slinger and firethrower before the default, in the original's case order
                             case Map::Units::UT_A_SLINGER:
                                 attackRange2 = 484;
                                 break;
                             case Map::Units::UT_A_FIRETHROWER:
                                 attackRange2 = 121;
-                                break;
-                            default:
-                                attackRange2 = 0;
                                 break;
                             case Map::Units::UT_S_CATAPULT:
                                 attackRange2 = 5625;
@@ -1424,13 +1425,25 @@ namespace UI {
                                 break;
                             case Map::Units::UT_S_MANGONEL:
                                 attackRange2 = 4900;
+                                break;
+                            // a case of its own, as against buildings; with the bows the match drops
+                            case Map::Units::UT_S_FBALLISTA:
+                                attackRange2 = 2916;
+                                break;
+                            default:
+                                attackRange2 = 0;
+                                break;
                             }
-                            attackRange
-                                = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[combatUnitID].x;
-                            id = DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[combatUnitID].y;
                             // the attack cursor written out here as well as in the arms below: a goto into a copy
                             // loses the original's layout, which has this one right after the range test
-                            if (id * id + attackRange * attackRange <= attackRange2) {
+                            if ((DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[combatUnitID].y)
+                                        * (DAT_ViewportRenderState.viewportState.mouseY
+                                            - DAT_UnitsState.units[combatUnitID].y)
+                                    + (DAT_ViewportRenderState.viewportState.mouseX
+                                          - DAT_UnitsState.units[combatUnitID].x)
+                                        * (DAT_ViewportRenderState.viewportState.mouseX
+                                            - DAT_UnitsState.units[combatUnitID].x)
+                                <= attackRange2) {
                                 DAT_TileMapState.pendingUnitCommand = 0;
                                 DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                 DAT_TileMapState.cursorOverlayImageBase = 32;
@@ -1459,18 +1472,13 @@ namespace UI {
                             case Map::Units::UT_E_XBOW:
                             case Map::Units::UT_A_ARCHER:
                             case Map::Units::UT_A_HARCHER:
-                            case Map::Units::UT_S_FBALLISTA:
                                 attackRange = 2916;
                                 break;
-                            // slinger and firethrower before the default, in the original's case order
                             case Map::Units::UT_A_SLINGER:
                                 attackRange = 484;
                                 break;
                             case Map::Units::UT_A_FIRETHROWER:
                                 attackRange = 121;
-                                break;
-                            default:
-                                attackRange = 0;
                                 break;
                             case Map::Units::UT_S_CATAPULT:
                                 attackRange = 5625;
@@ -1481,6 +1489,13 @@ namespace UI {
                                 break;
                             case Map::Units::UT_S_MANGONEL:
                                 attackRange = 4900;
+                                break;
+                            case Map::Units::UT_S_FBALLISTA:
+                                attackRange = 2916;
+                                break;
+                            default:
+                                attackRange = 0;
+                                break;
                             }
                             int const mouseDx
                                 = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[id].x;

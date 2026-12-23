@@ -11149,7 +11149,7 @@ SHC_3BB0A8C1_0x00434350 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004347F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004348D0 | 98.8% | Register allocation differs in one block; the 23 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. Everything reads as the original except the last ground attack range test (0x43674b-0x4367c8): the same instructions, with the unit pointer, the unit type, the range and the two differences in other scratch registers
+SHC_3BB0A8C1_0x004348D0 | 99.8% | Reimplemented, every instruction as in the original; only the names of three jump tables differ. The 23 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The fire ballista is a case of its own in all range switches, with the same range as the bows
 
 SHC_3BB0A8C1_0x00434FE0 | 0.0% | Pending
 
