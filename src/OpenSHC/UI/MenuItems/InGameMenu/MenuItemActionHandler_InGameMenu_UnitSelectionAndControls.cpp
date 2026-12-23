@@ -927,8 +927,8 @@ namespace UI {
                                                 id = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                                     DAT_GameSynchronyState.currentPlayerSlotID, targetArea,
                                                     selectionArea, 1);
-                                                // no attack on this unit: past the wall test behind the loop, which a
-                                                // break would run with the cursor still unset
+                                                // the siege engine can't be reached: past the wall test behind the
+                                                // loop, which a break would run with the cursor still unset
                                                 if (!id)
                                                     goto moveToTile;
                                                 DAT_TileMapState.pendingUnitCommand = 3;
@@ -936,7 +936,7 @@ namespace UI {
                                                 DAT_UnitsState.units[targetUnitID].cursorOverlayType = 2;
                                                 DAT_TileMapState.instructionTargetUnitID = targetUnitID;
                                                 cursorState = -1;
-                                                // a break would run the moat test after the loop, which the original
+                                                // a break would run the wall test after the loop, which the original
                                                 // skips here
                                                 goto moveToTile;
                                             }
