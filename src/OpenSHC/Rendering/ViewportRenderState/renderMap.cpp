@@ -187,14 +187,8 @@ namespace Rendering {
         int const tileRow = (this->viewportState.viewportY + surfaceTop) / 16;
         uint layerTileIndex;
         int const tileColumn = this->viewportState.viewportX / 32 + _visualTileOffset;
-        /*
-          ***
-           This piece of logic together with the huge array in the ViewportState gets
-           the tile the top left corner of the screen is showing, offset by some margin
-           to the right, not sure why that applies
-           ***
-         */
-
+        // screenPointToTileNumber has 8 empty entries, then one table per map orientation. The row starts two
+        // columns left of the view; + 2 below is the tile in the view's top left corner.
         int rowStartTileUnk = tileColumn - 2 + tileRow * 401;
         this->resetBatchedRender();
         int _tile = this->screenPointToTileNumber[rowStartTileUnk + 2];
@@ -218,8 +212,8 @@ namespace Rendering {
         this->viewportState.tileCenterX = offsetY + _tile;
         this->viewportState.tileCenterY = offsetX + tileIndex;
         DAT_TextureRenderCoreObject.isZoom2 = this->viewportState.isZoomedOut;
-        // the original loads the menu view (and the tab for the two in-game menus) here and uses it for nothing:
-        // both arms of the test are the same and MSVC merges them after register allocation
+        // the original loads the menu view (and the tab for the build menu and the editor's landscaping menu) here
+        // and uses it for nothing: both arms of the test are the same and MSVC merges them after register allocation
         int menuView = DAT_GameCore.currentMenuViewType;
         if (menuView == UI::Enums::MVT_BUILD_MENU || menuView == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
             menuView = DAT_GameCore.activeMenuTab.tabType;
@@ -683,7 +677,7 @@ namespace Rendering {
                     }
                     if (DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].direction != 0 && tileBuildingID == 0
                         && innerColumn && !terrainDrawnUnk) {
-                        // renders preview of selected object
+                        // draws the part of the tile's picture that stands above the ground (tiles without a building)
                         DAT_TextureRenderCoreObject.renderFunctionResponsibleForManyGameObjects(
                             (char)DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].horizontalOffsetImage
                                 + DAT_RenderMap_DrawSomeX,
