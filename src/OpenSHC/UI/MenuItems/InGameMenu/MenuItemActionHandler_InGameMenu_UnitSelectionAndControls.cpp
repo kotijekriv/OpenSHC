@@ -96,11 +96,6 @@ namespace UI {
             uint clickStarted;
             void keepInMemory(void* value);
             DWORD now = timeGetTime();
-            DWORD startTime = now;
-            // address taken in dead code: startTime then lives on the stack, as in the original
-            if (false) {
-                keepInMemory(&startTime);
-            }
             int cursorState = -2;
             // the state the mouse buttons below act on
             int clickCursor;
@@ -488,7 +483,7 @@ namespace UI {
                         if (DAT_MouseState.selectionBoxState != 0) {
                             DAT_GameCore.menuSwitchDelay = -1;
                             if (DAT_UnitsState.totalUnitsInSelection <= 0 || DAT_MouseState.leftClickStartMoment == -1
-                                || (int)(startTime - DAT_MouseState.leftClickStartMoment) > 200) {
+                                || (int)(now - DAT_MouseState.leftClickStartMoment) > 200) {
                                 if (DAT_TileMapState.unitSelectionMode != 3) {
                                     DAT_UnitsState.applyDragBoxSelectionByPriority();
                                 } else {
@@ -1753,7 +1748,7 @@ namespace UI {
                                 DAT_GameCore.menuSwitchDelay = -1;
                                 if (DAT_UnitsState.totalUnitsInSelection <= 0
                                     || DAT_MouseState.leftClickStartMoment == -1
-                                    || (int)(startTime - DAT_MouseState.leftClickStartMoment) > 200) {
+                                    || (int)(now - DAT_MouseState.leftClickStartMoment) > 200) {
                                     if (DAT_TileMapState.unitSelectionMode != 3) {
                                         DAT_UnitsState.applyDragBoxSelectionByPriority();
                                     } else {

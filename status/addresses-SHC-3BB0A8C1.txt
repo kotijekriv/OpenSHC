@@ -11149,7 +11149,7 @@ SHC_3BB0A8C1_0x00434350 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004347F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004348D0 | 90.0% | Register allocation and code layout differ; the 22 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips; outOfRange, setRallying and startTime have a memory home (address taken in dead code) as in the original. The first 4 KB, the tactical power check, the unit attack checks and the retry loop with the cursor choice behind it now read as the original, and the mouse button block sits where the original has it. Left: which constants hold registers (0, 1, 0x6b) in the mouse button block and the command switch, with it the place of the command block and one shared exit call, and the registers of the last ground attack range test
+SHC_3BB0A8C1_0x004348D0 | 86.2% | Register allocation and code layout differ; the 22 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips; outOfRange and setRallying have a memory home (address taken in dead code) as in the original. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button block sits where the original has it. Left: three registers rotated in the first part (the start time, the timeGetTime pointer and 0), which constants hold registers (0, 1, 0x6b) from the mouse button block to the end, with it the place of the command block and one shared exit call, and the registers of the last ground attack range test
 
 SHC_3BB0A8C1_0x00434FE0 | 0.0% | Pending
 
