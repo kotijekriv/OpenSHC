@@ -80,8 +80,8 @@ namespace Map {
             }
             if (_northTile != 0) {
                 for (int i = 0; i < 9; ++i) {
-                    // Called directly: the original has xyAreValid's body here, with its arguments evaluated from
-                    // the right. A call through the resolver is not inlined.
+                    // Called directly: the original has xyAreValid's body here.
+                    // A call through the resolver is not inlined.
                     if (!DAT_ViewportRenderState.xyAreValid(
                             DAT_UnitPropertiesDefinedData.northTileCheckOffsets[i].x + _originX,
                             DAT_UnitPropertiesDefinedData.northTileCheckOffsets[i].y + _originY)) {
