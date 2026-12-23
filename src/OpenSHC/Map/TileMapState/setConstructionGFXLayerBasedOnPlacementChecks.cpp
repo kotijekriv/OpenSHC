@@ -42,7 +42,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00504F10
     void TileMapState::setConstructionGFXLayerBasedOnPlacementChecks(int x, int y, MappersEnumShort command, int size)
     {
-        // shared by the sections below: own ones per block change the registers of the whole function
+        // shared by some of the sections below; other blocks declare their own tile
         int tile;
         int j;
         int keepIndex;
