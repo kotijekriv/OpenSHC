@@ -126,7 +126,7 @@ namespace Map {
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                         .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                     == 2) {
-                // the AI's engineers have been moved away: check whether both are back
+                // an AI engine whose crew list is full: ready once both listed engineers stand next to it
                 for (int i = 0; i < 2; ++i) {
                     int const engineer = DAT_UnitsState.units[DAT_CurrentUnitSlotID].manningEngineerRef[i];
                     // three tests, three statements (as one || chain they lose the match)
@@ -586,7 +586,8 @@ namespace Map {
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
                     = OpenSHC::Map::Units::States::USCP_CHOOSING_TARGET;
-                // AI catapults hitting their own troops move somewhere else
+                // an AI catapult that missed too often, or kept hitting its own side's walls and buildings, moves
+                // somewhere else
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].missedShotCounter
                         <= OpenSHC::Map::Units::CTRL_MISSED_SHOTS_LIMIT
                     && DAT_UnitsState.units[DAT_CurrentUnitSlotID].friendlyFireCounter

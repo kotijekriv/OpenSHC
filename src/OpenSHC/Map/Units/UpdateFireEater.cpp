@@ -138,13 +138,13 @@ namespace Map {
                     = OpenSHC::Map::Units::States::USFE_CHOOSING_NEXT_ACT;
             }
         } else if (state == OpenSHC::Map::Units::States::USFE_EATING_FIRE_ACT_1) {
-            // states 2, 3 and 4 (the reload state): the three acts state 0 picks at random
+            // states 2, 3 and 4: the three acts state 0 picks at random
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
                 = DAT_UnitPropertiesDefinedData.animationFrames
                       .fireEaterAct1[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
-            // falls out of the chain instead of returning: states 2 and 3 share the reload state's copy of this tail
+            // falls out of the chain instead of returning: states 2 and 3 share state 4's copy of this tail
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireEater

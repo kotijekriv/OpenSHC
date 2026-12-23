@@ -58,7 +58,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
         } else if (state == OpenSHC::Map::Units::States::USTN_WAITING_FOR_COW) {
-            // idling in the workshop
+            // idling in front of the workshop, or during a break at another building
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;
@@ -310,7 +310,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tanner
                 = OpenSHC::Map::Units::States::USTN_WAITING_FOR_COW;
         } else if (state == OpenSHC::Map::Units::States::USTN_TANNING_HIDE) {
-            // the armour is finished
+            // tanning: once the workshop's animation has run through, the armour is brought out
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             if (DAT_BuildingsState.updateBuildingSignpostCounter(
@@ -332,7 +332,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.tanner
                 = OpenSHC::Map::Units::States::USTN_AWAITING_STORE_SPACE;
         } else if (state == OpenSHC::Map::Units::States::USTN_LOADING_HIDE) {
-            // tanning
+            // a short pause inside, then one hide is used up and the tanning starts
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
@@ -360,7 +360,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic
                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
         } else if (state == OpenSHC::Map::Units::States::USTN_AWAITING_STORE_SPACE) {
-            // leaving the workshop with the armour
+            // waiting with the armour until an armory has room
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 225;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;

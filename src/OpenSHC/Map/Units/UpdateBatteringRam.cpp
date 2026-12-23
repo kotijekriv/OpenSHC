@@ -80,7 +80,7 @@ namespace Map {
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 145;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].imageID2 = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            // an AI ram starts moving once its four engineers stand next to it
+            // an AI ram whose crew list is full: ready once all four listed engineers stand next to it
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner] == -1
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                         .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
@@ -139,7 +139,8 @@ namespace Map {
                         = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                 }
             }
-            // an unmanned ram is captured by the first player with four engineers next to it
+            // needs four engineers of one player, sent to the ram and standing next to it: the owner's man it, else
+            // those of the first other player who has four there capture it
             if (((DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng ^ DAT_GameState.mapAndTime.totalGameTicks ^ 8)
                     & 15)
                 != 0) {

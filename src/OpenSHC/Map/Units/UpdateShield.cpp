@@ -57,7 +57,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            // an AI shield starts moving once its engineer stands next to it
+            // an AI shield whose crew list is full: ready once the listed engineer stands next to it
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner] == -1
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                         .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
@@ -116,7 +116,8 @@ namespace Map {
                         = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                 }
             }
-            // an unmanned shield is captured by the first player with an engineer next to it
+            // needs an engineer sent to the shield and standing next to it: the owner's mans it, else that of the
+            // first other player who has one there captures it
             if (((DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng ^ DAT_GameState.mapAndTime.totalGameTicks ^ 8)
                     & 15)
                     != 0

@@ -175,7 +175,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
         } else if (state == OpenSHC::Map::Units::States::USJE_GOING_TO_TEASE_PERSON) {
-            // walking up to someone to entertain them
+            // walking up to someone to tease them
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
@@ -339,7 +339,7 @@ namespace Map {
                 = OpenSHC::Map::Units::States::USJE_STAYING_IN_INN;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
         } else if (state == OpenSHC::Map::Units::States::USJE_STAYING_IN_INN) {
-            // drinking in the inn
+            // inside the inn
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;

@@ -46,7 +46,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USIK_WAITING_FOR_ALE) {
-            // serving ale
+            // waiting for ale in front of the inn
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate == 0) {

@@ -149,7 +149,7 @@ namespace Map {
             }
             SEC_RNG.nextRandomNumber2();
         } else if (state == OpenSHC::Map::Units::States::US_WANDER_RANDOMLY) {
-            // climbing around
+            // walking about at random
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (!DAT_UnitsState.hasUnitStoppedMoving(DAT_CurrentUnitSlotID)) {
@@ -159,7 +159,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.child
                 = OpenSHC::Map::Units::States::USCI_CHOOSING_NEXT_GAME;
         } else if (state == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
-            // playing near the home
+            // walking back to the home's entrance, the next game is chosen there
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
@@ -888,7 +888,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             } else if (state == OpenSHC::Map::Units::States::USCI_CHASING_UNIT) {
-                // running after a selectable unit
+                // walking up to one of the owner's own troops nearby and standing there for a while
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded

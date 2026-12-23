@@ -102,7 +102,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 return;
             }
-            // stop walking every HLR_CLOUD_CHECK_INTERVAL ticks when a plague cloud is near
+            // every HLR_CLOUD_CHECK_INTERVAL ticks: stop walking when there is a plague cloud for him to treat
             if (DAT_GameState.mapAndTime.totalGameTicks % OpenSHC::Map::Units::HLR_CLOUD_CHECK_INTERVAL == 0
                 && DAT_EntityState.findNearestDiseaseCloudForHealer(DAT_CurrentUnitSlotID) != 0) {
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);

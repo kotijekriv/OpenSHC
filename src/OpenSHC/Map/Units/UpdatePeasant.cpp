@@ -41,7 +41,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected / 2 + 129;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
-                // appearing at the campfire
+                // a new peasant or a disbanded unit: fade in on the spot, then walk to the campfire
                 DAT_GameState.playerDataArray[owner].unrecruitablePeasantCount++;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
@@ -89,7 +89,7 @@ namespace Map {
                 = OpenSHC::Map::Units::States::USP_SWEARING_LOYALTY;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 0;
         } else if (state == OpenSHC::Map::Units::States::USP_SWEARING_LOYALTY) {
-            // warming up at the campfire
+            // swearing loyalty, once on arrival at the campfire
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].seated = 0;

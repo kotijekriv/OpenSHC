@@ -147,7 +147,7 @@ namespace Map {
             }
             return;
         case OpenSHC::Map::Units::States::US_RALLYING:
-            // gathering at the keep
+            // gathering at the rally point; an AI's units, except its raiders, gather at its keep
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].SA = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 8;
@@ -245,7 +245,7 @@ namespace Map {
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 return;
             }
-            // arrived at the map edge: jump to the actual appear tile
+            // cut off on a wall or keep: it has walked to the last tile there and jumps to the tile beside it
             int const tile = DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                                  .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID;
             DAT_UnitsState.setPositionOfUnit(DAT_CurrentUnitSlotID,

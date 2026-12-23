@@ -51,7 +51,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USAR_LOOKING_FOR_IRON) {
-            // waiting in the workshop before fetching iron
+            // a short wait in front of the workshop, then off to fetch iron
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit = 0;
@@ -181,7 +181,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USAR_FORGING_ARMOR) {
-            // the armour is finished
+            // forging: once the workshop's animation has run through, the armour lies in the workshop
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             if (DAT_BuildingsState.updateBuildingSignpostCounter(
@@ -196,7 +196,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USAR_LOADING_IRON) {
-            // working on the armour
+            // a short pause: then the next iron is forged, or, with no iron left, he takes the armour out
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
@@ -241,7 +241,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USAR_AWAITING_STORE_SPACE) {
-            // leaving the workshop with the armour
+            // waiting with the armour until an armory has room
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
@@ -344,7 +344,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USAR_WAITING_FOR_IRON) {
-            // idling in the workshop
+            // idling in front of the workshop, or during a break at another building
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;

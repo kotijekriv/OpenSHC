@@ -362,7 +362,7 @@ namespace Map {
             DAT_UnitsState.resetUnitMovementState(DAT_CurrentUnitSlotID);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
         } else if (state == OpenSHC::Map::Units::States::USH_AWAITING_STORE_SPACE) {
-            // leaving the hunter's post with the meat
+            // waiting with the meat until a granary has room
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 385;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed = 1;

@@ -179,7 +179,7 @@ namespace Map {
             DAT_UnitsState.units[unitID].cachedState.priest = OpenSHC::Map::Units::States::USPR_INSIDE_CHURCH;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
         } else if (state == OpenSHC::Map::Units::States::USPR_GOING_TO_KEEP) {
-            // walking to the campfire
+            // walking to the keep
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
@@ -210,7 +210,7 @@ namespace Map {
                 = OpenSHC::Map::Units::States::USPR_VISITING_KEEP;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
         } else if (state == OpenSHC::Map::Units::States::USPR_VISITING_KEEP) {
-            // preaching at the campfire
+            // inside the keep
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(unitID, FALSE);

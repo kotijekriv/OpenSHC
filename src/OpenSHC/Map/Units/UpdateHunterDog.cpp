@@ -79,7 +79,7 @@ namespace Map {
                     = OpenSHC::Map::Units::States::USHD_SITTING_AT_HUT;
             }
         } else if (state == OpenSHC::Map::Units::States::US_WANDER_RANDOMLY) {
-            // sniffing around
+            // running around
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
@@ -317,7 +317,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.hunterDog
                 = OpenSHC::Map::Units::States::USHD_CHOOSING_NEXT_ACTION;
         } else if (state == OpenSHC::Map::Units::States::USHD_WHIMPERING) {
-            // whimpering
+            // lifting a leg next to the prey (the whimper was played when the state was set)
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
@@ -387,7 +387,7 @@ namespace Map {
                     = OpenSHC::Map::Units::States::USHD_CHOOSING_NEXT_ACTION;
             }
         } else if (state == OpenSHC::Map::Units::States::USHD_COWERING_FROM_ENEMY) {
-            // cowering
+            // standing still while an enemy is near
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame

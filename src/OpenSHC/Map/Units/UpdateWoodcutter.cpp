@@ -115,7 +115,7 @@ namespace Map {
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitOrderWhenOnSameTile != 0) {
-                    // another woodcutter stands on this tile
+                    // another unit stands on this tile: look for a free one next to the tree
                     if (DAT_PathFindingState.findNeighbourTileThatCanServeAsClimbPointClosestToXY(
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, DAT_LandscapeState.trees[tree].xPosition,
@@ -279,7 +279,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USWC_RETURNING_WITH_LOG) {
-            // carrying the logs to the hut
+            // carrying one log to the hut
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 10;
@@ -300,7 +300,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USWC_SAWING_PLANK) {
-            // the planks are sawn
+            // sawing one log: once the hut's animation has run through, the plank lies in the hut
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             if (DAT_BuildingsState.updateBuildingSignpostCounter(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1, 1)
@@ -315,7 +315,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USWC_PREPARING_NEXT_LOG) {
-            // sawing
+            // a short pause: then the next log is sawn, or, with no log left, he takes the planks out
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker
@@ -345,7 +345,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USWC_AWAITING_STORE_SPACE) {
-            // leaving the hut with the planks
+            // waiting with the planks until a stockpile has room
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 513;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
@@ -471,7 +471,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USWC_RESTING) {
-            // idling in the hut
+            // idling in front of the hut, or during a break at another building
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;

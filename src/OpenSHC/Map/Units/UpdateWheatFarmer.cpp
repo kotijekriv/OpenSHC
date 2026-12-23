@@ -350,7 +350,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile = DAT_BuildingsState.farmerDestinationTile;
             return;
         } else if (state == OpenSHC::Map::Units::States::USWF_COLLECTING_SHEAF) {
-            // walking to the next tile to harvest
+            // walking to a sheaf on the field to pick it up
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;

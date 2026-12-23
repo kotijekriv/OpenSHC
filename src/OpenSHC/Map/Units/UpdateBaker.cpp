@@ -50,7 +50,7 @@ namespace Map {
                     = OpenSHC::Map::Units::States::USB_GOING_TO_WORKPLACE;
             }
         } else if (state == OpenSHC::Map::Units::States::USB_WAITING_FOR_FLOUR) {
-            // idling in the bakery
+            // idling in front of the bakery, or during a break at another building
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;
@@ -272,7 +272,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
         } else if (state == OpenSHC::Map::Units::States::USB_STARTING_TO_BAKE) {
-            // putting the flour into the oven
+            // one tick: starts the bakery's baking animation from the beginning
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_BuildingsState.buildings[bakery].workers[0] = (short)DAT_CurrentUnitSlotID;
             DAT_BuildingsState.updateBuildingSignpostCounter(
@@ -280,7 +280,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.baker = OpenSHC::Map::Units::States::USB_BAKING_BREAD;
         } else if (state == OpenSHC::Map::Units::States::USB_AWAITING_STORE_SPACE) {
-            // leaving the bakery with bread
+            // waiting with the bread until a granary has room
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;

@@ -215,7 +215,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
                 = OpenSHC::Map::Units::States::USF_CHOOSING_NEXT_TASK;
         } else if (state == OpenSHC::Map::Units::States::USF_CRAFTING_WEAPON) {
-            // the weapon is finished
+            // carving: once the workshop's animation has run through, he comes out with the weapon
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             if (DAT_BuildingsState.updateBuildingSignpostCounter(
@@ -234,7 +234,7 @@ namespace Map {
                     DAT_CurrentUnitSlotID, OpenSHC::Map::Units::GPPC_FLETCHER, TRUE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;
         } else if (state == OpenSHC::Map::Units::States::USF_PREPARING_TO_CRAFT) {
-            // carving
+            // a short pause inside, then the wood is used up and the carving starts
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
@@ -260,7 +260,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
                 = OpenSHC::Map::Units::States::USF_CHOOSING_NEXT_TASK;
         } else if (state == OpenSHC::Map::Units::States::USF_AWAITING_STORE_SPACE) {
-            // leaving the workshop with the weapon
+            // waiting with the weapon until an armory has room
             // a ternary: the original picks the offset without a branch
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset
                 = DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
@@ -395,7 +395,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             OpenSHC::Map::Units::SetRestingForUnit(DAT_CurrentUnitSlotID);
         } else if (state == OpenSHC::Map::Units::States::USF_RESTING) {
-            // idling in the workshop
+            // idling in front of the workshop, or during a break at another building
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;

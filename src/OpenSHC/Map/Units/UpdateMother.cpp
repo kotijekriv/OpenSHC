@@ -72,7 +72,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
                 return;
             }
-            // frightened mothers run home: enemy units outside skirmish, someCount46 == 0 in skirmish
+            // frightened mothers run home: in single-player skirmish when too many enemy troops are near the campfire
+            // (isSafeFromEnemyTroops is 0), in the other game modes when any enemy troop or lord is on the map
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                 if (DAT_GameState.playerDataArray[owner].sumOfTotalEnemyUnitsCount != 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.mother

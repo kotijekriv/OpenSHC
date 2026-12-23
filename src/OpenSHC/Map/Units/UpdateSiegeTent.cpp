@@ -24,13 +24,14 @@ namespace Map {
         if (frame >= 4) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 2;
         }
-        // the tent turns into a siege engine after 500 ticks
+        // the tent turns into a siege engine once the counter passes 500; updateUnits counts it up too,
+        // so that is about 250 ticks
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber++;
         if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber <= 500) {
             return;
         }
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_TRANSITIONING;
-        // state_2 is stored in both arms: one store after the if turns the type store into a select
+        // stateAfterTypeChange is stored in both arms: one store after the if turns the type store into a select
         if ((DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng & 2) != 0) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_S_TREBUCHET;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateAfterTypeChange.trebuchet

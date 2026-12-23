@@ -150,7 +150,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = -1;
             }
         } else if (state == OpenSHC::Map::Units::States::USM_GOING_TO_GET_WHEAT) {
-            // fetching wheat from the granary
+            // fetching wheat from the stockpile
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -247,7 +247,7 @@ namespace Map {
                 DAT_UnitsState.commitUnitLocation(DAT_CurrentUnitSlotID);
             }
         } else if (state == OpenSHC::Map::Units::States::USM_AWAITING_STORE_SPACE) {
-            // leaving the mill with flour
+            // waiting with the flour until a stockpile has room
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 257;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 0;

@@ -106,7 +106,7 @@ namespace Map {
             }
             break;
         case OpenSHC::Map::Units::States::US_RALLYING:
-            // gathering at the keep
+            // gathering at the rally point; an AI's units, except its raiders, gather at its keep
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 8;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].SA = 1;
@@ -206,7 +206,7 @@ namespace Map {
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 return;
             }
-            // arrived at the map edge: jump to the actual appear tile
+            // cut off on a wall or keep: it has walked to the last tile there and jumps to the tile beside it
             int const tile = DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                                  .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID;
             DAT_UnitsState.setPositionOfUnit(DAT_CurrentUnitSlotID,
@@ -305,7 +305,8 @@ namespace Map {
             } else {
                 int const attacker = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[attacker] == -1) {
-                    // AI players give up on walls, gates and towers that are too dangerous
+                    // AI units look for another target if this one is much farther from the inside of the enemy castle
+                    // than the nearest wall they want to attack
                     if (isWall != 0) {
                         if (DAT_TileMapState.SEC_PathfindingCostTileMap1105
                                     [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
@@ -364,7 +365,7 @@ namespace Map {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_SWISH);
                 }
             }
-            // horse
+            // rider (the tables' names are swapped)
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
                 = (char)DAT_UnitPropertiesDefinedData.animationFrames
                       .horseArcherHorseMelee[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
@@ -375,7 +376,7 @@ namespace Map {
                     = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 121
                     + DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame * 8;
             }
-            // rider
+            // horse (the tables' names are swapped)
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
                 = (char)DAT_UnitPropertiesDefinedData.animationFrames
                       .horseArcherRiderMelee[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
@@ -410,7 +411,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3f8 = 1;
                 DAT_UnitHasBecomeIdle = 1;
             }
-            // horse
+            // rider (the tables' names are swapped)
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
                 = (char)DAT_UnitPropertiesDefinedData.animationFrames
                       .horseArcherHorseIdle[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
@@ -420,7 +421,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].overlayImageID
                     = DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame + 592;
             }
-            // rider
+            // horse (the tables' names are swapped)
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
                 = (char)DAT_UnitPropertiesDefinedData.animationFrames
                       .horseArcherRiderIdle[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];

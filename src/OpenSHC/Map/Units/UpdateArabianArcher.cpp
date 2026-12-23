@@ -125,7 +125,7 @@ namespace Map {
             }
             return;
         case OpenSHC::Map::Units::States::US_RALLYING:
-            // gathering at the keep
+            // gathering at the rally point; an AI's units, except its raiders, gather at its keep
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
@@ -268,7 +268,7 @@ namespace Map {
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 return;
             }
-            // arrived at the map edge: jump to the actual appear tile
+            // cut off on a wall or keep: it has walked to the last tile there and jumps to the tile beside it
             int const tile = DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                                  .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID;
             DAT_UnitsState.setPositionOfUnit(DAT_CurrentUnitSlotID,
@@ -350,7 +350,8 @@ namespace Map {
                 // read again, not `owner`: the original loads the owner from the unit here
                 int const attacker = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[attacker] == -1) {
-                    // AI players give up on walls that are too dangerous
+                    // AI units look for another target if this one is much farther from the inside of the enemy castle
+                    // than the nearest wall they want to attack
                     if (isWall != 0) {
                         if (DAT_TileMapState.SEC_PathfindingCostTileMap1105
                                 [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
@@ -697,7 +698,7 @@ namespace Map {
             DAT_UnitsState.moveToFreeTileNearby(DAT_CurrentUnitSlotID);
             return;
         case OpenSHC::Map::Units::States::USAA_IDLING_RELAXED: {
-            // idling, sitting down now and then
+            // idling: it stands a while, then sits down and stays seated, but never on a wall or keep
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].seated = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -732,7 +733,7 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                         = DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame + 864;
                 }
-                // a selected archer in a single player game stops idling
+                // outside skirmish and multiplayer a selected archer does not sit down
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelected != 0
                     && DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                     DAT_UnitHasBecomeIdle = 1;

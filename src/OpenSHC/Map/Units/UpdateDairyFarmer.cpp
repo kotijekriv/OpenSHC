@@ -83,7 +83,7 @@ namespace Map {
                     = OpenSHC::Map::Units::States::USDF_GOING_TO_WORKPLACE;
                 return;
             }
-            // a cow was milked
+            // a cheese is ready: take it to the granary
             if (DAT_BuildingsState.buildings[workplace].resources[OpenSHC::Game::Resources::RT_CHEESE] != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer
                     = OpenSHC::Map::Units::States::USDF_AWAITING_STORE_SPACE;

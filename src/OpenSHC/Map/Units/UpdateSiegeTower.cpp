@@ -125,7 +125,7 @@ namespace Map {
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                         .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                     == 4) {
-                // the AI's engineers have been moved away: check whether all are back
+                // an AI tower whose crew list is full: ready once all four listed engineers stand next to it
                 for (int i = 0; i < countof(DAT_UnitsState.units[DAT_CurrentUnitSlotID].manningEngineerRef); ++i) {
                     int engineer = DAT_UnitsState.units[DAT_CurrentUnitSlotID].manningEngineerRef[i];
                     if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].manningEngineerUIDRef[i]

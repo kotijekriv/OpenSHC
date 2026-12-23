@@ -140,7 +140,7 @@ namespace Map {
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                         .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                     == 2) {
-                // the AI's engineers have been moved away: check whether both are back
+                // an AI engine whose crew list is full: ready once both listed engineers stand next to it
                 for (i = 0; i < 2; ++i) {
                     int const engineer = DAT_UnitsState.units[DAT_CurrentUnitSlotID].manningEngineerRef[i];
                     // three ifs, not one ||: with || the zero for the stores behind the loop is set behind it

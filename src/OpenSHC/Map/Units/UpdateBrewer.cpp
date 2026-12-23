@@ -53,7 +53,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USBR_WAITING_FOR_HOPS) {
-            // sweeping the brewery
+            // idling with the broom in front of the brewery, or during a break at another building
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;
@@ -236,7 +236,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USBR_BREWING_ALE) {
-            // starting a batch of ale
+            // brewing: once the brewery's animation has run through, one ale lies in the brewery
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             if (DAT_BuildingsState.updateBuildingSignpostCounter(
@@ -251,7 +251,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USBR_LOADING_HOPS) {
-            // brewing
+            // a short pause: then the next hops are brewed, or, with no hops left, the ale is brought out
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
@@ -295,7 +295,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USBR_AWAITING_STORE_SPACE) {
-            // leaving the brewery with ale
+            // waiting with the ale until a stockpile has room
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;

@@ -58,7 +58,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USQW_WAITING_AT_OX_TETHER) {
-            // at the quarry: fetching the next stone, or sending the loaded ox off
+            // at the ox tether, or at a pile he found empty: fetching the next stone, or sending the loaded ox off
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
@@ -105,7 +105,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USQW_RESTING) {
-            // idling at the quarry
+            // idling during a break at another building, or when there is no path to the ox tether
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;
@@ -243,7 +243,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USQW_GOING_TO_WORKPLACE) {
-            // walking to the quarry
+            // walking to the ox tether
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             // a ternary: the original picks the speed without a branch

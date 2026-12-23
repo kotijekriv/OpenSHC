@@ -74,7 +74,7 @@ namespace Map {
                 DAT_GameState.playerDataArray[owner].laddermenRallyCount++;
                 return;
             }
-            // cower when enemies are close
+            // alert when an enemy is at medium distance; relaxed when none is near, and also when one is very close
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
                 > OpenSHC::Map::Units::CEDI_NEARBY) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ladderman

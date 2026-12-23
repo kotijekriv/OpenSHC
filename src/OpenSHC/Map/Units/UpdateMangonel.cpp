@@ -498,7 +498,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::USMG_REMOVING_WITH_CREW) {
-            // disbanded: the engineers leave with it
+            // the tower under it is gone: the mangonel and its engineers are removed
             for (int i = 0; i < DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
                 ++i) {

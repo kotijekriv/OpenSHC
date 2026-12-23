@@ -48,7 +48,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef = 0;
             }
         } else if (state == OpenSHC::Map::Units::States::USFW_RETURNING_FOR_WATER) {
-            // walking to the patrol point
+            // running back to his well or water pot for water
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
@@ -254,7 +254,7 @@ namespace Map {
             DAT_BuildingsState.extinguishBuildingFire(target);
             DAT_SFXState.playSFXAtLocation(DAT_BuildingsState.buildings[target].x,
                 DAT_BuildingsState.buildings[target].y, OpenSHC::DE::SHCDE::FX_FIRE_OUT);
-            // buildings placed together (e.g. wall segments) are extinguished together
+            // the parts of a building placed as one (e.g. a barracks and its parade grounds) are extinguished together
             int const placedUID = DAT_BuildingsState.buildings[target].uidWhenPlaced;
             if (placedUID == 0) {
                 return;

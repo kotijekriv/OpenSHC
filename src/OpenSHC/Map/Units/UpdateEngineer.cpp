@@ -298,7 +298,7 @@ namespace Map {
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 return;
             }
-            // arrived at the map edge: jump to the actual appear tile
+            // cut off on a wall or keep: it has walked to the last tile there and jumps to the tile beside it
             int const tile = DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                                  .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID;
             DAT_UnitsState.setPositionOfUnit(DAT_CurrentUnitSlotID,
@@ -769,7 +769,7 @@ namespace Map {
             uint activeEngineer = DAT_BuildingsState.getActiveEngineerForBuilding(
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1);
             if (activeEngineer != 0 && activeEngineer != DAT_CurrentUnitSlotID) {
-                // waiting for oil
+                // another engineer runs the smelter: wait for a pot of oil, or stand there with the filled one
                 if (DAT_BuildingsState.buildings[targetBuilding].engineerUnitID <= 0
                     && DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit == 0) {
                     DAT_BuildingsState.buildings[targetBuilding].engineerUnitID = (short)DAT_CurrentUnitSlotID;
@@ -832,7 +832,7 @@ namespace Map {
                         } else if (DAT_BuildingsState.buildings[targetBuilding]
                                        .resources[OpenSHC::Game::Resources::RT_PITCH]
                             < 9) {
-                            // too little pitch to start
+                            // nobody waits for oil: fetch pitch until the smelter holds nine
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.engineer
                                 = OpenSHC::Map::Units::States::USEN_FETCHING_PITCH;
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded

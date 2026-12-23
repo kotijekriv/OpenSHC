@@ -105,7 +105,7 @@ namespace Map {
             }
             return;
         case OpenSHC::Map::Units::States::US_RALLYING:
-            // gathering at the keep
+            // gathering at the rally point; an AI's units, except its raiders, gather at its keep
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
@@ -155,7 +155,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].chasedEnemyUnitID == 0) {
-                // both arms store the same pair: the original tests the movement type (one arm loses the match)
+                // both arms store the same pair: the original tests for a chased enemy (one arm loses the match)
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
             } else {
@@ -226,7 +226,7 @@ namespace Map {
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 return;
             }
-            // arrived at the map edge: jump to the actual appear tile
+            // cut off on a wall or keep: it has walked to the last tile there and jumps to the tile beside it
             int tile = DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                            .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID;
             DAT_UnitsState.setPositionOfUnit(DAT_CurrentUnitSlotID,
@@ -310,7 +310,8 @@ namespace Map {
             } else {
                 int attacker = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[attacker] == -1) {
-                    // AI players give up on walls that are too dangerous
+                    // AI units look for another target if this one is much farther from the inside of the enemy castle
+                    // than the nearest wall they want to attack
                     if (isWall != 0) {
                         if (DAT_TileMapState.SEC_PathfindingCostTileMap1105
                                 [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
@@ -655,7 +656,7 @@ namespace Map {
             DAT_UnitsState.moveToFreeTileNearby(DAT_CurrentUnitSlotID);
             return;
         case OpenSHC::Map::Units::States::USSL_IDLING_RELAXED: {
-            // idling, sitting down now and then
+            // idling: it stands a while, then sits down and stays seated, but never on a wall or keep
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].seated = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -690,7 +691,7 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                         = DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame + 664;
                 }
-                // a selected slinger in a single player game stops idling
+                // outside skirmish and multiplayer a selected slinger does not sit down
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelected != 0
                     && DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                     DAT_UnitHasBecomeIdle = 1;
@@ -714,7 +715,7 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                         = DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame + 664;
                 }
-                // a selected slinger in a single player game stops idling
+                // outside skirmish and multiplayer a selected slinger stands up
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelected != 0
                     && DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                     DAT_UnitHasBecomeIdle = 1;
