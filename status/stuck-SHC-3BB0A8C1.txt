@@ -158,8 +158,6 @@ SHC_3BB0A8C1_0x00411540 | 93.0% | 99.5% | 86.2% | ALLOCATION - 857/857 instructi
 
 SHC_3BB0A8C1_0x00420D20 | 93.0% | 98.8% | 89.6% | MIX - 617/632 instructions, 15 of mismatched kind; status note: outpost case kept inline (the original outlines it after the return); the rest is jump displacements
 
-SHC_3BB0A8C1_0x00454080 | 93.0% | 99.9% | 83.9% | MIX - 380/379 instructions, 1 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: C++ head before the handwritten asm: the top clip takes the row count into a local (stored back to the global once) and a separate clippedRows value assigned to skip last, which gives the original's esi/ecx/edx for skip/nextSkip/rows; remaining: the bottom clip, where the original loads the surface end into edi before the compare and reloads drawY from its stack home (379 instructions against 380); an end local, a volatile drawY read and both together measure lower; the asm block matches
-
 SHC_3BB0A8C1_0x004EF0D0 | 93.0% | 99.5% | 85.7% | MIX - 569/567 instructions, 2 of mismatched kind, a run is duplicated on one side only; declaration-order search over 4 run(s): no gain; status note: orig spills y in loop 1
 
 SHC_3BB0A8C1_0x004968A0 | 93.1% | 94.8% | 93.5% | MIX - 195/210 instructions, 15 of mismatched kind, a run is duplicated on one side only; tried: the fileListVisibleRowCount store moved up, `int const visibleRows = 16`, `16U`, `int i;` before the string, one function-scope i: identical code; the arms swapped (solitary first) 89.4 (quick, against 91.9): ebp holds 16 only in the .sav arm in every form; status note: 0x10 not kept in ebp (alloc)
