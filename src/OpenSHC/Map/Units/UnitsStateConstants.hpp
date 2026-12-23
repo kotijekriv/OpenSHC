@@ -9,7 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // processEntityDamageToUnit: damage the cloud of a poisoned cow deals, by the unit's distance in tiles
+        // processEntityDamageToUnit: damage a disease cloud deals, by the unit's distance in tiles
         typedef enum PoisonCloudDamage {
             PCD_SAME_TILE = 400,
             PCD_ADJACENT_TILE = 200,
@@ -86,7 +86,7 @@ namespace Map {
         } SiegeProjectileDamage;
 
         // processEntityDamageToUnit: a projectile whose starting height is more than SFA_HEIGHT_DIFFERENCE below its
-        // target height (a shot from above) has its damage divided
+        // target height (a shot from below) has its damage divided
         typedef enum ShotFromAbove {
             SFA_HEIGHT_DIFFERENCE = 30,
             SFA_ENGINEER_CARRYING_DIVISOR = 20,
@@ -228,7 +228,7 @@ namespace Map {
         } StandingHeight;
 
         // processMeleeInitiation: a unit looks for someone to fight once its closest enemy is this close
-        // (micro units). Units with a state based speed look furthest, selectable units further than the rest
+        // (micro units). Units with a stateBasedSpeed above 0 look furthest, selectable units further than the rest
         typedef enum MeleeEngageDistance {
             MEGD_WITH_STATE_SPEED = 270,
             MEGD_SELECTABLE = 150,
@@ -243,9 +243,9 @@ namespace Map {
             MLRH_APPROACH_MAX_HEIGHT_DIFFERENCE = 16
         } MeleeReach;
 
-        // processMeleeInitiation: with more units than this on the map (or in multiplayer) a stalked unit only
-        // looks for a fight every 16th tick. computeDistanceToNearestEnemyForLegacyMissions: with more units than
-        // this the distance is not computed
+        // computeDistanceToNearestEnemyForLegacyMissions: with more units than this, or in every mode but GM_SOLITARY,
+        // no distance is computed. processMeleeInitiation: a cage dog then looks for a fight every 16th tick,
+        // whatever the distance
         typedef enum LargeBattleUnitCount { LBUC_MANY_UNITS = 100 } LargeBattleUnitCount;
 
         // findNearestEnemyAndHeadTowardsIt: how far (micro units) a unit of a defensive or aggressive tribe goes
