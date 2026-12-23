@@ -94,12 +94,20 @@ namespace UI {
             BOOLEnum canMove;
             int combatUnitID;
             uint clickStarted;
+            void keepInMemory(void* value);
             DWORD now = timeGetTime();
+            DWORD startTime = now;
+            // address taken in dead code: startTime then lives on the stack, as in the original
+            if (false) {
+                keepInMemory(&startTime);
+            }
             int cursorState = -2;
+            // the state the mouse buttons below act on
+            int clickCursor;
             BOOLEnum lordMayAct = FALSE;
             BOOLEnum buildingTarget = FALSE;
-            BOOLEnum moatCommand = FALSE;
             BOOLEnum attackGround = FALSE;
+            BOOLEnum moatCommand = FALSE;
             BOOLEnum siegeUnitSelectedUnk = FALSE;
             if (DAT_GameCore.gamePausedLogical) {
                 return;
@@ -305,7 +313,6 @@ namespace UI {
                 // outOfRange has its address taken in code that is never run: it then lives in memory only (stores of
                 // immediates, compares against memory), as the original has it
                 if (false) {
-                    void keepInMemory(bool* value);
                     keepInMemory(&outOfRange);
                 }
                 if (DAT_TileMapState.activeTacticalPower == 6
@@ -481,7 +488,7 @@ namespace UI {
                         if (DAT_MouseState.selectionBoxState != 0) {
                             DAT_GameCore.menuSwitchDelay = -1;
                             if (DAT_UnitsState.totalUnitsInSelection <= 0 || DAT_MouseState.leftClickStartMoment == -1
-                                || (int)(now - DAT_MouseState.leftClickStartMoment) > 200) {
+                                || (int)(startTime - DAT_MouseState.leftClickStartMoment) > 200) {
                                 if (DAT_TileMapState.unitSelectionMode != 3) {
                                     DAT_UnitsState.applyDragBoxSelectionByPriority();
                                 } else {
@@ -532,11 +539,14 @@ namespace UI {
                             DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                             DAT_TileMapState.DAT_SelectionIconType = 1;
                             DAT_UnitsState.getFirstSelectedSiegeEngineID();
-                            if (((DAT_ViewportRenderState.viewportState.enemyMoatAtCursor)
-                                    && (DAT_UnitsState.selectionHasFootSoldiers()))
-                                || (DAT_ViewportRenderState.viewportState.diggableMoatAtCursor
-                                    && (DAT_UnitsState.selectionHasFootSoldiers()))) {
+                            if (DAT_ViewportRenderState.viewportState.enemyMoatAtCursor
+                                && DAT_UnitsState.selectionHasFootSoldiers()) {
                                 moatCommand = TRUE;
+                            } else if (DAT_ViewportRenderState.viewportState.diggableMoatAtCursor
+                                && DAT_UnitsState.selectionHasFootSoldiers()) {
+                                moatCommand = TRUE;
+                            }
+                            if (moatCommand) {
                                 cursorState = 1;
                                 DAT_TileMapState.DAT_SelectionIconType = 25;
                                 DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS;
@@ -588,10 +598,11 @@ namespace UI {
                                         targetArea = DAT_TileMapState
                                                          .PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile];
                                         id = DAT_UnitsState.selectionContainsCombatUnit(1);
-                                        id = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                            DAT_GameSynchronyState.currentPlayerSlotID, targetArea,
-                                            DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[id].tile], 1);
-                                        if (id) {
+                                        selectionArea
+                                            = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[id].tile];
+                                        if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                                DAT_GameSynchronyState.currentPlayerSlotID, targetArea, selectionArea,
+                                                1)) {
                                             DAT_TileMapState.pendingUnitCommand = 3;
                                             DAT_TileMapState.cursorOverlayImageBase = -3;
                                             DAT_UnitsState.units[targetUnitID].cursorOverlayType = 2;
@@ -1287,9 +1298,9 @@ namespace UI {
                             // the attack-ground arm before the other modes, as the original lays it out
                             attackGround = TRUE;
                             combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
-                            id = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
                             // the building arm first, as the original lays it out
                             if (DAT_ViewportRenderState.viewportState.mouseRayBuildingID) {
+                                id = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
                                 targetUnitID = DAT_UnitsState.getFirstSelectedSiegeEngineID();
                                 BOOLEnum attackable = TRUE;
                                 if (!targetUnitID) {
@@ -1353,6 +1364,11 @@ namespace UI {
                                             siegeUnitSelectedUnk = TRUE;
                                         }
                                         break;
+                                    case Map::Units::UT_S_BALLISTA:
+                                    case Map::Units::UT_A_FIRETHROWER:
+                                    case Map::Units::UT_S_FBALLISTA:
+                                        id = -1;
+                                        break;
                                     case Map::Units::UT_S_CATAPULT:
                                         id = 5625;
                                         break;
@@ -1372,10 +1388,6 @@ namespace UI {
                                             id = id ? -1 : 2916;
                                         }
                                         break;
-                                    case Map::Units::UT_S_BALLISTA:
-                                    case Map::Units::UT_A_FIRETHROWER:
-                                    case Map::Units::UT_S_FBALLISTA:
-                                        id = -1;
                                     }
                                     if (DAT_GameState.mapAndTime.skirmishNoRushTicks
                                         && DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
@@ -1624,7 +1636,8 @@ namespace UI {
                                     && DAT_PathFindingState.findCrossAreaBridgeTileToTarget(id,
                                         DAT_ViewportRenderState.viewportState.mouseX,
                                         DAT_ViewportRenderState.viewportState.mouseY)) {
-                                    cursorState = 2;
+                                    clickCursor = 2;
+                                    cursorState = clickCursor;
                                     // a bridge path: the original skips the lord check
                                     goto handleMouseButtons;
                                 }
@@ -1634,7 +1647,7 @@ namespace UI {
                                 DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                                 // NoEntry-Icon under mouse
                                 DAT_TileMapState.DAT_SelectionIconType = 17;
-                                cursorState = 4;
+                                clickCursor = 4;
                             } else if (DAT_ViewportRenderState.viewportState.isCursorOnWallOrKeep == 1) {
                                 DAT_TileMapState.pendingUnitCommand = -1;
                                 DAT_TileMapState.cursorOverlayImageBase = 181;
@@ -1642,10 +1655,11 @@ namespace UI {
                                 DAT_TileMapState.flagAnimationDivisor = 16;
                                 // MoveTo-Icon under mouse
                                 DAT_TileMapState.DAT_SelectionIconType = 1;
-                                cursorState = 4;
+                                clickCursor = 4;
                             } else {
-                                cursorState = 2;
+                                clickCursor = 2;
                             }
+                            cursorState = clickCursor;
                             targetUnitID = DAT_UnitsState.getSelectedLordIDIfOwnedByCurrentPlayer();
                             if (targetUnitID && canReach && !lordMayAct) {
                                 id = DAT_TileMapState.BuildingLayer[DAT_ViewportRenderState.viewportState.cursorTile];
@@ -1661,8 +1675,9 @@ namespace UI {
                                                 lordMayAct = TRUE;
                                                 // the lord sent to his own campground: no lord check, the command at
                                                 // once
-                                                if (DAT_MouseState.leftClickStart)
+                                                if (DAT_MouseState.leftClickStart) {
                                                     goto issueCommand;
+                                                }
                                             }
                                         } else if (DAT_BuildingsState.buildings[id].owner
                                             == DAT_GameSynchronyState.currentPlayerSlotID) {
@@ -1684,11 +1699,12 @@ namespace UI {
                         DAT_TileMapState.DAT_SelectionIconType = 17;
                         cursorState = 4;
                     }
+                    clickCursor = cursorState;
                 handleMouseButtons:
                     if (DAT_MouseState.leftClickStart) {
                         DAT_00b98424 = 1;
-                        if (((!cursorState)
-                                || (((cursorState == 2 && (!DAT_TileMapState.cursorOverlayImageBase))
+                        if (((!clickCursor)
+                                || (((clickCursor == 2 && (!DAT_TileMapState.cursorOverlayImageBase))
                                     && (DAT_UnitsState.unitControlMode != 5))))
                             && DAT_TileMapState.pendingUnitCommand != 3 && DAT_TileMapState.pendingUnitCommand != 4) {
                             DAT_MouseState.beginPointSelectionBox();
@@ -1736,7 +1752,7 @@ namespace UI {
                                 DAT_GameCore.menuSwitchDelay = -1;
                                 if (DAT_UnitsState.totalUnitsInSelection <= 0
                                     || DAT_MouseState.leftClickStartMoment == -1
-                                    || (int)(now - DAT_MouseState.leftClickStartMoment) > 200) {
+                                    || (int)(startTime - DAT_MouseState.leftClickStartMoment) > 200) {
                                     if (DAT_TileMapState.unitSelectionMode != 3) {
                                         DAT_UnitsState.applyDragBoxSelectionByPriority();
                                     } else {
@@ -1758,7 +1774,6 @@ namespace UI {
                                 // the same for setRallying: the original reloads it from the stack before each exit
                                 // call
                                 if (false) {
-                                    void keepInMemory(BOOLEnum * value);
                                     keepInMemory(&setRallying);
                                 }
                                 DAT_MouseState.resetMouseCursorState();
@@ -1944,7 +1959,7 @@ namespace UI {
                                     DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                     break;
                                 case 5:
-                                    if (cursorState == 2) {
+                                    if (clickCursor == 2) {
                                         if (DAT_TileMapState.pendingUnitCommand == 6) {
                                             commandType = (Map::Units::UnitInstructionType)35;
                                         tileCommand:
@@ -2013,7 +2028,7 @@ namespace UI {
                                     }
                                     break;
                                 case 20:
-                                    if (cursorState != 3) {
+                                    if (clickCursor != 3) {
                                         DAT_UnitsState.pendingUnitControlMode = 20;
                                         DAT_UnitsState.unitControlMode = DAT_UnitsState.pendingUnitControlMode;
                                     engineerTileCommand:
