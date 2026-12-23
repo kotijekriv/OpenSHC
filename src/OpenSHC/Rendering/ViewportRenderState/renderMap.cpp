@@ -106,7 +106,7 @@ namespace Rendering {
     {
         int _visualTileOffset;
         int flagImage;
-        // one counter for both reset loops, as in the original
+        // one counter for both reset loops
         int resetIndex;
 
         int surfaceTop = 0;
