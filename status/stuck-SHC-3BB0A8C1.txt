@@ -100,8 +100,6 @@ SHC_3BB0A8C1_0x004476B0 | 84.6% | 97.7% | 76.5% | MIX - 265/261 instructions, 4 
 
 SHC_3BB0A8C1_0x00456FD0 | 84.8% | 97.2% | 80.3% | ORDER - 178/178 instructions; declaration-order search over 1 run(s): no gain; status note: this/entry ptr ebx-ebp swap
 
-SHC_3BB0A8C1_0x004CD2A0 | 85.0% | 97.9% | 84.7% | MIX, RET - 164/163 instructions, 1 of mismatched kind, a run is duplicated on one side only; declaration-order search over 1 run(s): no gain; status note: tribe stores after addUnit
-
 SHC_3BB0A8C1_0x004F4290 | 85.1% | 98.5% | 78.1% | MIX, RET - 654/646 instructions, 8 of mismatched kind, a run is duplicated on one side only; declaration-order search over 3 run(s): no gain; status note: the thumb hit-test calls: MSVC hoists the x/y sums above the slider/scrollbar branch where the original only shares the menuPointer load; register allocation follows (lowest kept in ebx, not spilled)
 
 SHC_3BB0A8C1_0x004E3980 | 86.0% | 97.8% | 80.2% | MIX - 2373/2357 instructions, 16 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 5 run(s): no gain; status note: remaining: the health-bar type checks reload buildingType for every compare where we keep it in a register, and the health image /10 is computed before the offset switch; armory goods offsets are added after the image-header terms (operand association); a few spots keep 0 in a register where the original uses an immediate
