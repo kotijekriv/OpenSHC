@@ -609,8 +609,8 @@ namespace UI {
                                             cursorState = -1;
                                         }
                                     } else {
-                                        // the count read from the unit each time, as the original does (a 16 bit
-                                        // test, then the loop's bound sign-extended from memory)
+                                        // the count read from the unit twice, as in the original: a 16 bit test
+                                        // (0x435942), then the loop's bound, sign-extended (0x435967)
                                         if ((DAT_UnitsState.units[targetUnitID]
                                                     .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300)
                                             && (DAT_UnitsState.units[targetUnitID].isSelected != 0)) {
@@ -987,7 +987,7 @@ namespace UI {
                                                             DAT_UnitsState.units[id].tile)))) {
                                                     attackRange = DAT_UnitsState.selectionHasNoRangedUnits();
                                                     // -1 when no selected unit has a ranged attack, else 2916
-                                                    // (neg, sbb, and, add in the original, here and four times below)
+                                                    // (neg, sbb, and, add in the original)
                                                     attackRange = attackRange ? -1 : 2916;
                                                 }
                                             }
@@ -1015,7 +1015,8 @@ namespace UI {
                                         if (!buildingTarget)
                                             break;
                                     } while (cursorState == -2);
-                                    // no building or unit to attack, or only the moat: is there a wall under the mouse
+                                    // no cursor yet, or an engineer's building target with the moat command set too:
+                                    // is there a wall under the mouse
                                     if (cursorState == -2 || (cursorState == -1 && moatCommand == TRUE)) {
                                         if (DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile
                                             && (DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState
@@ -1771,8 +1772,8 @@ namespace UI {
                             } else {
                             issueCommand:
                                 BOOLEnum setRallying = FALSE;
-                                // the same for setRallying: the original reloads it from the stack before each exit
-                                // call
+                                // the same for setRallying: the original reloads it from the stack before the exit
+                                // calls, all but one (0x437305)
                                 if (false) {
                                     keepInMemory(&setRallying);
                                 }
@@ -1891,7 +1892,6 @@ namespace UI {
                                                 // rallying with the shift key
                                                 if (DAT_TribesState.patrolButtonPressed) {
                                                     setRallying = TRUE;
-                                                    // the clamp arm first, as the original lays it out
                                                     // signed, as the original compares it (jge)
                                                     if ((int)DAT_TribesState.rallyCount >= 10) {
                                                         DAT_TribesState.rallyCount = 9;
