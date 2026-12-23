@@ -92,8 +92,10 @@ namespace UI {
                 - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[204].originY + 18;
             // mission icons move 4 frames on from mission 19 and again from mission 35
             int iconShift = 0;
+            // one loop counter serves all three trails, as in the original's register use
+            int i;
             if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_FIRST_EDITION) {
-                for (int i = 0; i < DAT_GameCore.furthestSkirmishTrailMission; i++) {
+                for (i = 0; i < DAT_GameCore.furthestSkirmishTrailMission; ++i) {
                     if (i >= 49) {
                         break;
                     }
@@ -103,8 +105,8 @@ namespace UI {
                             && DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                             DAT_TextureRenderCoreObject.renderGMWithBlending(
                                 OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS, lordFrame + 94,
-                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[34][0] - 20 + left,
-                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[34][1] - 26 + top, 16);
+                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][0] - 20 + left,
+                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][1] - 26 + top, 16);
                         } else {
                             DAT_TextureRenderCoreObject.renderGMWithBlending(
                                 OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS, lordFrame + 94,
@@ -127,8 +129,8 @@ namespace UI {
                         if (i == 34
                             && DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                             DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)204, lordFrame + 57,
-                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[34][0] - 20 + left,
-                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[34][1] - 26 + top);
+                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][0] - 20 + left,
+                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][1] - 26 + top);
                         } else {
                             DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)204, lordFrame + 57,
                                 DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][0] + 10 + left,
@@ -186,11 +188,12 @@ namespace UI {
                 DAT_TextManagerObject.renderTextToScreen(".", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 11,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
                     Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
+                int const nameY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16;
+                int const nameX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16;
+                int const trail = DAT_GameCore.skirmishTrailProgress + 1;
                 DAT_TextManagerObject.renderTextToScreen(
-                    DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                        OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, DAT_GameCore.skirmishTrailProgress + 1),
-                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
-                    OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, trail),
+                    nameX, nameY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 // the year the mission starts in
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_GameCore.skirmishTrailStartDateInMonths[DAT_GameCore.skirmishTrailProgress] / 12,
@@ -229,14 +232,14 @@ namespace UI {
                 }
                 if (DAT_GameCore.furthestSkirmishTrailMission == 50) {
                     // "Crusader Trail Completed!"
+                    int const doneY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 574;
+                    int const doneX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 220;
                     DAT_TextManagerObject.renderTextToScreen(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE, 6),
-                        DAT_WindowAndDirectDraw.mainMenuBorderWidth + 220,
-                        DAT_WindowAndDirectDraw.mainMenuBorderHeight + 574, OpenSHC::Text::TTA_CENTER,
-                        Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                        doneX, doneY, OpenSHC::Text::TTA_CENTER, Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 }
             } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
-                for (int i = 0; i < DAT_GameCore.furthestWarchestTrailMission; i++) {
+                for (i = 0; i < DAT_GameCore.furthestWarchestTrailMission; ++i) {
                     if (i >= 29) {
                         break;
                     }
@@ -352,14 +355,14 @@ namespace UI {
                 }
                 if (DAT_GameCore.furthestWarchestTrailMission == 30) {
                     // "Crusader Trail Completed!"
+                    int const doneY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 574;
+                    int const doneX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 220;
                     DAT_TextManagerObject.renderTextToScreen(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE, 6),
-                        DAT_WindowAndDirectDraw.mainMenuBorderWidth + 220,
-                        DAT_WindowAndDirectDraw.mainMenuBorderHeight + 574, OpenSHC::Text::TTA_CENTER,
-                        Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                        doneX, doneY, OpenSHC::Text::TTA_CENTER, Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 }
             } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
-                for (int i = 0; i < DAT_GameCore.furthestExtremeTrailMission; i++) {
+                for (i = 0; i < DAT_GameCore.furthestExtremeTrailMission; ++i) {
                     if (i >= 19) {
                         break;
                     }
@@ -475,11 +478,11 @@ namespace UI {
                 }
                 if (DAT_GameCore.furthestExtremeTrailMission == 30) {
                     // "Crusader Trail Completed!"
+                    int const doneY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 574;
+                    int const doneX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 220;
                     DAT_TextManagerObject.renderTextToScreen(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE, 6),
-                        DAT_WindowAndDirectDraw.mainMenuBorderWidth + 220,
-                        DAT_WindowAndDirectDraw.mainMenuBorderHeight + 574, OpenSHC::Text::TTA_CENTER,
-                        Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                        doneX, doneY, OpenSHC::Text::TTA_CENTER, Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 }
             }
         }
