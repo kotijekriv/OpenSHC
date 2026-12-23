@@ -47,7 +47,7 @@ namespace Map {
         void UnitsState::updateUnits()
 
         {
-            /* the 16th of the units checked for being stuck this tick */
+            // which sixteenth of the units is checked for being stuck this tick
             int const _checkedSlotRemainder = SEC_RNG.currentNumber2 % 16;
             DAT_LowLevelMemory.fillMemory_ByteValue(
                 sizeof(DAT_TileMapState.OccupancyLayer), 0, DAT_TileMapState.OccupancyLayer);
@@ -72,11 +72,7 @@ namespace Map {
                 this->units[DAT_CurrentUnitSlotID].huntedBy = 0;
                 this->units[DAT_CurrentUnitSlotID].shooterCount = 0;
                 this->units[DAT_CurrentUnitSlotID].renderBatchMode = 0;
-                /*
-                  This literally does nothing, this variable is not used elsewhere, what the
-                   hell?
-                 */
-
+                // ticks for which a ladderman counts as already targeted, see LDTG_TARGETED_TICKS
                 if (this->units[DAT_CurrentUnitSlotID].targetedCountdown != 0) {
                     --this->units[DAT_CurrentUnitSlotID].targetedCountdown;
                 }
@@ -230,10 +226,7 @@ namespace Map {
                             += DAT_TroopValueState.getValueOfTroopType(
                                 (UnitType)(short)this->units[DAT_CurrentUnitSlotID].unitType);
                         if (this->units[DAT_CurrentUnitSlotID].firstNameIndex <= 0) {
-                            /*
-                              Every 0x3f ticks, assign names to citizen units
-                             */
-
+                            // every 64 ticks: units without a name get one
                             this->assignNameToUnit(DAT_CurrentUnitSlotID);
                         }
                     }
@@ -248,10 +241,6 @@ namespace Map {
                             ++DAT_GameState.playerDataArray[_ownerID].totalAttackingEngineerTroops;
                             ++DAT_GameState.playerDataArray[_ownerID].totalAttackTroops;
                         } else if (this->units[DAT_CurrentUnitSlotID].unitType != OpenSHC::Map::Units::UT_E_ENGINEER) {
-                            /*
-                              fixme: TODO, review this bit, cannot be true!
-                             */
-
                             switch (_aiBehaviour) {
                             case 0:
                                 ++DAT_GameState.playerDataArray[_ownerID].totalTroopsType0;
@@ -476,7 +465,7 @@ namespace Map {
                     (*DAT_UnitPropertiesDefinedData.UpdateUnitFunctions[this->units[DAT_CurrentUnitSlotID].unitType])();
                 }
                 UnitStateShort const _previousState = this->units[DAT_CurrentUnitSlotID].stateBeforeUpdate;
-                // a digger that just left one of its two digging states (0x7c has no name yet)
+                // a digger that just left one of its two digging states
                 if (_previousState != this->units[DAT_CurrentUnitSlotID].state.generic
                     && (_previousState == OpenSHC::Map::Units::States::US_DIG_MOAT
                         || _previousState == OpenSHC::Map::Units::States::US_FILL_MOAT)) {
