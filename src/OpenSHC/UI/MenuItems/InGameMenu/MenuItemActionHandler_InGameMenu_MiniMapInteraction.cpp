@@ -28,7 +28,7 @@ namespace UI {
                 DAT_StopHandlingMenuItems = 0;
                 return;
             }
-            // no scrolling while a wall, stair or crenel is being dragged out
+            // no scrolling with the left button while a wall, stair or crenel tool is active
             if ((DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_WALL
                     || DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_WOODWALL
                     || DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_STAIR

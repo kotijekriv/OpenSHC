@@ -31,7 +31,7 @@ namespace UI {
                 = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].tacticalPowersBarLevel;
             DAT_PencilRenderCore.drawLine(
                 buttonX + 20, buttonY + 10, buttonX + 30, buttonY + 10, COL_VERY_SOFT_YELLOW.shortValue);
-            // the bar's ten slots show the powers' icons in this order
+            // the icon of each slot: 0 to 7 have one each, 8 and 9 show slot 4's
             int icon = slot;
             switch (slot) {
             case 0:

@@ -112,7 +112,7 @@ namespace UI {
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                     }
                 } else if (index >= 40 && index < 50) {
-                    // a siege engine of the attacking force; row 46 reads tunnelersCount, which follows the engines
+                    // a siege engine of the attacking force, rows 40 to 45
                     if (DAT_MapPropertiesState.SEC_U3_MapType2_1 != OpenSHC::Map::MT_SIEGE) {
                         return;
                     }

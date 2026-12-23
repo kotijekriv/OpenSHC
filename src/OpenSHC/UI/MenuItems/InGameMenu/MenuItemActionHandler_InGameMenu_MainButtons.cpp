@@ -212,8 +212,7 @@ namespace UI {
                         DAT_BuildingsState.newSelectedUnitID = 0;
                         if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL
                             && statusTab == OpenSHC::UI::Enums::BASMTT_STATUS_OVERVIEW) {
-                            // tutorial action 14: the overview tab is open (switchToMenuView on main sets 11, same
-                            // building)
+                            // tutorial action 14: the overview tab is open
                             OpenSHC::UI::Tutorial::SetTutorialBuildingActionState(
                                 14, OpenSHC::Map::Buildings::BT_HOVEL);
                         }

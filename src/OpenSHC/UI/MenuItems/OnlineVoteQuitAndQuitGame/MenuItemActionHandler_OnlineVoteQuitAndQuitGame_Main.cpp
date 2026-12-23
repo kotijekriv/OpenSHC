@@ -40,7 +40,7 @@ namespace UI {
                     DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                     DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SEND_QUIT_GAME_QUESTION);
                     DAT_GameSynchronyState.quitGameVoteState = 2;
-                    // the empty slots count as yes votes, and so does the player asking
+                    // the slots without a human player count as yes votes, and so does the player asking
                     for (int slot = 1; slot < countof(DAT_GameSynchronyState.quitGameVoteArray); ++slot) {
                         DAT_GameSynchronyState.quitGameVoteArray[slot]
                             = DAT_GameSynchronyState.currentPlayerFullIDArray[slot] == -1;

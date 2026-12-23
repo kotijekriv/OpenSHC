@@ -58,7 +58,7 @@ namespace UI {
                         return;
                     }
                 } else if (button == 5) {
-                    // "Main Menu"
+                    // the back button, only a picture
                     OpenSHC::UI::MenuItems::ButtonRenderers::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                     return;

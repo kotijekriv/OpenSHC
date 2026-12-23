@@ -68,7 +68,7 @@ namespace UI {
                             (byte*)DAT_TextureRenderCoreObject.gmAndGfxImageDataBuffer + line * 800, 800, 1, file);
                     }
                 }
-                // Colours 21 to 40 are hotspot runs (type 40 - colour), colours 1 to 20 mark a point.
+                // Colours 21 to 40 are hotspot runs (type 40 - colour), colours 1 to 20 inside a run mark a point.
                 for (int row = 0; row < countof(DAT_ARRAY_00ec0840); ++row) {
                     // The row's start is taken from the buffer and the row number each time; a pointer stepped by 800
                     // per row costs the zero register the original keeps in ebp from the function's entry.

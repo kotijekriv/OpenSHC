@@ -83,7 +83,7 @@ namespace UI {
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_NEW_MAP_MAPTYPE, 0);
                 return;
             case 5:
-                // "Main Menu": through the quit dialog once editing has started
+                // back to the custom scenarios menu, through the quit dialog once editing has started
                 if (INT_00b95f68) {
                     DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 43;
                     DAT_MenuTextInputState.activateModalDialogAndClearText(UI::Enums::MMT_QUIT_DIALOG);

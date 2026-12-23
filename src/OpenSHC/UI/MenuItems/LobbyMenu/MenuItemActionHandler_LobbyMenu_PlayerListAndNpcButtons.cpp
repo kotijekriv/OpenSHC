@@ -33,7 +33,7 @@ namespace UI {
                 || buttonID >= 0) {
                 return;
             }
-            // -1 to -9: the rows of the player list; a click on one's own row toggles it
+            // -1 to -9: the status buttons beside the player list's rows; a click on one's own toggles ready
             // fixme: -9 reads one past the order array (index 9 of 9), as the original does
             if (buttonID > -10) {
                 if (DAT_GameSynchronyState.DAT_RoundTableOrderArray[-buttonID]
@@ -103,11 +103,11 @@ namespace UI {
                 DAT_BottomLeftTextDisplayState.displayedMessageType = 0;
                 return;
             }
-            // -201 down: the buttons beside each slot of the round table
+            // -201 down: the host's Eject buttons beside the rows of the player list
             if (!DAT_GameSynchronyState.isHost) {
                 return;
             }
-            // -201 is the round table's first row. The slot is read twice through row, as the original reads it:
+            // -201 is the player list's first row. The slot is read twice through row, as the original reads it:
             // read once into a local, the -200 goes into the array's address and every register after it differs.
             int const row = -buttonID - 200;
             if (DAT_GameSynchronyState.DAT_RoundTableOrderArray[row] <= 0) {

@@ -35,7 +35,7 @@ namespace UI {
             if (OpenSHC::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting()) {
                 return;
             }
-            // TRUE for the host while an AI setup dialog is open (no flag: quick_diff 0.9781 -> 0.9607)
+            // TRUE while the round table or an AI lord select is open (no flag: quick_diff 0.9781 -> 0.9607)
             BOOLEnum const aiSetupOpen
                 = DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE
                 || DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT

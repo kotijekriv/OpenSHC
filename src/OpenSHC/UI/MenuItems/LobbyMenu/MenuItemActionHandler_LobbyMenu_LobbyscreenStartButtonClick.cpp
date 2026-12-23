@@ -61,7 +61,7 @@ namespace UI {
                 }
                 break;
             case 1:
-                // load game: only when every occupied slot is ready
+                // load game: only when every human player is ready
                 if (!DAT_GameSynchronyState.isHost) {
                     break;
                 }
@@ -118,7 +118,7 @@ namespace UI {
                 }
                 break;
             case 4:
-                // start the game: only when every occupied slot is ready
+                // start the game: only when every human player is ready
                 if (!DAT_GameSynchronyState.isHost) {
                     break;
                 }

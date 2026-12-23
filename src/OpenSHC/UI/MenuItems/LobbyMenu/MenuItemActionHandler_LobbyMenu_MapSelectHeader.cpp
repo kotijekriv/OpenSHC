@@ -96,8 +96,8 @@ namespace UI {
                 break;
             }
             case 1: {
-                // by players, each click starting one player count further on; the parameter's slot counts the
-                // seven tries (a local for them loses the match)
+                // by players, each click starting one player count lower, from 8 down to 2; the parameter's slot counts
+                // the seven tries (a local for them loses the match)
                 if ((int)DAT_GameSynchronyState.lobbyMapSortOrder < 5) {
                     DAT_GameSynchronyState.lobbyMapSortOrder = 5;
                 }

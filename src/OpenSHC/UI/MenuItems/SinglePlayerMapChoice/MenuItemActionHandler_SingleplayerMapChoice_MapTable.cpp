@@ -119,7 +119,7 @@ namespace UI {
                     return;
                 }
             }
-            // SEC_SiegeInformation (SiegeUnitCounts) is read as 20 ints
+            // the map's own army, 20 ints
             int const* const mapUnits = (int const*)&DAT_MapPropertiesState.SEC_SiegeInformation;
             for (int unit = 0; unit < 20; ++unit) {
                 siegeUnits[unit] = mapUnits[unit] * 7 / 10;

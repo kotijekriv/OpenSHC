@@ -112,7 +112,8 @@ namespace UI {
                 DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_YES_NO_DIALOG);
                 break;
             case 44:
-                // "Restart Mission", for campaign missions, plain scenarios and skirmishes
+                // "Restart Mission": for campaign missions, custom maps (not a test from the editor) and single-player
+                // skirmishes
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
                     || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1
                     || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP && DAT_GameCore.isTestingEditorMap == 0)

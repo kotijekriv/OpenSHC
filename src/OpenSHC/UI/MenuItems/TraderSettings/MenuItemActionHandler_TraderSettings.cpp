@@ -15,7 +15,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004BA780
             void MenuItemActionHandler_TraderSettings(int button)
             {
-                // Buttons -1, -2, ... switch the trader's goods on or off in the order field_0x345c lists them.
+                // Buttons -1, -2, ... switch the trader's goods on or off in the order of editorResourceRowTypes.
                 if (button < 0) {
                     // The row in a local: -1 - button written into the index loses the match
                     int const row = -1 - button;

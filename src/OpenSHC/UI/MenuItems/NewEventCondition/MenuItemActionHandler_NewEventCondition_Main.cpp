@@ -148,7 +148,8 @@ namespace UI {
             case 2000: {
                 // declared before the kind test (declared at its search loop, the match is lost)
                 int optionIndex = 0;
-                // option kinds: 0 none, 1 a list of goods (ResourceType ids, ended by -1), 2 an opponent (0 to 4)
+                // option kinds: 0 none, 1 a list of goods (ResourceType ids, ended by -1),
+                // 2 an opponent (0 any, then 1 to 4: rat, snake, pig and wolf)
                 if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[DAT_MapPropertiesState.invasionTroopIndex]
                     == 0) {
                     return;

@@ -74,7 +74,7 @@ namespace UI {
                 return;
             case 12:
             case 13:
-                // in the builder: back to the map choice, or ask first while a game is suspended
+                // on a custom map: back to the map choice, or ask first while a game is suspended
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP) {
                     // the map choice's mission type: 0 just build, 1 economic, 2 siege, 3 invasion
                     switch (DAT_MapPropertiesState.SEC_U3_MapType2_1) {

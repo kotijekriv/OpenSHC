@@ -209,8 +209,8 @@ namespace UI {
             if (DAT_UnitsState.totalUnitsInSelection > 0) {
                 return;
             }
-            // nothing selected: a click selects the unit or opens the building under the mouse, or the stockpile
-            // menu when the tile has the stockpile flag and belongs to the player
+            // nothing selected: a click opens the status menu of the player's peasant, worker or building under the
+            // mouse, or the stockpile menu when the tile has the stockpile flag and belongs to the player
             DWORD const clickTime = timeGetTime();
             if (!DAT_MouseState.draggingStopped) {
                 return;

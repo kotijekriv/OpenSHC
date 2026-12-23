@@ -36,7 +36,7 @@ namespace UI {
             case 185:
             case 186:
             case 187:
-                // the second column continues the first one's event types
+                // buttons 177 to 187 are the event types 28 to 38
                 button -= 21;
             case 128:
             case 129:

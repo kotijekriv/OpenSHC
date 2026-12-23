@@ -60,7 +60,7 @@ namespace UI {
                         OpenSHC::Rendering::Colors::COL_003E66, 17, FALSE, blend * 32 / 32 + 32);
                     return;
                 }
-                // -2: the line being typed, with the cursor behind it
+                // -2: the line being typed, with the cursor at its place in it
                 DAT_PencilRenderCore.drawBlendedBlackBox(DAT_ButtonX, DAT_ButtonY + 2, DAT_ButtonW + DAT_ButtonX,
                     DAT_ButtonH + DAT_ButtonY - 2, blend * 16 / 32 + 32);
                 int const cursorX = DAT_UserTextHandlerState.getTextWidthUntilCurrentCursor();

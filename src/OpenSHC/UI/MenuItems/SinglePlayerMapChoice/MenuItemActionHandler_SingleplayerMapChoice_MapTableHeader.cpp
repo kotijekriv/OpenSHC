@@ -73,7 +73,7 @@ namespace UI {
                 break;
             }
             case 2: {
-                // The third column: a bubble sort on arrayOfMapEndInt2, with its own order flag
+                // The icon column on the left: a bubble sort on arrayOfMapEndInt2, with its own order flag
                 int const last = DAT_GameSynchronyState.DAT_MapSelectionTotalNumber - 1;
                 if (DAT_GameSynchronyState.lobbyMapSortOrder == 5) {
                     for (int swaps = 1; swaps != 0;) {

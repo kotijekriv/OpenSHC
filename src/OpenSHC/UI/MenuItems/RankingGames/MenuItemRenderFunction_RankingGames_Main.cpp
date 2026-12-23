@@ -39,7 +39,7 @@ namespace UI {
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 DAT_TextureRenderCoreObject.renderGM(
                     OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, picture, DAT_ButtonX, DAT_ButtonY);
-                // a frame from one pixel above and left of the arrow to 20 pixels below and right of it
+                // a frame one pixel outside the arrow's 20 x 20 pixels
                 DAT_PencilRenderCore.drawBorderBox(DAT_ButtonX - 1, DAT_ButtonY - 1, DAT_ButtonX + 20, DAT_ButtonY + 20,
                     COL_VERY_SOFT_YELLOW.shortValue);
                 return;

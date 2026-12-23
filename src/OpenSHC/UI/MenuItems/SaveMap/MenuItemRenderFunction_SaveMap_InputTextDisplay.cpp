@@ -25,7 +25,7 @@ namespace UI {
         {
             DAT_PencilRenderCore.drawBoxWithRoundedEdges(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
                 DAT_ButtonY + DAT_ButtonH, OpenSHC::UI::Enums::RBERL_SLIGHT);
-            // the cursor: a one-pixel line after the text typed so far
+            // the cursor: a thin line at its place in the text
             int const cursorOffset = DAT_UserTextHandlerState.getTextWidthUntilCurrentCursor();
             DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + 6 + cursorOffset, DAT_ButtonY + 2,
                 DAT_ButtonX + 7 + cursorOffset, DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);

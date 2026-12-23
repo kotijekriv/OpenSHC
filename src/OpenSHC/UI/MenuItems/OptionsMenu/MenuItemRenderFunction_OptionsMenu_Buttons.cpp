@@ -30,8 +30,8 @@ namespace UI {
         {
             // "Load" from the main menu skips the tests: it is always drawn enabled
             if (!(button == 2 && DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_MAIN_MENU)) {
-                // 2 "Load", 3 "Save", 39 "Briefing": greyed by the player's death, the game mode or not being the host,
-                // in one condition (as separate returns each case gets its own code, which loses the match)
+                // 2 "Load", 3 "Save", 39 "Briefing": greyed once the player has won or lost, by the game mode, or for
+                // not being the host
                 if (((button == 2 || button == 3)
                         && DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
                         && DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState != 0)
@@ -61,7 +61,8 @@ namespace UI {
                         textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_7F7F7F, 18, FALSE, 0);
                     return;
                 }
-                // "Restart Mission", for campaign missions, plain scenarios and skirmishes
+                // "Restart Mission": for campaign missions, custom maps (not a test from the editor) and single-player
+                // skirmishes
                 if (button == 44
                     && !(DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1

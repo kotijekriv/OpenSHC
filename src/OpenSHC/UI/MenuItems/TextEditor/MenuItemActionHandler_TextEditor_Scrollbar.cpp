@@ -10,7 +10,7 @@ namespace UI {
         void TextEditor::MenuItemActionHandler_TextEditor_Scrollbar(
             int unused, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)
         {
-            // the arrows scroll a twentieth of the text, at least one line
+            // the mouse wheel scrolls a twentieth of the scroll range, at least one pixel
             int const step = max(
                 max(DAT_TextEditorState.topVisibleLineIndex - DAT_TextEditorState.dialogContentHeight, 0) / 20, 1);
             switch (scrollbarEvent) {

@@ -36,7 +36,7 @@ namespace UI {
         {
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             switch (button) {
-            // the scroll arrows of the two lists
+            // the scroll arrows of the map list and of the map's description
             case -10:
                 DAT_PencilRenderCore.renderScrollArrowButton(0, DAT_ButtonBackgroundBlendStrength);
                 break;

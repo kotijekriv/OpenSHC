@@ -19,7 +19,7 @@ namespace UI {
                 return;
             }
             int const slot = DAT_GameSynchronyState.currentPlayerSlotID;
-            // while a tax setting is animated: one step every 60 milliseconds
+            // while a sequence is played: one step every 60 milliseconds
             if (DAT_GameCore.scribeAnimationSequence != 0) {
                 DWORD const now = timeGetTime();
                 if ((int)(now - DAT_GameCore.scribeAnimationStepTime) < 60) {
@@ -40,7 +40,7 @@ namespace UI {
                     }
                     break;
                 case 1:
-                    // the next entry of the setting's sequence (below)
+                    // the next entry of the sequence (below)
                     ++DAT_GameCore.scribeAnimationFrame2;
                     break;
                 case 2: {
@@ -60,8 +60,8 @@ namespace UI {
                 }
                 }
             }
-            // no setting: the frame that shows the popularity. Settings 1 to 3 in phase 1: the frame from the setting's
-            // sequence, which a 0 ends.
+            // no sequence: the frame that shows the popularity. Sequences 1 to 3 in phase 1: the frame from the
+            // sequence's table, which a 0 ends.
             switch (DAT_GameCore.scribeAnimationSequence) {
             case 0:
                 DAT_GameCore.scribeAnimationFrame

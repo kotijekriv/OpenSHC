@@ -22,7 +22,7 @@ namespace UI {
                 BOOLEnum_00b98404 = TRUE;
                 return;
             }
-            // a click (press, then release) skips to the next logo, and after the second one to the video
+            // a click (press, then release) skips to the next step: the second logo, the online-play notice, the video
             if (!DAT_MouseState.draggingStopped || !BOOLEnum_00b98404) {
                 return;
             }

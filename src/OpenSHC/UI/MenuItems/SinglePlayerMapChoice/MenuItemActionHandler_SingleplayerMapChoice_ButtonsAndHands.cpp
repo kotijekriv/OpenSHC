@@ -113,7 +113,7 @@ namespace UI {
                 }
                 return;
             case 74:
-                // advanced siege, for the defender
+                // advanced siege, for the attacker
                 if (DAT_GameCore.mapU4Int1_2 == 0 && DAT_MapMissionType == 2
                     && DAT_GameSynchronyState.currentPlayerSlotID == 2) {
                     DAT_SH1_SiegeAdvancedMode ^= 1;

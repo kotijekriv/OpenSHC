@@ -213,8 +213,8 @@ namespace UI {
                     }
                 }
                 break;
-            // 105: the host's Send Map button, drawn only while the selected map's entry is zero and no map file is
-            // being received
+            // 105: the host's Send Map button, drawn only while a player's copy of the selected map is missing or
+            // different and no map file is being sent
             case 105:
                 if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     break;
