@@ -378,7 +378,7 @@ namespace UI {
                         }
                     }
                     if (eventIndex >= 0) {
-                        // the bar's top, as above (ahead of the month sums, as the original schedules it)
+                        // the bar's top, as above; the original subtracts it ahead of total's start (0x4D7EF4)
                         y -= 9;
                         int const start
                             = DAT_MapPropertiesState.SEC_StartingMonth + DAT_MapPropertiesState.SEC_StartingYear * 12;
