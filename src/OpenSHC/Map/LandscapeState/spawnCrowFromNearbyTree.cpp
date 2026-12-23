@@ -32,7 +32,7 @@ namespace Map {
             int const y = DAT_UnitsState.units[unitID].y;
             int const tile
                 = DAT_TileMapState.directionTranslationMatrix[y][direction] + DAT_UnitsState.units[unitID].tile;
-            // The original reads the tile's organism twice: once for the empty test, once for the tree id
+            // Read twice here; the original loads it once, tests it as a short and widens it to int for the tree id.
             if (DAT_TileMapState.OrganismLayer[tile] == 0) {
                 continue;
             }
