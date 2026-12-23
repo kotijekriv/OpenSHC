@@ -49,7 +49,7 @@ namespace Text {
             char _wordReceiver[64];
             int _wordStartIndex;
             // from here on the variable holds the length of the current word: the original keeps both values
-            // in one stack slot, and with a variable of its own the word length moves six other locals
+            // in one stack slot
             _textWidthOrWordLength = this->getWordStartingFromPos(
                 text, _nextWordCutStartIndex, _wordReceiver, sizeof(_wordReceiver) - 1, &_wordStartIndex);
             if (!_textWidthOrWordLength) {
