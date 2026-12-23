@@ -138,8 +138,6 @@ SHC_3BB0A8C1_0x0045B4A0 | 91.0% | 97.2% | 85.9% | MIX - 146/144 instructions, 4 
 
 SHC_3BB0A8C1_0x004E7810 | 90.6% | 99.3% | 83.5% | MIX - 762/760 instructions, 2 of mismatched kind, a run is duplicated on one side only; declaration-order search gained raw 90.6 -> 90.7 but normalized 83.5 -> 83.4, not kept; status note: the health-bar arms share one more push before the call than the original (it pushes barX in each arm); unit owner is loaded above the lord test in the original; rest is register naming
 
-SHC_3BB0A8C1_0x00477EE0 | 91.2% | 97.2% | 90.6% | MIX - 316/332 instructions, 16 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 3 run(s): no gain; status note: heavy stack reorder mismatch, logic should be sound; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
-
 SHC_3BB0A8C1_0x0052B860 | 91.2% | 97.8% | 89.3% | MIX - 93/89 instructions, 4 of mismatched kind, a run is duplicated on one side only; status note: Reimplemented; the original keeps two identical markTribeAsAnimalTribe arms (tribe types 17 and 18) that MSVC merges here whether both go through MACRO_CALL_MEMBER or both are direct calls; only one direct plus one resolver call keeps them apart (quick_diff 1.0), which bypasses the resolver, so it is not used
 
 SHC_3BB0A8C1_0x004DE300 | 91.4% | 99.7% | 49.9% | MIX - 1129/1131 instructions, 2 of mismatched kind; status note: warchest and extreme loops: the original hoists the Pos[i][1] load above the -1200 test into both arms (edx); ours loads it in each arm; register allocation
