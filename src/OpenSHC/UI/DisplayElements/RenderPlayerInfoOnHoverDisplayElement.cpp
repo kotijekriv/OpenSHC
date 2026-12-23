@@ -47,8 +47,6 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004B0390
     void DisplayElements::RenderPlayerInfoOnHoverDisplayElement(int posX, int posY, DWORD elementState)
     {
-        int aiIndex = 0;
-        uint blendStrength = 0;
         if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
             if (DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_BUILD_MENU)
                 return;
@@ -65,6 +63,7 @@ namespace UI {
                 posY -= 20;
             }
         }
+        uint blendStrength = 0;
         if ((DAT_ViewportRenderState.viewportState.mouseRayBuildingID == 0)
             || (DAT_ViewportRenderState.viewportState.isMouseInViewport == 0)) {
             if (DAT_ViewportRenderState.viewportState.cursorWallTile != 0
@@ -124,10 +123,13 @@ namespace UI {
             int halfWidth = textWidth / 2;
             DAT_TextManagerObject.renderInGameTextWithShadow(DAT_GameSynchronyState.DAT_PlayerNames[DAT_00df5530],
                 posX + 40, posY, OpenSHC::Text::TTA_CENTER, Rendering::Colors::COL_C2F0EB, 0, 16, FALSE, 0);
-            if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_00df5530] == -1) {
-                aiIndex = DAT_GameSynchronyState.currentAIArray[DAT_00df5530];
-            }
+            // from here on the variable holds the player: it keeps MSVC from moving the division behind the call
+            textWidth = DAT_00df5530;
             posX += -48 - halfWidth;
+            int aiIndex = 0;
+            if (DAT_GameSynchronyState.currentPlayerFullIDArray[textWidth] == -1) {
+                aiIndex = DAT_GameSynchronyState.currentAIArray[textWidth];
+            }
             int iconY = posY - 38;
             DAT_TextureRenderCoreObject.renderGM(
                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, DAT_00df5530 + 546, posX, iconY);
@@ -154,11 +156,13 @@ namespace UI {
             DAT_TextManagerObject.renderInGameTextWithShadow(DAT_GameSynchronyState.DAT_PlayerNames[DAT_00df5530],
                 posX + 40, posY, OpenSHC::Text::TTA_CENTER, Rendering::Colors::COL_C2F0EB, 0, 16, FALSE,
                 (int)(blendStrength));
-            aiIndex = 0;
-            if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_00df5530] == -1) {
-                aiIndex = DAT_GameSynchronyState.currentAIArray[DAT_00df5530];
-            }
+            // the player, as above
+            textWidth = DAT_00df5530;
             posX += -48 - halfWidth;
+            int aiIndex = 0;
+            if (DAT_GameSynchronyState.currentPlayerFullIDArray[textWidth] == -1) {
+                aiIndex = DAT_GameSynchronyState.currentAIArray[textWidth];
+            }
             int iconY = posY - 38;
             DAT_TextureRenderCoreObject.renderGMWithBlending(
                 OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, DAT_00df5530 + 546, posX, iconY, (int)(blendStrength));
