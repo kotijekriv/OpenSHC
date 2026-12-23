@@ -529,7 +529,7 @@ namespace Map {
                     result = 0;
                 }
             }
-        // every early finish jumps to the shared tail from inside nested branches
+        // flags, braziers and entities still above the ground join here; the early returns above do not link the entity
         linkEntity:
             if (entityID != 0) {
                 if (entityID < 25) {
