@@ -115,7 +115,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
         } else if (state == OpenSHC::Map::Units::States::USLO_RETURNING_TO_KEEP) {
-            // walking to the campfire
+            // walking back to the keep
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
@@ -150,7 +150,7 @@ namespace Map {
                 = OpenSHC::Map::Units::States::USLO_RESTING_AT_KEEP;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
         } else if (state == OpenSHC::Map::Units::States::USLO_RESTING_AT_KEEP) {
-            // at the campfire: decide what to do next
+            // at the keep: decide what to do next
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker += 1;
@@ -305,7 +305,7 @@ namespace Map {
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 return;
             }
-            // enemies are around: go back to the campfire
+            // the unit to talk to is gone or there is danger: go back to the keep
             DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].stepProgress < 8) {
                 return;
@@ -315,7 +315,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
         } else if (state == OpenSHC::Map::Units::States::USLO_TAKING_A_WALK) {
-            // walking the walls
+            // taking a random walk
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
@@ -351,7 +351,7 @@ namespace Map {
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 return;
             }
-            // enemies are around: go back to the campfire
+            // there is danger: go back to the keep
             DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].stepProgress < 8) {
                 return;
@@ -797,7 +797,8 @@ namespace Map {
             } else {
                 int attacker = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[attacker] == -1) {
-                    // AI players give up on walls that are too dangerous
+                    // AI units look for another target if this one is much farther from the inside of the enemy castle
+                    // than the nearest wall they want to attack
                     if (isWall != 0) {
                         if (DAT_TileMapState.SEC_PathfindingCostTileMap1105
                                     [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
@@ -861,7 +862,8 @@ namespace Map {
                 DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[victim]
                     = DAT_GameState.mapAndTime.month + DAT_GameState.mapAndTime.year * 12;
                 if (owner != 0 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].skipLossStatistic == 0) {
-                    // the killer takes a part of the gold and goods of the victim
+                    // the killer is given a quarter of what the victim has in gold (within limits) and goods;
+                    // the victim loses nothing here
                     int gold = DAT_GameState.playerDataArray[victim].currentResources[OpenSHC::Game::Resources::RT_GOLD]
                         * OpenSHC::Map::Units::LDLT_PERCENTAGE / 100;
                     if (gold < OpenSHC::Map::Units::LDLT_MIN_GOLD) {
