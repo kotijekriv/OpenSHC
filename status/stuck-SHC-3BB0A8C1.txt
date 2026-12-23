@@ -68,8 +68,6 @@ SHC_3BB0A8C1_0x0041FC90 | 77.0% | 94.4% | 73.5% | MIX, RET - 259/256 instruction
 
 SHC_3BB0A8C1_0x00420120 | 77.0% | 94.4% | 73.5% | MIX, RET - 259/256 instructions, 7 of mismatched kind, registers diverge after the first structural difference; tried (quick): height read before x, no ALG_ResultX local, short height local, loop index outside the for, x/y inline - identical code or worse; the original keeps 0 in ebx and both crew-loop counters in memory, unitID in ebp; status note: Register allocation differs
 
-SHC_3BB0A8C1_0x0056C560 | 77.1% | 91.0% | 74.5% | ALLOCATION - 344/344 instructions, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 2 run(s): no gain; status note: register allocation differs: the original keeps owner in edx and building in ebx at the top and never enregisters currentGameMode (ours holds it in edx); 0 and 1 held in ebp/edi in the wall-attack arm; the two hurt-SFX calls share one tail
-
 SHC_3BB0A8C1_0x0054A7B0 | 78.2% | 96.1% | 66.1% | improved this pass: _microY declared before _microX 78.1 -> 78.2; MIX - 501/504 instructions, 11 of mismatched kind, a run is duplicated on one side only; status note: Asm differs: separate Y-distance local in the stance block; the rest is register allocation after the enemy loop
 
 SHC_3BB0A8C1_0x004205B0 | 78.8% | 94.4% | 75.6% | MIX, RET - 259/256 instructions, 7 of mismatched kind, registers diverge after the first structural difference; same crew-loop shape as UpdateBatteringRamBuilding; status note: Register allocation differs
