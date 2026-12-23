@@ -176,7 +176,7 @@ namespace UI {
                     DAT_MinimapViewState.renderMinimapEditor(left, top, 150, 150);
                     width = 150;
                     break;
-                default: // 400 (no map size yet) and any other size
+                default: // 400 (also shown while there is no map size) and any other size
                     left -= 100;
                     top -= 100;
                     DAT_MinimapViewState.renderMinimapEditor(left, top, 200, 200);

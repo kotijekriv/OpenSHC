@@ -26,7 +26,7 @@ namespace UI {
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat2_tgx_005a2010);
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             DWORD const now = timeGetTime();
-            // the four buttons start their animation 1600 ms apart
+            // animation starts 1600 ms apart for four button pictures this menu does not show (its own do not move)
             for (int i = 0; i < 4; ++i) {
                 DAT_UIButtonDefinedData.ButtonGmDataArray[355 + i].animationStartTime_0x18 = now - (3 - i) * 1600;
             }

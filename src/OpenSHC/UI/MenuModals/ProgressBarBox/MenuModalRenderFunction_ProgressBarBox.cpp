@@ -41,8 +41,8 @@ namespace UI {
                     width / 2 + x, top + 25, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18,
                     FALSE, 0);
             }
-            // the bar's box: filled in a game that is neither solitary nor a single player skirmish while saveRelated
-            // is set, dimmed otherwise. RenderLoadAndSaveBar draws the progress at the place kept here.
+            // the bar's box: filled in a multiplayer game while isSaveInProgress is set, dimmed otherwise.
+            // RenderLoadAndSaveBar draws the progress at the place kept here.
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                 && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
                 && DAT_GameSynchronyState.isSaveInProgress != 0) {

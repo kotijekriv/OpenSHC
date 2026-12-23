@@ -52,7 +52,7 @@ namespace UI {
             DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
             return;
         }
-        // a newly shown unit (not the one shown last) speaks its comment (below)
+        // the first frame after the menu opens: the unit speaks its comment (below), also if it was the last one shown
         BOOLEnum newUnit = FALSE;
         // the result is not used: the original makes the call all the same
         DAT_UnitsState.getPeasantGmID(unitID);

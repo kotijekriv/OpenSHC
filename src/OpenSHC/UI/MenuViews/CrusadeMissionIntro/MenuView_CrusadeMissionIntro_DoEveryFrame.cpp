@@ -51,7 +51,8 @@ namespace UI {
             int const extremeProgress = DAT_GameCore.extremeTrailProgress;
             int const warchestProgress = DAT_GameCore.warchestTrailProgress;
             int const firstEditionProgress = DAT_GameCore.skirmishTrailProgress;
-            // a finished trail shows only its message: three copies, positions in locals (one copy or inline merges)
+            // a progress past the trail's last mission shows only the message (a won trail stays on its last mission):
+            // three copies, positions in locals (one copy or inline merges)
             if (trailType == OpenSHC::Game::TT_EXTREME) {
                 if (extremeProgress >= 20) {
                     int const messageY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 50;
@@ -181,7 +182,7 @@ namespace UI {
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 500,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 180);
             }
-            // the opponents' box
+            // the players' box
             DAT_PencilRenderCore.drawBorderedBoxWithBlendedBackground(DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16,
                 DAT_WindowAndDirectDraw.mainMenuBorderHeight + 238, 768, 288);
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
@@ -320,7 +321,7 @@ namespace UI {
                         0);
                 }
             }
-            // the opponents: players 1 to 8 who take part, sorted by team
+            // the players 1 to 8 who take part, the human too, sorted by team
             for (int k = 0; k < countof(entries); ++k) {
                 entries[k].id = 0;
             }

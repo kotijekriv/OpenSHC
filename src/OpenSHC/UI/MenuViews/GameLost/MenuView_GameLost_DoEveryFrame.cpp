@@ -51,7 +51,7 @@ namespace UI {
                 } else {
                     OpenSHC::UI::MenuViews::Campaign::RenderGreatestLordScreen();
                 }
-                // in a campaign mission, leave 5 seconds after the first frame that gets here
+                // in a campaign mission, leave 5 seconds after the defeat video has reached its last frame
                 BOOLEnum timedOut = FALSE;
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
                     && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER
@@ -79,7 +79,7 @@ namespace UI {
                 // one shared store at the end, as MSVC copies it into each arm (per arm: quick_diff 0.9221 -> 0.6937)
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
                     if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                        // SKMasters slots: 0 custom skirmish, 1-50 skirmish trail, 51-80 warchest, 81-100 extreme
+                        // SKMasters missions: 0 custom skirmish, 1-50 skirmish trail, 51-80 warchest, 81-100 extreme
                         // SelectCrusade_Main: 1 skirmish trail, 2 custom skirmish, 3 warchest, 4 extreme
                         if (!DAT_GameCore.isSkirmishTrail) {
                             if (!DAT_GameCore.skipStoreSKMasters) {

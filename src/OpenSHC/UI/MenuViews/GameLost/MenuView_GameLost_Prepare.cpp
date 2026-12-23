@@ -72,7 +72,8 @@ namespace UI {
             DAT_MenuHandlerState.x = menuX;
             DAT_PencilRenderCore.drawColorBox(
                 0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
-            // the defeat video unless at the skirmish end screen: Arabian for missions 6 to 10 or an Arabian lord
+            // the defeat video, except for a game opened from the rankings: Arabian for missions 6 to 10 or an Arabian
+            // lord
             // four calls (one call after picking the file: quick_diff 0.9909 -> 0.7282)
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {

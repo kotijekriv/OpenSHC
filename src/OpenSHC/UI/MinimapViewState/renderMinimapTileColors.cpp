@@ -51,7 +51,7 @@ namespace UI {
         // (int) for a signed division (divided unsigned, the match is lost).
         int const endStripRow = (int)(stripStart + stripLength) * Map::MC_MAP_XY_LIMIT / 100;
         if (flags & 4) {
-            // zoomed out: half the size
+            // half the size (MDF_HALF_SIZE)
             scale = 2;
         }
         int const columns = Map::MC_MAP_XY_LIMIT / widthFactor * scale;
@@ -124,7 +124,7 @@ namespace UI {
                 } else if (logic & L_SEA) {
                     color = DAT_MiniMapDefinedData.SeaMinimapColors[isRGB565 + (random & 7) * 2];
                 } else if (logic & L_FORD) {
-                    // & 7 on an 8-entry table, as in the original (its entries run on into field_0x64).
+                    // eight colours, as for the sea: the header's table has the first four, field_0x64 the others
                     color = DAT_MiniMapDefinedData.FordMinimapColors[isRGB565 + (random & 7) * 2];
                 } else if (logic & L_RIVER) {
                     color = DAT_MiniMapDefinedData.RiverMinimapColors[isRGB565 + (random & 3) * 2];

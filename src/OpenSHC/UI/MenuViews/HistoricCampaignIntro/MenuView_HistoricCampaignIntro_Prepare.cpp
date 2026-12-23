@@ -44,7 +44,7 @@ namespace UI {
                 DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(s_c4pic_tgx_005ab0c8);
                 break;
             }
-            // the campaign's title and opening text, the first two of its six in TEXT_CAMPAIGN_INFO
+            // the campaign's title and opening text, the second and third of its six in TEXT_CAMPAIGN_INFO
             DAT_NumberOfStoredMenuStrings = 0;
             OpenSHC::UI::MenuItems::Campaign::StoreStringInMenuStringArray(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(

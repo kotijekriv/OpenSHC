@@ -32,7 +32,8 @@ namespace UI {
     // A row of the minimap buffers (200 pixels) in bytes, for the assembly (it cannot name a qualified constant).
     enum { BUFFER_ROW_BYTES = Map::MC_MAP_XY_LIMIT / 2 * sizeof(ushort) };
 
-    // Draws a strip of the screen tile rows into the second minimap buffer: what stands on each tile, in its light.
+    // Draws a strip of the screen tile rows into the picture drawMinimap shows (pixelBuffer): what stands on each tile,
+    // in its light, over the terrain picture.
     // FUNCTION: STRONGHOLDCRUSADER 0x004B5330
     void MinimapViewState::renderMinimapTileStripWithLuminescence(
         uint flags, int widthFactor, int heightFactor, uint stripStart, int stripLength)
@@ -50,7 +51,7 @@ namespace UI {
         int const firstStripRow = (int)(stripStart * Map::MC_MAP_XY_LIMIT) / 100;
         int const endStripRow = (int)((stripStart + stripLength) * Map::MC_MAP_XY_LIMIT) / 100;
         if (flags & 4) {
-            // zoomed out: half the size
+            // half the size (MDF_HALF_SIZE)
             scale = 2;
         }
         int const columns = Map::MC_MAP_XY_LIMIT / widthFactor * scale;
@@ -135,7 +136,7 @@ namespace UI {
                     entryBits = DAT_MiniMapDefinedData.MinimapColorByLogicBit[entry].integer;
                     if (!(entryBits & logic)) {
                         // A do-while (a while loop swaps the operands of one of the two tests; a for loop with a
-                        // break at its end adds two instructions).
+                        // break at its end lays the blocks out differently).
                         do {
                             if (!entryBits) {
                                 hasEntry = false;
@@ -194,7 +195,8 @@ namespace UI {
                         color = (ushort)(blue & CCM_RGB_BLUE | green | red);
                     }
                 }
-                // A tile without a colour takes the terrain picture's pixel, once, at the first pixel it draws.
+                // A tile without a colour takes the terrain picture's pixel under the first pixel it draws (read again
+                // while that is black).
                 // The pixel stores are handwritten assembly in the original, transcribed from the binary.
                 if (scale == 1) {
                     // A copy for the assembly (x named there is stored at the top of the tile loop).

@@ -11,7 +11,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004B61F0
     int MinimapViewState::generateMinimapImage()
     {
-        // packs the minimap into a palette of up to 256 RGB555 colours and one palette index per tile
+        // packs the minimap into a palette of up to 256 RGB555 colours and one palette index per pixel
         int const tileCount = countof(this->loadedMiniMap) * countof(this->loadedMiniMap[0]);
         ushort palette[256];
         int colorCount = 0;

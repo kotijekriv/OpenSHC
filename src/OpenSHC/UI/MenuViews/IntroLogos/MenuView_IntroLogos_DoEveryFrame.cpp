@@ -62,7 +62,7 @@ namespace UI {
                     DAT_IntroTimestamp = timeGetTime();
                 }
             } else if (DAT_IntroTransitionStep == 2) {
-                // fade out, then the next logo or the intro video
+                // fade out, then the second logo, the notice or the intro video
                 DAT_IntroBlendStrength = 32 - (int)(currentTime - DAT_IntroTimestamp) / 20;
                 if (DAT_IntroBlendStrength <= 0) {
                     if (DAT_IntroStep == 0) {

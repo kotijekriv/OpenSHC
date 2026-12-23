@@ -13,7 +13,7 @@ namespace UI {
         this->sliderMinimum = minimum;
         this->sliderMaximum = maximum;
         if (200 < range) {
-            // ranges wider than 200 are compressed: the lowest fifth of the values takes 4 slider steps each
+            // ranges wider than 200 are stretched: a value in the lowest fifth takes 4 slider steps, any other 1
             int const offset = value - minimum;
             // stored first and overwritten below, as the original does
             this->sliderValue = offset;

@@ -90,7 +90,7 @@ namespace UI {
                 - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[204].originX - 11;
             int const top = DAT_WindowAndDirectDraw.mainMenuBorderHeight
                 - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[204].originY + 18;
-            // mission icons move 4 frames on from mission 19 and again from mission 35
+            // first edition only: icons move 4 frames on from mission 19 and again from 35, unless that one was skipped
             int iconShift = 0;
             if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_FIRST_EDITION) {
                 for (int i = 0; i < DAT_GameCore.furthestSkirmishTrailMission; i++) {
@@ -98,7 +98,7 @@ namespace UI {
                         break;
                     }
                     if (i == DAT_GameCore.skirmishTrailProgress) {
-                        // the label of mission 35 does not fit at 800x600
+                        // the lord at mission 35 does not fit at 800x600: he stands 30 pixels further left
                         if (i == 34
                             && DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                             DAT_TextureRenderCoreObject.renderGMWithBlending(
@@ -123,7 +123,7 @@ namespace UI {
                             DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][1] + top, 16);
                     }
                     if (i == DAT_GameCore.skirmishTrailProgress) {
-                        // the label of mission 35 does not fit at 800x600
+                        // the lord at mission 35 does not fit at 800x600: he stands 30 pixels further left
                         if (i == 34
                             && DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                             DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)204, lordFrame + 57,
@@ -179,7 +179,7 @@ namespace UI {
                     DAT_MissionDefinedData.SkirmishTrailMissionPositions[next][0] + mapX,
                     DAT_MissionDefinedData.SkirmishTrailMissionPositions[next][1] + mapY);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                // "<number>. <trail name>"
+                // "<number>. <mission name>"
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameCore.skirmishTrailProgress + 1,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
@@ -302,7 +302,7 @@ namespace UI {
                     DAT_MissionDefinedData.WarchestTrailMissionPositions[next][0] + mapX,
                     DAT_MissionDefinedData.WarchestTrailMissionPositions[next][1] + mapY);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                // "<number>. <trail name>"
+                // "<number>. <mission name>"
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameCore.warchestTrailProgress + 51,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
@@ -425,7 +425,7 @@ namespace UI {
                     DAT_MissionDefinedData.ExtremeTrailMissionPositions[next][0] + mapX,
                     DAT_MissionDefinedData.ExtremeTrailMissionPositions[next][1] + mapY);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                // "<number>. <trail name>"
+                // "<number>. <mission name>"
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameCore.extremeTrailProgress + 1,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);

@@ -121,7 +121,7 @@ namespace UI {
                 }
             }
 
-            // sending the map to the other players: when every file is closed and nobody still asks, reparse
+            // sending the map to the other players: when every file is closed and nobody still owes an answer, reparse
             if (DAT_GameSynchronyState.DAT_MapFileReceivingState == 1) {
                 BOOLEnum finished = TRUE;
                 for (int player = 1; player < countof(DAT_GameSynchronyState.mapSendingFileHandles); ++player) {
@@ -154,7 +154,7 @@ namespace UI {
                 }
             }
 
-            // the faces go out one part at a time, more slowly with more than four players
+            // this player's face goes out one row at a time, more slowly with more than four human players
             int interval = 250;
             if (DAT_GameSynchronyState.countActiveHumanPlayers() > 4) {
                 interval = 375;
@@ -197,7 +197,7 @@ namespace UI {
                         DAT_MapNameCache[0] = '\0';
                     }
 
-                    // every map a skirmish can use goes into the list, and to the other players when hosting
+                    // every map a skirmish can use goes into the list; a host sends its name and checksum to the others
                     int mapCount = 0;
                     for (int mapID = 0; mapID < DAT_ResourceManager.mapFileCounter; ++mapID) {
                         char fileName[1008];

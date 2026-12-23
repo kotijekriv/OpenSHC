@@ -38,7 +38,7 @@ namespace UI {
                 // "frontend_builder2.tgx"
                 DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_builder2_tgx_005a206c);
                 if (DAT_GameCore.U2_mapType_singleOrMulti != 0) {
-                    // count the players with a first building and clear every player's start goods and the map's
+                    // count the players with a keep and clear every player's start goods and the map's
                     DAT_GameCore.mapU2PlayersCount = 0;
                     for (int player = 1; player < countof(DAT_GameState.playerDataArray); ++player) {
                         if (DAT_GameState.playerDataArray[player].buildingEntryInfos[0].id != 0) {

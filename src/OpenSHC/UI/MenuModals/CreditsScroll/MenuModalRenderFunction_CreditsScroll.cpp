@@ -45,7 +45,7 @@ namespace UI {
                 DAT_PencilRenderCore.drawBlendedBlackBox(x + 17, rowY, x + 17, rowY + 3, (row - 30) * 18 / 20 + 32);
                 DAT_PencilRenderCore.drawBlendedBlackBox(x + 18, rowY, x + 18, rowY + 3, (row - 30) * 19 / 20 + 32);
                 DAT_PencilRenderCore.drawBlendedBlackBox(x + 19, rowY, x + 19, rowY + 3, (row - 30) * 20 / 20 + 32);
-                // the rest of the row, one step darker per row
+                // the rest of the row, one step lighter per row
                 DAT_PencilRenderCore.drawBlendedBlackBox(x + 20, rowY, x + width - 1, rowY + 3, row + 2);
             }
             // the bottom edge, the same from the bottom up

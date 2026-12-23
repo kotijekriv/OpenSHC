@@ -17,8 +17,8 @@
 
 namespace OpenSHC {
 
-// Like BlitMapImageWithVerticalClip, but the second image (DAT_RenderMap_SecondBlitImageIndex) starts
-// 160 - DAT_RenderMap_YOffset rows in.
+// Like BlitMapImageWithVerticalClip, but read 160 - DAT_RenderMap_YOffset rows further down. The first image is read so
+// only when it is long enough for all visible rows, the second (DAT_RenderMap_SecondBlitImageIndex) always.
 // The copy loops are handwritten assembly in the original, transcribed here from the binary.
 // DAT_RenderMap_WhatToDraw selects the loop: MapImageColumnPart (whole row, right half, left half, middle column).
 

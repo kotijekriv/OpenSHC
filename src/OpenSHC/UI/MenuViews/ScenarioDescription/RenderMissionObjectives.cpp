@@ -317,7 +317,7 @@ namespace UI {
                     && DAT_MapPropertiesState.SEC_Section1081) {
                     int const total = DAT_MapPropertiesState.SEC_Section1090;
                     int done = DAT_MapPropertiesState.SEC_Section1090 - DAT_MapPropertiesState.SEC_Section1080;
-                    // the bar's top: the text sits 9 below it
+                    // 9 up, as text and bar are drawn 8 to 10 below y: the next row comes that much closer
                     y -= 9;
                     int const labelX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30;
                     // "Time Until Victory"
@@ -348,8 +348,8 @@ namespace UI {
                     y += 30;
                 }
 
-                // time until the next one-off invasion (15 "Time Until Last Battle") or the deadline of the mission
-                // (17 "Time Until Defeat"), as a progress bar
+                // time until the last one-off invasion before the mission's deadline (15 "Time Until Last Battle") or,
+                // without one, until that deadline (17 "Time Until Defeat"), as a progress bar
                 int timerText = 15;
                 if (INT_ARRAY_00ed2630[OpenSHC::Game::ScenarioEvents::Enums::SECI_NO_ENEMY_AND_INVASIONS_LEFT] != 0
                     || INT_ARRAY_00ed2630[OpenSHC::Game::ScenarioEvents::Enums::SECI_NO_ENEMY_ON_MAP] != 0
@@ -422,7 +422,7 @@ namespace UI {
             if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CUSTOM_MAP) {
                 return y;
             }
-            // builder mode: the map name and its description, scrolled by pages
+            // a custom map: its name and its description, scrolled by pages
             int const offset = y - DAT_WindowAndDirectDraw.mainMenuBorderHeight - 30;
             // the map name is read before the call (inline, the call comes after the pushes and loses the match)
             char* const mapName

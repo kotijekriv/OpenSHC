@@ -18,7 +18,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004D8BB0
         void CrusadeMissionIntro::MenuItemRenderFunction_CrusadeMissionIntro_Main(int button)
         {
-            // the trail is finished once its progress reaches its length: 20, 30 and 50 missions
+            // Start Game is off if the progress is past the trail's last mission (a won trail stays on its last one)
             BOOLEnum trailComplete = FALSE;
             DAT_ButtonUnknownZero = FALSE;
             if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {

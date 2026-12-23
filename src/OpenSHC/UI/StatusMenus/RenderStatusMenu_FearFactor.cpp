@@ -24,7 +24,7 @@ namespace UI {
     {
         int const top = DAT_MenuHandlerState.y + 447;
         int const x = DAT_MenuHandlerState.x;
-        // longer translations get 20 more pixels for the descriptions
+        // in languages other than English the texts on the right start 20 pixels further left
         int languageOffset = 0;
         if (DAT_TextManagerObject.gameLanguage != OpenSHC::Text::GL_ENGLISH
             && DAT_TextManagerObject.gameLanguage != OpenSHC::Text::GL_AMERICAN) {

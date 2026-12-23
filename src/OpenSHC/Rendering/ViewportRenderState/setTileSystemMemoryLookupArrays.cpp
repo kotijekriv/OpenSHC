@@ -7,7 +7,7 @@ namespace Rendering {
 
     using namespace OpenSHC::Map;
 
-    // half the map width, the widest rows of the diamond
+    // half the map width, and the number of rows from the diamond's top to its middle
     enum { HALF_MAP = MC_MAP_XY_LIMIT / 2 };
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004E2050

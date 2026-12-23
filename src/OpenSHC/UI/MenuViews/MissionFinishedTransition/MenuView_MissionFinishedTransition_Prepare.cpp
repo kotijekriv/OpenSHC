@@ -87,7 +87,8 @@ namespace UI {
             DAT_MenuHandlerState.x = menuX;
             DAT_PencilRenderCore.drawColorBox(
                 0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
-            // the victory video unless at the skirmish end screen: Arabian for missions 7 to 11 or an Arabian lord
+            // the victory video, except for a game opened from the rankings: Arabian after missions 6 to 10 (the number
+            // is already the next mission's) or with an Arabian lord
             // four calls (one call after picking the file: quick_diff 0.9845 -> 0.8421)
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
@@ -111,13 +112,13 @@ namespace UI {
                         DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 2);
                 }
             }
-            // a skirmish's end shows its stored end-screen picture
+            // a game opened from the rankings shows its win or lose picture
             if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 DAT_TextureRenderCoreObject.loadGfxFile(CHAR_ARRAY_00eb9ac8);
             }
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
-                // the victory speech in a skirmish game or while any player is alive
+                // the victory speech in a skirmish game or if any player has won
                 int alivePlayers = 0;
                 for (int player = 1; player < countof(DAT_GameState.mapAndTime.playerIsAlive); ++player) {
                     if (DAT_GameState.mapAndTime.playerIsAlive[player]) {

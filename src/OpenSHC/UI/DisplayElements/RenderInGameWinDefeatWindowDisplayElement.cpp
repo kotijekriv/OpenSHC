@@ -37,7 +37,7 @@ namespace UI {
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_GAME_LOST, 0);
             }
         }
-        // the window is as high as the list of the players still alive, in whole steps of 30
+        // the window is as high as the list of the winners, in whole steps of 30
         int players = 0;
         for (int player = 1; player < countof(DAT_GameState.mapAndTime.playerIsAlive); ++player) {
             if (DAT_GameState.mapAndTime.playerIsAlive[player] != 0) {
@@ -61,7 +61,7 @@ namespace UI {
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 17), posX,
                 posY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 15, FALSE, 0);
         }
-        // each player still alive: the name in the player's colour and "Wins" behind it
+        // each winner: the name in the player's colour and "Wins" behind it
         posY += 57;
         for (int player = 1; player < countof(DAT_GameState.mapAndTime.playerIsAlive); ++player) {
             if (DAT_GameState.mapAndTime.playerIsAlive[player] != 0) {

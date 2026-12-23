@@ -53,9 +53,8 @@ namespace UI {
                 return;
             }
             DAT_WindowAndDirectDraw.pendingMenuRedraw = FALSE;
-            // the edge pictures left and right of the menu, for this resolution
-            // fixme: the original loads the left edge picture for both sides (the r pictures exist, other views use
-            // them)
+            // the edge pictures left and right of the menu, for this resolution: the left one on both sides, as in the
+            // editor's build menu
             if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1024x768) {
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 // "edge1024l.tgx"

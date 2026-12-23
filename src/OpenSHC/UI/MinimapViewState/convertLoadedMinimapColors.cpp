@@ -11,7 +11,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004B6320
     void MinimapViewState::convertLoadedMinimapColors()
     {
-        // a loaded minimap is a 256-colour RGB555 palette followed by one palette index per tile
+        // a loaded minimap is a 256-colour RGB555 palette followed by one palette index per pixel
         int const tileCount = countof(this->loadedMiniMap) * countof(this->loadedMiniMap[0]);
         ushort palette[256];
         byte* const colorIndices = (byte*)OpenSHC::OS::_malloc(tileCount);

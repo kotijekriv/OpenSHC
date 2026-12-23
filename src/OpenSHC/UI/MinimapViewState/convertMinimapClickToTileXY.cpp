@@ -15,7 +15,7 @@ namespace UI {
             // Y and the offset up front (Y inline: quick_diff 1.0000 -> 0.7770; offset at first use: 0.6714)
             int const mouseY = DAT_MouseState.screenSpaceY - this->y;
             int orientationOffset = 0;
-            // The original adds 6 here and takes it off again in the index below, so both stay.
+            // The original adds 6 here and 2 in the index below: together the 8 entries in front of the four tables.
             *tileX = (((DAT_MouseState.screenSpaceX - this->x) * this->oneOrTwo) / this->widthFactor + 6
                          + this->tileOffsetX)
                 * 32;

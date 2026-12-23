@@ -35,7 +35,7 @@ namespace UI {
                 titleY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
             int const textY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 400;
             int const textX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 200;
-            // "This will create some random opponents for you. You can   still change opponent types afterwards."
+            // "This will create some random opponents for you. You can still change opponent types afterwards."
             DAT_TextManagerObject.renderMultilineText(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_NEW_TEXT, 2), textX, textY,
                 400, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);

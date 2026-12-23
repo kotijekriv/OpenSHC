@@ -1,4 +1,4 @@
-// disable deprecation warnings for strcpy, strcat and sprintf
+// disable deprecation warnings for strcpy and strcat
 #pragma warning(disable : 4996)
 
 #include "../WindowAndDirectDraw.func.hpp"

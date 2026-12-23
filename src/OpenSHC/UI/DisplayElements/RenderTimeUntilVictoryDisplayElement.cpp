@@ -34,7 +34,7 @@ namespace UI {
             int const barWidth = DAT_TextManagerObject.computeTextWidth(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_OBJECTIVES, 25), 18);
             DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-            // Centred for an 800-pixel-wide layout: shifted left by (width - 800) / 2
+            // from the left edge of the centred 800-pixel-wide layout to the screen's: (width - 800) / 2 to the left
             if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1024x768) {
                 posX -= 112;
             } else if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1280x1024) {

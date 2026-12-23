@@ -208,7 +208,7 @@ namespace UI {
             unitType = OpenSHC::Map::Units::UT_TUNNELER;
             break;
         }
-        // in a siege the units cost gold
+        // in a Siege That game the units cost gold
         if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
             // declared in both cost blocks: the unset gmID then shares gold's stack slot, as in the original
             int stone;
@@ -219,7 +219,7 @@ namespace UI {
                 canAfford = FALSE;
             }
         }
-        // while the drag goes on: only the pictures on the floating layer
+        // until the left button is released: only the pictures on the floating layer
         if (!DAT_MouseState.draggingStopped) {
             if ((DAT_TileMapState.LogicLayer[tile] & blockingLogicMask) == 0 && canAfford) {
                 if (gmID == OpenSHC::IO::Graphics::GID_BODY_SIEGE_TOWER) {
@@ -246,7 +246,8 @@ namespace UI {
                         | OpenSHC::Map::Floaters::FVF_USE_TOTAL_HEIGHT);
                 return;
             }
-            // not allowed here: the same pictures drawn blended (the high half of the variation is a blend strength)
+            // not allowed here or not enough gold: the same pictures drawn blended (the high half of the variation is a
+            // blend strength)
             if (gmID == OpenSHC::IO::Graphics::GID_BODY_SIEGE_TOWER) {
                 if (secondImageID > 0) {
                     DAT_ViewportRenderState.createFloatingLayerElement(secondGmID, secondImageID, 0, 71, tile,
@@ -271,7 +272,7 @@ namespace UI {
                     | OpenSHC::Map::Floaters::FVF_USE_TOTAL_HEIGHT | (24 << 16));
             return;
         }
-        // the drag has stopped: pay and place
+        // the left button was just released: pay and place
         if ((DAT_TileMapState.LogicLayer[tile] & blockingLogicMask) == 0 && canAfford) {
             if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                 int stone;

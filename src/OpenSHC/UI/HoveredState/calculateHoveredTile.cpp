@@ -133,7 +133,7 @@ namespace UI {
                 // any other mapper is a building placement preview, in the element's rotation
                 DAT_TileMapState.skipPlacementFailChecks = 1;
                 DAT_TileMapState.uiBuildingRotation = this->elements[i].rotationOrExtraInfo;
-                // the type goes as a word (movzx), though the header's parameter is a MappersEnum
+                // the type goes as an unsigned word, though the header's parameter is a signed one (MappersEnumShort)
                 DAT_TileMapState.setConstructionGFXLayerBasedOnPlacementChecks(this->elements[i].x, this->elements[i].y,
                     (Map::MappersEnum)(ushort)this->elements[i].type, this->elements[i].size);
                 break;
