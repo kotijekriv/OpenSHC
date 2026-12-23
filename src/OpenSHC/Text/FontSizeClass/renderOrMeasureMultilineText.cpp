@@ -10,7 +10,7 @@ namespace Text {
         char* text, int xPos, int yPos, int maxWidth, BGR24 color, int blendStrength, int modeUnk)
     {
         int _textLength = strlen(text);
-        int _textWidthOrWordLength = this->getWidthOfText(text, _textLength);
+        int textWidth = this->getWidthOfText(text, _textLength);
 
         int _runXPos = xPos;
         int _runYPos = yPos;
@@ -33,30 +33,28 @@ namespace Text {
             return 0;
         }
 
-        if (_textWidthOrWordLength <= maxWidth) {
+        if (textWidth <= maxWidth) {
             DAT_TextManagerObject.lastMultilineTextHeight += singleLineHeight;
             if (modeUnk == 0) {
                 this->renderText(text, _textLength, _runXPos, _runYPos, color, blendStrength);
-                return _textWidthOrWordLength;
+                return textWidth;
             } else if (modeUnk == 1) {
                 return yLineOffset;
             } else if (modeUnk == 2) {
-                return _textWidthOrWordLength;
+                return textWidth;
             }
         }
 
         do {
             char _wordReceiver[64];
             int _wordStartIndex;
-            // from here on the variable holds the length of the current word: the original keeps both values
-            // in one stack slot
-            _textWidthOrWordLength = this->getWordStartingFromPos(
+            int wordLength = this->getWordStartingFromPos(
                 text, _nextWordCutStartIndex, _wordReceiver, sizeof(_wordReceiver) - 1, &_wordStartIndex);
-            if (!_textWidthOrWordLength) {
+            if (!wordLength) {
                 break;
             }
-            _nextWordCutStartIndex += _wordStartIndex + _textWidthOrWordLength;
-            int _wordWidth = this->getWidthOfText(_wordReceiver, _textWidthOrWordLength);
+            _nextWordCutStartIndex += _wordStartIndex + wordLength;
+            int _wordWidth = this->getWidthOfText(_wordReceiver, wordLength);
             if (_wordWidth > maxWidth) {
                 int charWidth = this->getCharAdvanceWidth('-');
 
@@ -78,7 +76,8 @@ namespace Text {
                             break;
                         }
 
-                        // match-driven: the line break stands in both arms, MSVC merges it after placing the locals
+                        // match-driven: the same line break as at the end of the loop. With one shared copy the locals
+                        // get other registers and stack slots.
                         if (_runXPos - xPos > finalTextWidth) {
                             finalTextWidth = _runXPos - xPos;
                         }
@@ -91,45 +90,46 @@ namespace Text {
                         if (DAT_TextManagerObject.isSingleLineMode) {
                             stopRenderingUnk = TRUE;
                         }
-                    } else {
-                        int measuredWordWidth = this->getWidthOfText(_wordReceiver, length);
+                        continue;
+                    }
 
-                        if (modeUnk == 0) {
-                            this->renderText(_wordReceiver, length, _runXPos, _runYPos, color, blendStrength);
-                        }
+                    int measuredWordWidth = this->getWidthOfText(_wordReceiver, length);
 
-                        renderedChars += length;
-                        _runXPos += measuredWordWidth;
+                    if (modeUnk == 0) {
+                        this->renderText(_wordReceiver, length, _runXPos, _runYPos, color, blendStrength);
+                    }
 
-                        if (renderedChars >= _textWidthOrWordLength) {
+                    renderedChars += length;
+                    _runXPos += measuredWordWidth;
+
+                    if (renderedChars >= wordLength) {
+                        break;
+                    }
+
+                    if (modeUnk == 0) {
+                        this->renderText("-", sizeof(char), _runXPos, _runYPos, color, blendStrength);
+                    }
+
+                    for (int i = 0; i < (int)sizeof(_wordReceiver); ++i) {
+                        _wordReceiver[i] = _wordReceiver[length + i];
+                        if (_wordReceiver[i] == '\0') {
                             break;
                         }
-
-                        if (modeUnk == 0) {
-                            this->renderText("-", sizeof(char), _runXPos, _runYPos, color, blendStrength);
-                        }
-
-                        for (int i = 0; i < (int)sizeof(_wordReceiver); ++i) {
-                            _wordReceiver[i] = _wordReceiver[length + i];
-                            if (_wordReceiver[i] == '\0') {
-                                break;
-                            }
-                        }
-
-                        if (_runXPos - xPos > finalTextWidth) {
-                            finalTextWidth = _runXPos - xPos;
-                        }
-                        _runXPos = xPos;
-
-                        _runYPos += singleLineHeight;
-                        yLineOffset += singleLineHeight;
-                        writtenWords = 0;
-
-                        if (DAT_TextManagerObject.isSingleLineMode) {
-                            stopRenderingUnk = TRUE;
-                        }
                     }
-                } while (renderedChars < _textWidthOrWordLength && !stopRenderingUnk);
+
+                    if (_runXPos - xPos > finalTextWidth) {
+                        finalTextWidth = _runXPos - xPos;
+                    }
+                    _runXPos = xPos;
+
+                    _runYPos += singleLineHeight;
+                    yLineOffset += singleLineHeight;
+                    writtenWords = 0;
+
+                    if (DAT_TextManagerObject.isSingleLineMode) {
+                        stopRenderingUnk = TRUE;
+                    }
+                } while (renderedChars < wordLength && !stopRenderingUnk);
                 ++writtenWords;
                 _runXPos += whiteSpaceWidth;
                 continue;
@@ -152,7 +152,7 @@ namespace Text {
             }
 
             if (modeUnk == 0) {
-                this->renderText(_wordReceiver, _textWidthOrWordLength, _runXPos, _runYPos, color, blendStrength);
+                this->renderText(_wordReceiver, wordLength, _runXPos, _runYPos, color, blendStrength);
             }
 
             ++writtenWords;
