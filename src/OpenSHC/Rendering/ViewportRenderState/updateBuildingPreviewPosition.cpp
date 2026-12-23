@@ -180,11 +180,10 @@ namespace Rendering {
             }
         }
 
-        int subX = DAT_MapRenderDefinedData.pixelMicroX[quadrantY][quadrantX];
-        this->viewportState.mouseMicroX = subX;
-        int subY = DAT_MapRenderDefinedData.pixelMicroY[quadrantY][quadrantX];
-        this->viewportState.mouseMicroY = subY;
-        subX *= 2;
+        this->viewportState.mouseMicroX = DAT_MapRenderDefinedData.pixelMicroX[quadrantY][quadrantX];
+        this->viewportState.mouseMicroY = DAT_MapRenderDefinedData.pixelMicroY[quadrantY][quadrantX];
+        int const subX = this->viewportState.mouseMicroX * 2;
+        int const subY = this->viewportState.mouseMicroY;
         this->viewportState.mouseMicroOffsetX = DAT_UnitPropertiesDefinedData.microPositionOffsets[subY * 8][subX];
         this->viewportState.mouseMicroOffsetY = DAT_UnitPropertiesDefinedData.microPositionOffsets[subY * 8][subX + 1];
         this->setupMouseTileXYFromFlatTile();
@@ -219,7 +218,8 @@ namespace Rendering {
 
         for (int probeOffset = -8; probeOffset < 255; probeOffset++) {
             int const probeScreenY = mouseYScreenSpace + probeOffset;
-            int const probeDoubledY = probeScreenY * 2 + 24;
+            // the line whose tile is looked up, used below like the mouse's own line above
+            int const probeLineY = probeScreenY + 8;
             if ((DAT_TileMapState.disableElevationRendering != 0 || DAT_TileMapState.flatViewToggleValue2 != 0)
                 && probeOffset != -8) {
                 break;
@@ -228,15 +228,14 @@ namespace Rendering {
             int probeIndex;
             int probeRowY;
             if (this->viewportState.isZoomedOut == 0) {
-                int probeY = (this->viewportState.viewportY - this->windowY) + 16 + probeScreenY;
+                int probeY = (this->viewportState.viewportY - this->windowY) + probeLineY + 8;
                 int probeX = (this->viewportState.viewportX - this->windowX) + mouseXScreenSpace;
-                probeRowY = ((this->viewportState.viewportY % 16 - this->windowY) + probeScreenY) & 0xf;
+                probeRowY = ((this->viewportState.viewportY % 16 - this->windowY) + probeLineY - 8) & 0xf;
                 probeIndex = (probeX / 32) + (probeY / 16) * 401 + lookupIndex;
             } else {
+                int probeY = (this->viewportState.viewportY - this->windowY) + probeLineY * 2 + 8;
                 int probeX = ((mouseXScreenSpace * 2 + 160) - this->windowX) + this->viewportState.viewportX;
-                int const windowTop = this->windowY;
-                probeRowY = ((this->viewportState.viewportY % 16 - windowTop) + probeDoubledY) & 0xf;
-                int probeY = (this->viewportState.viewportY - windowTop) + probeDoubledY;
+                probeRowY = ((this->viewportState.viewportY % 16 - this->windowY) + probeLineY * 2 - 8) & 0xf;
                 probeIndex = (probeY / 16) * 401 + (probeX / 32) + lookupIndex;
             }
 
