@@ -1,5 +1,7 @@
 #include "../FontSizeClass.func.hpp"
 
+#include "OpenSHC/string-literals.hpp"
+
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 
 namespace OpenSHC {
@@ -107,7 +109,8 @@ namespace Text {
                     }
 
                     if (modeUnk == 0) {
-                        this->renderText("-", sizeof(char), _runXPos, _runYPos, color, blendStrength);
+                        // "-"
+                        this->renderText(s___005a2280, sizeof(char), _runXPos, _runYPos, color, blendStrength);
                     }
 
                     for (int i = 0; i < (int)sizeof(_wordReceiver); ++i) {
