@@ -53,7 +53,7 @@ namespace Rendering {
         int screenIndex = 8;
 
         // each orientation reads the grid in diagonal strips of 200 and 201 tiles in turn, from its own corner;
-        // match-driven: the original sets the tile counter n before x, except in the strips of 201
+        // match-driven: the tile counter n is set before x, except in the strips of 201
         int startX;
         int startY;
 
