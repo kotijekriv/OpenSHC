@@ -23,7 +23,7 @@ namespace Map {
             int buildingID, int param_2, int param_3, int x, int y)
         {
             // Finds an entrance tile of the building that can be reached from the tile (x, y).
-            // param_3 enlarges the area around the building by one tile, param_2 - 1 matching tiles are skipped.
+            // param_3 enlarges the building's area by that many tiles per side, param_2 - 1 matching tiles are skipped.
             // Returns 1 if an entrance was found, 2 if only an unreachable one (e.g. behind a locked gate) and 0
             // otherwise.
 
