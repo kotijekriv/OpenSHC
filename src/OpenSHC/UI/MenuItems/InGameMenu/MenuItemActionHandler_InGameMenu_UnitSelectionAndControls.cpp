@@ -571,7 +571,7 @@ namespace UI {
                                         cursorState = 2;
                                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                         // in range of a pitch ditch: the original leaves the attack checks here
-                                        goto checkLordCursor;
+                                        goto moveToTile;
                                     }
                                 }
                             }
@@ -941,7 +941,7 @@ namespace UI {
                                                 cursorState = -1;
                                                 // a break would run the moat test after the loop, which the original
                                                 // skips here
-                                                goto checkLordCursor;
+                                                goto moveToTile;
                                             }
                                             attackRange = DAT_UnitsState.selectionHasShieldOrSiegeMobileUnits();
                                             if (attackRange)
@@ -1408,7 +1408,7 @@ namespace UI {
                                         cursorState = 2;
                                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                         // in range: the original leaves the checks here, whichever branch jumped in
-                                        goto checkLordCursor;
+                                        goto moveToTile;
                                     }
                                     // out of range, entered from the unit attack checks: back to the move-to-tile block
                                     if (!attackGround)
@@ -1508,7 +1508,7 @@ namespace UI {
                                     = DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[id].y;
                                 // out of range (the sum on the left, as in the original): the no-entry cursor stays
                                 if (mouseDy * mouseDy + mouseDx * mouseDx > attackRange)
-                                    goto checkLordCursor;
+                                    goto moveToTile;
                             }
                             DAT_TileMapState.pendingUnitCommand = 0;
                             DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
@@ -1519,8 +1519,8 @@ namespace UI {
                             cursorState = 2;
                         }
                     }
-                    // every cursor check ends here; only the attack checks (and unit control 4) can leave the cursor
-                    // unset, the other modes always set it, so the block runs for those two alone
+                    // every cursor check ends here, also the jumps from inside the loops and switches above. Only the
+                    // attack checks (and unit control 4) can leave the cursor unset, so the block runs for those alone
                 moveToTile:
                     if (cursorState == -2 && !DAT_MouseState.selectionBoxMode) {
                         DAT_MouseState.setupHitBox(4, 4);
@@ -1596,8 +1596,13 @@ namespace UI {
                                         canReach = FALSE;
                                     }
                                 }
-                                if (!DAT_UnitsState.getSelectedLordIDIfOwnedByCurrentPlayer() || canReach || lordMayAct
-                                    || secondPass)
+                                if (!DAT_UnitsState.getSelectedLordIDIfOwnedByCurrentPlayer())
+                                    break;
+                                if (canReach)
+                                    break;
+                                if (lordMayAct)
+                                    break;
+                                if (secondPass)
                                     break;
                                 secondPass = TRUE;
                                 int const manorID
@@ -1684,8 +1689,6 @@ namespace UI {
                             }
                         }
                     }
-                    // every cursor check ends here; the exits from inside loops and switches above jump
-                checkLordCursor:
                     targetUnitID = DAT_UnitsState.getSelectedLordIDIfOwnedByCurrentPlayer();
                     if ((targetUnitID) && (!lordMayAct)) {
                         DAT_TileMapState.pendingUnitCommand = -1;
@@ -1693,7 +1696,10 @@ namespace UI {
                         DAT_TileMapState.flagAnimationDivisor = 16;
                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                         DAT_TileMapState.DAT_SelectionIconType = 17;
-                        cursorState = 4;
+                        clickCursor = 4;
+                        cursorState = clickCursor;
+                        // leaves like the bridge path above
+                        goto handleMouseButtons;
                     }
                     clickCursor = cursorState;
                 handleMouseButtons:
@@ -1738,13 +1744,15 @@ namespace UI {
                                     DAT_UnitsState.deselectAllUnitsOneByOne();
                                     DAT_UnitsState.queueEscapeCommand();
                                 }
-                                // a conditional, as the match needs (an if / else reads lower)
-                                DAT_TileMapState.unitSelectionMode = DAT_ModifierKeyState.shift ? 3 : 0;
                                 DAT_UnitsState.pendingUnitControlMode = 1;
                                 DAT_UnitsState.unitControlMode = 1;
                                 DAT_TileMapState.pendingUnitCommand = 0;
                                 DAT_TileMapState.cursorOverlayImageBase = 0;
                                 DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                if (DAT_ModifierKeyState.shift)
+                                    DAT_TileMapState.unitSelectionMode = 3;
+                                else
+                                    DAT_TileMapState.unitSelectionMode = 0;
                                 DAT_GameCore.menuSwitchDelay = -1;
                                 if (DAT_UnitsState.totalUnitsInSelection <= 0
                                     || DAT_MouseState.leftClickStartMoment == -1
@@ -1764,6 +1772,9 @@ namespace UI {
                             targetUnitID = DAT_UnitsState.getSelectedLordIDIfOwnedByCurrentPlayer();
                             if ((targetUnitID) && (!lordMayAct)) {
                                 DAT_MouseState.resetMouseCursorState();
+                                // the original jumps to the cursor switch here and lays the command out behind the
+                                // lord check; without the goto the command comes first
+                                goto cursorOverlay;
                             } else {
                             issueCommand:
                                 BOOLEnum setRallying = FALSE;
@@ -2044,6 +2055,7 @@ namespace UI {
                     }
                 }
             }
+        cursorOverlay:
             switch (cursorState) {
             case -1:
                 DAT_MouseState.commandCursorOverlay = 0;
