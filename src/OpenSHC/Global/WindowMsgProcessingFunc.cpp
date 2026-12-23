@@ -1411,8 +1411,8 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
               H
              */
             if (DAT_GameCore.gameMode_2 == Game::GM_EDITOR) {
-                DAT_GameCore.isTimeHalted = (BOOLEnum)(!DAT_GameCore.isTimeHalted2);
-                DAT_GameCore.isTimeHalted2 = DAT_GameCore.isTimeHalted;
+                DAT_GameCore.isTimeHalted2 = !DAT_GameCore.isTimeHalted2;
+                DAT_GameCore.isTimeHalted = (BOOLEnum)DAT_GameCore.isTimeHalted2;
             }
             break;
         case 'Q':
