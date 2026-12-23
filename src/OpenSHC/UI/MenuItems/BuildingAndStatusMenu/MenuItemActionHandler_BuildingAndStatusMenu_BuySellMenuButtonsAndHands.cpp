@@ -116,6 +116,10 @@ namespace UI {
                         }
                         return;
                     }
+                    // each arm ends with its own sound and reset; one block behind both arms loses the match
+                    DAT_SFXState.scheduleSFX(Audio::SFX::SEID_DRAWBRIDGE_CONTROL);
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].storageMarketFailState
+                        = Game::Player::Enums::SMFS_NONE;
                 } else if (button == 1) {
                     ResourceType const resource
                         = (ResourceType)DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -129,8 +133,6 @@ namespace UI {
                         DAT_SFXState.playWAVSFX(s_space_warning7_wav_005a58ec);
                         return;
                     }
-                }
-                if (button == 0 || button == 1) {
                     DAT_SFXState.scheduleSFX(Audio::SFX::SEID_DRAWBRIDGE_CONTROL);
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].storageMarketFailState
                         = Game::Player::Enums::SMFS_NONE;
