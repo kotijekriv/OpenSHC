@@ -104,11 +104,12 @@ namespace Rendering {
     // FUNCTION: STRONGHOLDCRUSADER 0x004E8CF0
     void ViewportRenderState::renderMap()
     {
-        int _visualTileOffset;
         int flagImage;
         // one counter for both reset loops
         int resetIndex;
 
+        // screenPointToTileNumber has 8 empty entries, then one table per map orientation
+        int rowStartTileUnk = 8;
         int surfaceTop = 0;
         int zoomMargin = 0;
         int renderPass = 0;
@@ -162,17 +163,13 @@ namespace Rendering {
         int rowWidth = _viewportHeight + 1;
         DAT_RenderMap_DrawSomeY = 8;
         if (DAT_TileMapState.mapOrientation == Map::Enums::MO_NORTH) {
-        // another orientation shares this offset, as in the original
-        orientationZeroOffset:
-            _visualTileOffset = 8;
+            rowStartTileUnk = 8;
         } else if (DAT_TileMapState.mapOrientation == Map::Enums::MO_WEST) {
-            _visualTileOffset = 80408;
+            rowStartTileUnk = 80408;
         } else if (DAT_TileMapState.mapOrientation == Map::Enums::MO_SOUTH) {
-            _visualTileOffset = 160808;
-        } else {
-            _visualTileOffset = 241208;
-            if (DAT_TileMapState.mapOrientation != Map::Enums::MO_EAST)
-                goto orientationZeroOffset;
+            rowStartTileUnk = 160808;
+        } else if (DAT_TileMapState.mapOrientation == Map::Enums::MO_EAST) {
+            rowStartTileUnk = 241208;
         }
         if (this->viewportState.field_0x94 != 0) {
             if (this->viewportState.isZoomedOut == 0) {
@@ -184,12 +181,10 @@ namespace Rendering {
             }
             DAT_RenderMap_DrawSomeY = surfaceTop + 8;
         }
-        int const tileRow = (this->viewportState.viewportY + surfaceTop) / 16;
         uint layerTileIndex;
-        int const tileColumn = this->viewportState.viewportX / 32 + _visualTileOffset;
-        // screenPointToTileNumber has 8 empty entries, then one table per map orientation. The row starts two
-        // columns left of the view; + 2 below is the tile in the view's top left corner.
-        int rowStartTileUnk = tileColumn - 2 + tileRow * 401;
+        // the row starts two columns left of the view; + 2 below is the tile in the view's top left corner
+        rowStartTileUnk
+            += this->viewportState.viewportX / 32 + (this->viewportState.viewportY + surfaceTop) / 16 * 401 - 2;
         this->resetBatchedRender();
         int _tile = this->screenPointToTileNumber[rowStartTileUnk + 2];
         int tileIndex = this->tileTranslationMatrix_YComponent[_tile];
@@ -618,8 +613,8 @@ namespace Rendering {
                             }
                         }
                     }
-                    BOOLEnum wallDrawnUnk = FALSE;
                     BOOLEnum terrainDrawnUnk = FALSE;
+                    BOOLEnum wallDrawnUnk = FALSE;
                     DAT_RenderMap_ImageID = (uint)DAT_TileMapState.ConstructionGFXLayer[layerTileIndex];
                     if (DAT_RenderMap_ImageID != 0) {
                         if (DAT_TileMapState.buildingPlacementFail == FALSE
@@ -706,33 +701,29 @@ namespace Rendering {
                             *this->viewportState.ptrColor = pixelColour;
                         }
                     }
-                    int const edgeFlags = DAT_00ed3148;
-                    if ((edgeFlags & (Map::LogicHelpers::L_SEA | Map::LogicHelpers::L_CRENEL)) == 0
+                    if ((DAT_00ed3148 & (Map::LogicHelpers::L_SEA | Map::LogicHelpers::L_CRENEL)) == 0
                         && tileBuildingID == 0) {
                         int const edgeDisplay
                             = DAT_TileMapState.MiscDisplayLayer[layerTileIndex] & Map::LogicHelpers::MD_SEA_EDGES;
                         if (edgeDisplay != 0
                             && (DAT_RenderMap_ImageID == 0
-                                || ((edgeFlags & Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED) != 0
+                                || ((DAT_00ed3148 & Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED) != 0
                                     && DAT_TileMapState.showMoatOverlay != 0))
-                            && (edgeFlags & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE)) == 0
+                            && (DAT_00ed3148 & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE)) == 0
                             && !_flatView) {
-                            int const edgeLift = DAT_TileMapState.WallGFXLayer[layerTileIndex]
-                                - DAT_TileMapState
-                                      .heightBasedScreenYOffset[DAT_TileMapState.WallGFXLayer[layerTileIndex]];
+                            int const wallHeight = DAT_TileMapState.WallGFXLayer[layerTileIndex];
+                            int const edgeLift = wallHeight - DAT_TileMapState.heightBasedScreenYOffset[wallHeight];
                             DAT_GmImageAddressToBeRendered = DAT_TileMapState.AlphaGFXLayer[layerTileIndex];
                             if ((edgeDisplay & Map::LogicHelpers::MD_SEA_CLIFF) != 0) {
                                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_CASTLE_ANIMS,
                                     DAT_GmImageAddressToBeRendered, DAT_RenderMap_DrawSomeX,
-                                    edgeLift - DAT_TileMapState.WallGFXLayer[layerTileIndex] + INT_00ed3154
-                                        + DAT_RenderMap_DrawSomeY + 7);
+                                    edgeLift - wallHeight + INT_00ed3154 + DAT_RenderMap_DrawSomeY + 7);
                             } else if ((edgeDisplay & Map::LogicHelpers::MD_SEA_UNNAMED_0x80) != 0) {
                                 int const cliffImage = GMFirstPictureIndex[54] + DAT_GmImageAddressToBeRendered - 1;
                                 // renders wall connections
                                 DAT_TextureRenderCoreObject.renderFunctionResponsibleForManyGameObjects(
                                     DAT_RenderMap_DrawSomeX,
-                                    edgeLift - DAT_TileMapState.WallGFXLayer[layerTileIndex]
-                                        - DAT_GMImageHeaders.imh[cliffImage].height + INT_00ed3154
+                                    edgeLift - wallHeight - DAT_GMImageHeaders.imh[cliffImage].height + INT_00ed3154
                                         + DAT_RenderMap_DrawSomeY + 98,
                                     DAT_GMImageHeaders.imh[cliffImage].width,
                                     DAT_GMImageHeaders.imh[cliffImage].height - edgeLift,
@@ -741,13 +732,11 @@ namespace Rendering {
                             } else if ((edgeDisplay & Map::LogicHelpers::MD_SEA_SHORE) != 0) {
                                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_CASTLE_ANIMS,
                                     DAT_GmImageAddressToBeRendered, DAT_RenderMap_DrawSomeX + 16,
-                                    edgeLift - DAT_TileMapState.WallGFXLayer[layerTileIndex] + INT_00ed3154
-                                        + DAT_RenderMap_DrawSomeY);
+                                    edgeLift - wallHeight + INT_00ed3154 + DAT_RenderMap_DrawSomeY);
                             } else if ((edgeDisplay & Map::LogicHelpers::MD_SEA_SHORE_EDGE) != 0) {
                                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_CASTLE_ANIMS,
                                     DAT_GmImageAddressToBeRendered, DAT_RenderMap_DrawSomeX,
-                                    edgeLift - DAT_TileMapState.WallGFXLayer[layerTileIndex] + INT_00ed3154
-                                        + DAT_RenderMap_DrawSomeY - 1);
+                                    edgeLift - wallHeight + INT_00ed3154 + DAT_RenderMap_DrawSomeY - 1);
                             }
                         }
                     }
