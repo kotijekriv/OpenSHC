@@ -73,7 +73,7 @@ namespace Map {
         } else if (walls[3] == 4) {
             this->uiBuildingRotation = CD_WEST;
         } else if (wallTileCount == 0) {
-            // both arms store the same: the original counts wallTileCount and has no other reader for it
+            // both arms store the same: the original counts wallTileCount and has no reader for it
             this->uiBuildingRotation = CD_UPPER_LIMIT;
         } else {
             this->uiBuildingRotation = CD_UPPER_LIMIT;
