@@ -29,7 +29,6 @@
 namespace OpenSHC {
 namespace Rendering {
 
-    using OpenSHC::DE::SHCDE::eGM;
     using OpenSHC::Game::GameMode2;
     using OpenSHC::IO::Graphics::GmID;
     using OpenSHC::Map::MapType2;
@@ -40,26 +39,13 @@ namespace Rendering {
     // FUNCTION: STRONGHOLDCRUSADER 0x004E3980
     void ViewportRenderState::renderGmOverlayBuilding(int tileIndex, int xUnk, int yUnk, int param_4)
     {
-        // declared ahead of their first assignment: folding them in changes the code (each one measured)
-        short activeTicks;
-        BuildingTypeShort buildingType;
-        int image;
-        int frame;
-        GmID overlayGmID;
-        eGM gmID;
-        GmID maskGmID;
-        // the mine offsets and two armory slots share a variable each, as in the original: one each, 75.2% -> 74.5%
-        int mineOffsetXOrImage9Slot;
-        int mineOffsetYOrOverlaySlot;
-        int image1Slot;
-        int image3Slot;
-        int flagSlot;
-
-        mineOffsetXOrImage9Slot = 0;
-        mineOffsetYOrOverlaySlot = 0;
+        // the mine offsets and two armory slots share a variable each: the original keeps them in the same stack slots
+        int mineOffsetXOrImage9Slot = 0;
+        int mineOffsetYOrOverlaySlot = 0;
         DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[tileIndex].renderColorPlayerID;
         if (DAT_BuildingsState.buildings[tileIndex].displayOwnerFlag != 0) {
-            activeTicks = DAT_BuildingsState.buildings[tileIndex].tickRelatedVisuallyActiveIndicator;
+            int frame;
+            short const activeTicks = DAT_BuildingsState.buildings[tileIndex].tickRelatedVisuallyActiveIndicator;
             if (activeTicks <= 0) {
                 frame = 32;
             } else if (activeTicks >= 5) {
@@ -70,7 +56,7 @@ namespace Rendering {
             if (frame == 32) {
                 frame = 0;
             }
-            buildingType = DAT_BuildingsState.buildings[tileIndex].buildingType;
+            BuildingTypeShort const buildingType = DAT_BuildingsState.buildings[tileIndex].buildingType;
             if (buildingType == OpenSHC::Map::Buildings::BT_CAMPGROUND) {
                 if (DAT_BuildingsState.buildings[tileIndex].owner == DAT_GameSynchronyState.currentPlayerSlotID) {
                     frame = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite1;
@@ -92,7 +78,7 @@ namespace Rendering {
                 switch (buildingType) {
                 case OpenSHC::Map::Buildings::BT_WOODCUTTERSHUT:
                     frame = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
-                    DAT_CurrentlyRenderedSpriteID = 189;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, frame, xUnk - 39, yUnk - 103);
@@ -118,7 +104,7 @@ namespace Rendering {
                     break;
                 case OpenSHC::Map::Buildings::BT_INN:
                     frame = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
-                    DAT_CurrentlyRenderedSpriteID = 189;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, frame, xUnk - 69, yUnk - 149);
@@ -160,7 +146,7 @@ namespace Rendering {
                     break;
                 case OpenSHC::Map::Buildings::BT_OILSMELTER:
                     frame = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
-                    DAT_CurrentlyRenderedSpriteID = 189;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, frame, xUnk + 3, yUnk - 125);
@@ -185,7 +171,7 @@ namespace Rendering {
                     break;
                 case OpenSHC::Map::Buildings::BT_QUARRY:
                     frame = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
-                    DAT_CurrentlyRenderedSpriteID = 189;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, frame, xUnk - 38, yUnk - 60);
@@ -227,7 +213,7 @@ namespace Rendering {
                     break;
                 case OpenSHC::Map::Buildings::BT_IRONMINE:
                     frame = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
-                    DAT_CurrentlyRenderedSpriteID = 189;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, frame, xUnk - 39, yUnk - 33);
@@ -309,7 +295,7 @@ namespace Rendering {
                     break;
                 case OpenSHC::Map::Buildings::BT_HUNTERSHUT:
                     frame = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
-                    DAT_CurrentlyRenderedSpriteID = 189;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, frame, xUnk - 37, yUnk - 86);
@@ -324,7 +310,7 @@ namespace Rendering {
                     break;
                 case OpenSHC::Map::Buildings::BT_MILL: {
                     int millImage = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
-                    DAT_CurrentlyRenderedSpriteID = 189;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
                     if (millImage != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, millImage, xUnk - 38, yUnk - 114);
@@ -355,14 +341,14 @@ namespace Rendering {
                 }
                 case OpenSHC::Map::Buildings::BT_BAKERY:
                     frame = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
-                    DAT_CurrentlyRenderedSpriteID = 189;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, frame, xUnk - 37, yUnk - 123);
                     }
                     frame = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite1;
                     DAT_RenderedUnitOwner = 0;
-                    DAT_CurrentlyRenderedSpriteID = 66;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_BAKER;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_WORKSHOP_BAKER_ANIMS, frame, xUnk - 20, yUnk - 95);
@@ -377,14 +363,14 @@ namespace Rendering {
                     break;
                 case OpenSHC::Map::Buildings::BT_BREWERY:
                     frame = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
-                    DAT_CurrentlyRenderedSpriteID = 189;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, frame, xUnk - 37, yUnk - 123);
                     }
                     frame = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite1;
                     DAT_RenderedUnitOwner = 2;
-                    DAT_CurrentlyRenderedSpriteID = 51;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_BREWER;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_WORKSHOP_BREW_ANIMS, frame, xUnk - 60, yUnk - 68);
@@ -399,14 +385,14 @@ namespace Rendering {
                     break;
                 case OpenSHC::Map::Buildings::BT_BLACKSMITH:
                     frame = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
-                    DAT_CurrentlyRenderedSpriteID = 189;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, frame, xUnk - 37, yUnk - 123);
                     }
                     frame = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite1;
                     DAT_RenderedUnitOwner = 2;
-                    DAT_CurrentlyRenderedSpriteID = 58;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_BLACKSMITH;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_WORKSHOP_SMITH_ANIMS, frame, xUnk - 35, yUnk - 73);
@@ -456,7 +442,7 @@ namespace Rendering {
                     break;
                 case OpenSHC::Map::Buildings::BT_DAIRYFARM:
                     frame = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
-                    DAT_CurrentlyRenderedSpriteID = 189;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, frame, xUnk - 55, yUnk - 109);
@@ -498,7 +484,7 @@ namespace Rendering {
                     break;
                 case OpenSHC::Map::Buildings::BT_STABLES:
                     frame = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
-                    DAT_CurrentlyRenderedSpriteID = 189;
+                    DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
                     if (frame != 0) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, frame, xUnk - 18, yUnk - 99);
@@ -606,7 +592,7 @@ namespace Rendering {
                             break;
                         }
                     }
-                    image = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite1;
+                    int image = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite1;
                     if ((image != 0) && (granarySlot == 0)) {
                         // the field, not image: the sum is then lea [image + first - 1] as in the original
                         int const imageIndex = GMFirstPictureIndex[28]
@@ -758,34 +744,34 @@ namespace Rendering {
                             break;
                         }
                     }
-                    image3Slot = 0;
-                    image1Slot = 0;
+                    int image3Slot = 0;
+                    int image1Slot = 0;
                     mineOffsetXOrImage9Slot = 0;
                     mineOffsetYOrOverlaySlot = 0;
-                    flagSlot = 0;
+                    int flagSlot = 0;
                     switch (DAT_TileMapState.mapOrientation) {
-                    case 0:
+                    case OpenSHC::Map::Enums::MO_NORTH:
                         image1Slot = 5;
                         flagSlot = 0;
                         image3Slot = 7;
                         mineOffsetXOrImage9Slot = 13;
                         mineOffsetYOrOverlaySlot = 15;
                         break;
-                    case 2:
+                    case OpenSHC::Map::Enums::MO_EAST:
                         image1Slot = 4;
                         flagSlot = 3;
                         image3Slot = 6;
                         mineOffsetXOrImage9Slot = 12;
                         mineOffsetYOrOverlaySlot = 14;
                         break;
-                    case 4:
+                    case OpenSHC::Map::Enums::MO_SOUTH:
                         image1Slot = 0;
                         flagSlot = 15;
                         image3Slot = 2;
                         mineOffsetXOrImage9Slot = 8;
                         mineOffsetYOrOverlaySlot = 10;
                         break;
-                    case 6:
+                    case OpenSHC::Map::Enums::MO_WEST:
                         flagSlot = 12;
                         image1Slot = 1;
                         image3Slot = 3;
@@ -793,7 +779,7 @@ namespace Rendering {
                         mineOffsetYOrOverlaySlot = 11;
                     }
                     int shownImage = 0;
-                    // image3Slot on the left: the order of the operands decides which of the two stays in a register
+                    // image3Slot on the left: gives the original's operand order in the compare
                     if (slot == image1Slot) {
                         shownImage = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1;
                     } else if (image3Slot == slot) {
@@ -805,7 +791,7 @@ namespace Rendering {
                     }
                     int offsetX = 0;
                     int offsetY = 0;
-                    overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_GOODS;
+                    GmID overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_GOODS;
                     if (shownImage < 32) {
                         offsetX = -10;
                         overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_SHIELDS;
@@ -821,7 +807,7 @@ namespace Rendering {
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15 + offsetX,
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 15 + offsetY, frame);
                     }
-                    image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3;
+                    int image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3;
                     if ((image != 0) && (slot == image3Slot)) {
                         int const imageIndex = image + GMFirstPictureIndex[overlayGmID] - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(overlayGmID,
@@ -1158,13 +1144,13 @@ namespace Rendering {
                 }
             }
         }
-        int barXOffset = 0;
+        int markerYOffset = 0;
         int barYOffset = 0;
         int const buildingHeight
             = DAT_BuildingDefinedData.BuildingHeights[DAT_BuildingsState.buildings[tileIndex].buildingType];
         if (buildingHeight == 0) {
             uint const buildingSize = DAT_BuildingsState.buildings[tileIndex].widthOrHeight;
-            barXOffset = buildingSize << 5;
+            markerYOffset = buildingSize << 5;
             barYOffset = buildingSize << 4;
         }
         if (((DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU)
@@ -1257,7 +1243,7 @@ namespace Rendering {
             DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_FLOATS_NEW, overlayImage,
                 xUnk - 35,
                 yUnk - DAT_BuildingDefinedData.BuildingHeights[DAT_BuildingsState.buildings[tileIndex].buildingType]
-                    - barXOffset - 42,
+                    - markerYOffset - 42,
                 OpenSHC::IO::Graphics::GID_FLOATS_NEW, maskImage, 0);
             DAT_BuildingsState.buildings[tileIndex].targetMarker = OpenSHC::Map::Buildings::Enums::BTM_NONE;
         } else if (bannerState == OpenSHC::Map::Buildings::Enums::BTM_ENGINEER_TARGET) {
@@ -1266,7 +1252,7 @@ namespace Rendering {
             DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_FLOATS_NEW, overlayImage,
                 xUnk - 35,
                 yUnk - DAT_BuildingDefinedData.BuildingHeights[DAT_BuildingsState.buildings[tileIndex].buildingType]
-                    - barXOffset - 42,
+                    - markerYOffset - 42,
                 OpenSHC::IO::Graphics::GID_FLOATS_NEW, maskImage, 0);
             DAT_BuildingsState.buildings[tileIndex].targetMarker = OpenSHC::Map::Buildings::Enums::BTM_NONE;
         }
