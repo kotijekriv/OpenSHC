@@ -39,7 +39,7 @@ namespace UI {
         }
         // The maximum is never used, but the original computes it.
         int maxDuration;
-        // match-driven: three identical arms, merged by MSVC only once it has kept the duration past the call above.
+        // match-driven: the three arms are identical.
         if (lastGameLoopDuration > 5) {
             maxDuration = -1;
         } else if (lastGameLoopDuration > 3) {
