@@ -22,7 +22,7 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00481D90
     void Commands::ClickPlaceBuilding()
     {
-        // the position (x, y), the building, its size and orientation, and the dragged tile count
+        // the position (x, y), the building, its size and orientation, and the sender's selected unit group
         DAT_GameSynchronyState.DAT_CommandSize = 10;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,

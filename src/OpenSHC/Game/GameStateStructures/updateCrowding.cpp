@@ -6,11 +6,8 @@ namespace OpenSHC {
 namespace Game {
 
     /*
-      This form differs from the original in register allocation only: edi and ebx are swapped.
-      The original walks the players with one pointer at playerDataArray[1].currentPopulation, stepping
-      sizeof(PlayerData), and reaches populationCap and crowding at negative offsets from it
-      (add ecx, 0x368b4; mov esi, [ecx - 0x210c]; mov [ecx - 0x2100], ...). Writing that walk out matches
-      100%:
+      This form gives the original's code with two registers exchanged, the walk over the players included.
+      Writing that walk out by hand gives the original's registers too and matches 100%:
 
         #define PLAYER_FIELD(type, field) \
             (*(type*)((char*)currentPopulation + offsetof(PlayerData, field) - offsetof(PlayerData, currentPopulation)))

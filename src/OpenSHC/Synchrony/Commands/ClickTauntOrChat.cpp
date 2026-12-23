@@ -75,12 +75,12 @@ namespace Synchrony {
         if (receivers[DAT_GameSynchronyState.currentPlayerSlotID] == 0) {
             return;
         }
-        // 10000 is a message without a sender
+        // 10000 is a notice about a changed setting, shown with "Host" as its sender
         if (taunt == 10000) {
             DAT_GameSynchronyState.addChatMessageToDisplayList(0, 0);
             return;
         }
-        // a negative taunt is an insult for the player in parameter 0: its text replaces the message and its sound
+        // a negative taunt is an insult by the AI player in parameter 0: its text replaces the message and its sound
         // is played
         if (taunt < 0) {
             taunt = -1 - taunt;

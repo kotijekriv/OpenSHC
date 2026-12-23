@@ -61,7 +61,7 @@ namespace Synchrony {
         DAT_GameSynchronyState.DAT_GameCommandParam3 = 0;
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam3, 1,
             OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        // outside single player the sender needs the resources for the engine
+        // in multiplayer and skirmish games the sender needs the resources for the engine
         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
             OpenSHC::Map::MappersEnum mapper = OpenSHC::Map::M_MAPPER_NULL;
             if (DAT_GameSynchronyState.DAT_GameCommandParam3 == OpenSHC::Map::Units::UT_S_MANGONEL) {

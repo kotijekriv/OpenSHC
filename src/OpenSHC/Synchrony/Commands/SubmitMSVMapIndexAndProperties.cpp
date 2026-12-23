@@ -32,7 +32,7 @@ namespace Synchrony {
     {
         char saveName[2008]; // the size of the original's buffer
         WCHAR wideName[2006]; // the size of the original's buffer
-        // the map's name (1000 wide characters), its index, and the time and the units' hash of its save
+        // the save's name (1000 wide characters), its index, its time and its units' hash
         DAT_GameSynchronyState.DAT_CommandSize = 2012;
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
@@ -45,7 +45,7 @@ namespace Synchrony {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,
                 sizeof(DAT_GameSynchronyState.DAT_GameCommandParam0),
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            // the save of the map: its name with ".msv"
+            // the save's file: its name with ".msv"
             strcpy(saveName,
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_GameCommandParam0]));
@@ -87,7 +87,7 @@ namespace Synchrony {
         // ".msv"
         strcat(saveName, S__MSV_005A7498);
         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, saveName);
-        // a client without the save, or with a save of another time or with other units, answers with the map's
+        // a client without the save, or with a save of another time or with other units, answers with the save's
         // index; the answer is written in both places (written once, it loses the match)
         if (!DAT_ResourceManager.doesFileOfActiveResourceExist()) {
             DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;

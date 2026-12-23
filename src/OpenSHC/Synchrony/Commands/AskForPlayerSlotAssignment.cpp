@@ -71,7 +71,6 @@ namespace Synchrony {
                 = DAT_GameSynchronyState.addPlayerToCurrentPlayerArray(DAT_GameSynchronyState.DPLAYX_ReceivedPlayerID);
         }
         OpenSHC::UI::MenuItems::LobbyMenu::PutPlayerIntoRandomSlot(DAT_GameSynchronyState.protocolInvokerPlayerID);
-        // clearing the command entry must not lose the new slot
         int const senderSlot = DAT_GameSynchronyState.protocolInvokerPlayerID;
         DAT_GameSynchronyState.clearGameCommandEntry(DAT_GameSynchronyState.DAT_CurrentGameCommandID);
         DAT_GameSynchronyState.protocolInvokerPlayerID = senderSlot;

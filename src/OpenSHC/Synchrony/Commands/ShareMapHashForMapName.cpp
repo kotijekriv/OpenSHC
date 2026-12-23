@@ -43,7 +43,7 @@ namespace Synchrony {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&mapHash, 4,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
-            // every other player still has to answer; empty slots and this machine's own count as having the map
+            // every other human player still has to answer; all other slots count as having the map
             for (int slot = 1; slot < countof(DAT_GameSynchronyState.mapTransferStatePerPlayer); ++slot) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[slot] == -1
                     || slot == DAT_GameSynchronyState.currentPlayerSlotID) {
@@ -68,7 +68,7 @@ namespace Synchrony {
         // ".map"
         strcat(mapName, S__MAP_005A2294);
         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, mapName);
-        // a client whose own copy of the map hashes differently is asked to quit; one with the same map answers
+        // a client without this very map is asked whether to receive it; one that has the map answers at once
         if (DAT_ResourceManager.fileHashFunctionByteByByte() != mapHash) {
             DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 2000;
             DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_QUIT_DIALOG);

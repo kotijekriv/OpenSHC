@@ -21,7 +21,7 @@ namespace Synchrony {
             return;
         }
         ++this->packetsTransmitted;
-        // Small commands go as they are; larger ones are compressed behind the prefix 125.
+        // Small commands and the logic layer go as they are; all others are compressed behind the prefix 125.
         if (size <= 200 || commandCategory == Synchrony::GCT_SEND_RESYNC_LOGICALTILEMAP) {
             this->DAT_Packet.packet.commandProtocol = commandCategory;
             DAT_LowLevelMemory.copyThreeBytes(&time, &this->DAT_Packet.packet.time);

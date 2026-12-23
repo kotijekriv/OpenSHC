@@ -39,7 +39,7 @@ namespace UI {
             INT_00eb9b4c = 0;
             INT_00eb9b44 = 0;
             if (DAT_GameCore.missionNumber1to20 > 1) {
-                // field_0x28 is the first of one row per mission, each holding the state of the 20 map regions
+                // campaignMapRegionStates is the first of one row per mission, each with the 20 map regions' states
                 Game::CampaignInfoStruct1 const* rows
                     = &(&DAT_MissionDefinedData.campaignMapRegionStates)[DAT_GameCore.missionNumber1to20 - 2];
                 // collect the regions (1 to 20) that change from the previous mission's row to this one's (counted from

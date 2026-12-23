@@ -52,8 +52,8 @@ namespace Synchrony {
                 this->DAT_GameCommandArrayIndex = 0;
             }
         } else {
-            // time == 0 means an immediate (out of game time) command: one that does not change
-            // game state (gold, buildings, units, ...) but operates on a meta level
+            // time == 0 means an immediate (out of game time) command: lobby, chat and votes, but also the resync
+            // commands, which overwrite the clients' units, buildings and player data
             this->transmitCommand(commandType, _time, (char*)this->DAT_GameCommandFixedParameterLocation,
                 this->DAT_CommandSize, this->DAT_PlayerIDReceiver);
             if (this->DAT_CommandActionPlan == Synchrony::GCS_EXECUTE) {

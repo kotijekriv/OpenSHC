@@ -24,7 +24,7 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x004845B0
     void Commands::CommandSpawnEntity()
     {
-        // the player, the position (x, y and height), the entity type and the owner colour
+        // the player, the position (x, y and height), the entity type, and the flag's colour or the head's look
         DAT_GameSynchronyState.DAT_CommandSize = 9;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,

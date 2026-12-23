@@ -11,8 +11,8 @@ namespace Synchrony {
         // Reading the player slot, and queuing the leave and kill commands, through the global instance is needed
         // for the match.
         this->resyncStagePerPlayer[DAT_GameSynchronyState.currentPlayerSlotID] = 1;
-        // Wait for every player's sync status: 45 seconds after the announcement the missing players are dropped,
-        // and without an announcement the game is ended after 60 seconds.
+        // Wait for every player's hashes: 45 seconds after the last ones came in the missing players are dropped,
+        // and if none came in the game is ended 60 seconds after the resync started.
         for (int player = 1; player < 9; ++player) {
             if (this->currentPlayerFullIDArray[player] == -1 || this->resyncStagePerPlayer[player] != 0) {
                 continue;

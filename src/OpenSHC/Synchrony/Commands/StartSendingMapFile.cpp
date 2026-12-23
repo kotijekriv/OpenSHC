@@ -31,7 +31,7 @@ namespace Synchrony {
         char hasMap;
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&hasMap, 1,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        // the host notes who has the map (2) and who waits for it (1)
+        // the host notes who needs no map (2: has it, or declined it) and who waits for it (1)
         if (DAT_GameSynchronyState.isHost) {
             if (hasMap) {
                 DAT_GameSynchronyState.mapTransferStatePerPlayer[DAT_GameSynchronyState.protocolInvokerPlayerID] = 2;

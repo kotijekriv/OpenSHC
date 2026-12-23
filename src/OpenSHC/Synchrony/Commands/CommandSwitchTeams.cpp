@@ -68,8 +68,8 @@ namespace Synchrony {
                     teamCount++;
                 }
             }
-            // shown with more than two teams in the game, or when the team numbered like the sender's slot doesn't
-            // hold exactly one player
+            // shown with human players in more than two teams, or when the team numbered like the sender's slot
+            // doesn't hold exactly one human player
             if (teamCount > 2 || teamCounts[DAT_GameSynchronyState.protocolInvokerPlayerID] != 1) {
                 DAT_GameSynchronyState.allianceRequestTime[DAT_GameSynchronyState.protocolInvokerPlayerID]
                     = timeGetTime();
@@ -81,12 +81,12 @@ namespace Synchrony {
             }
             return;
         }
-        // 2: the sender leaves its team and takes the first team that no player is in
+        // 2: the sender leaves its team and takes the first team that no human player is in
         if (DAT_GameSynchronyState.DAT_GameCommandParam1 == 2) {
             for (int team = 1; team < countof(teamCounts); ++team) {
                 teamCounts[team] = 0;
             }
-            // here an entry only marks that its team has a player
+            // here an entry only marks that its team has a human player
             for (int slot = 1; slot < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++slot) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[slot] != -1) {
                     teamCounts[DAT_GameState.mapAndTime.playerTeams[slot]] = 1;
@@ -108,7 +108,7 @@ namespace Synchrony {
         if (DAT_GameSynchronyState.DAT_GameCommandParam1 != 1) {
             return;
         }
-        // 1: the player in parameter 0 joins the sender's team, if each of the two is alone in its team and the
+        // 1: the player in parameter 0 joins the sender's team, if neither of the two has a human teammate and the
         // same count test as for request 0 holds, here for parameter 0's slot
         int teamCount = 0;
         for (int team = 1; team < countof(teamCounts); ++team) {

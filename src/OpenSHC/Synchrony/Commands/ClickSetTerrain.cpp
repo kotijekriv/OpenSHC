@@ -20,7 +20,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // also for moat placement in editor!
+    // also for moat placement, in the game and in the editor
     // FUNCTION: STRONGHOLDCRUSADER 0x004813C0
     void Commands::ClickSetTerrain()
     {

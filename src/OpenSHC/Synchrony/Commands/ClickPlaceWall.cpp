@@ -13,7 +13,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // called when placing a wall in the editor
+    // called when placing walls, stairs or crenels, in the game and in the editor
     // FUNCTION: STRONGHOLDCRUSADER 0x004819D0
     void Commands::ClickPlaceWall()
     {

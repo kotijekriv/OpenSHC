@@ -92,7 +92,7 @@ namespace AI {
             DAT_GameState.playerDataArray[playerID].aiStrengthFeeling = OpenSHC::AI::AIST_STRONG;
         }
 
-        // while the first AIV pause is still running, the AI always feels weak
+        // with a pause in its castle plan, the AI always feels weak until the plan has reached the first one
         if (DAT_GameState.playerDataArray[playerID].aivCurrentPauseIndex == 1
             && DAT_GameState.playerDataArray[playerID]
                     .aivPauses[DAT_GameState.playerDataArray[playerID].aivCurrentPauseIndex]

@@ -18,7 +18,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // called when setting oasis grass terrain type
+    // called when setting plain earth in the map editor
     // FUNCTION: STRONGHOLDCRUSADER 0x00481120
     void Commands::ClickSetLand()
     {

@@ -34,7 +34,7 @@ namespace Synchrony {
         DWORD port;
         DWORD elementCount;
         if (OS::isEqualGUID(&provider, &GUID_DPSPGUID_MODEM)) {
-            // Modem: the selected modem, if any, and the phone number.
+            // Modem: the selected modem's name, unless it is empty, and the phone number.
             elements[0].guidDataType = GUID_DPAID_ServiceProvider;
             elements[0].dwDataSize = sizeof(GUID);
             elements[0].lpData = &GUID_DPSPGUID_MODEM;

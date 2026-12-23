@@ -25,7 +25,7 @@ namespace Synchrony {
     void Commands::AnnouncePlayerInformationSuchAsNameLordTypeAndAvailableAIVS()
     {
         WCHAR wideName[500]; // the size of the original's buffer
-        // the sender's slot, lord icon and lord type, the name (250 wide characters) and which AIV files it has
+        // the sender's slot, lord icon and lord type, the name (250 wide characters) and its number of AIV files per AI
         DAT_GameSynchronyState.DAT_CommandSize = 592;
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {

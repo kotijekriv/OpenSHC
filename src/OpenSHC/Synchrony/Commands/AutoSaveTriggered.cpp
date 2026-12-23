@@ -21,7 +21,7 @@ namespace Synchrony {
     void Commands::AutoSaveTriggered()
     {
         WCHAR wideName[36]; // the size of the original's buffer
-        // the save's time, the hash of its units, whether the game is being saved (one byte), and the short map name
+        // the save's time, the hash of its units, whether it is an automatic save (one byte), and the short map name
         // (33 wide characters)
         DAT_GameSynchronyState.DAT_CommandSize = 75;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
@@ -40,7 +40,7 @@ namespace Synchrony {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 66,
                 OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            // every other player still has to answer; empty slots and this machine's own count as answered
+            // every other human player still has to answer; all other slots count as answered
             for (int slot = 1; slot < countof(DAT_GameSynchronyState.announcementReceivedByPlayer); ++slot) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[slot] == -1
                     || slot == DAT_GameSynchronyState.currentPlayerSlotID) {

@@ -61,7 +61,7 @@ namespace AI {
                 }
                 variance = 0;
             } else if (DAT_GameState.playerDataArray[playerID].popularity < this->aics[aicIndex].criticalPopularity) {
-                // Critical popularity: keep all food, sell all weapons, keep part of everything else
+                // Critical popularity: keep food up to its usual limit, sell all weapons, keep part of everything else
                 if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic != OpenSHC::AI::Trading::AIRTC_FOOD) {
                     if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic
                         == OpenSHC::AI::Trading::AIRTC_WEAPONS) {

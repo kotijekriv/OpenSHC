@@ -11,7 +11,7 @@ namespace Synchrony {
         int index = this->resyncResumeOuterIndex;
         int entry = this->resyncResumeInnerIndex;
         int sentSize = 0;
-        // 45 seconds after the announcement, players whose sync status is still 0 are dropped.
+        // 45 seconds after the last acknowledgement, players who did not acknowledge the last batch are dropped.
         for (int player = 1; player < 9; ++player) {
             if (this->syncRelatedStatusArray[player] != 0) {
                 continue;

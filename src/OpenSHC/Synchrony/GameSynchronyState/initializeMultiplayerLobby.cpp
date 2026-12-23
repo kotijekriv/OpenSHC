@@ -8,7 +8,7 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x0048BF80
     void GameSynchronyState::initializeMultiplayerLobby()
     {
-        // the original reads some fields through the global instance rather than this, so they stay that way
+        // the original writes some fields and makes some calls through the global instance, so they stay that way
         for (int provider = 0; provider < 10; ++provider) {
             DAT_GameSynchronyState.providerNames[provider] = NULL;
             DAT_GameSynchronyState.guids[provider] = NULL;

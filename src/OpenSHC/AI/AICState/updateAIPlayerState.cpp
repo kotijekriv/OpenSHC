@@ -252,7 +252,8 @@ namespace AI {
         }
 
         if (_aiPlayerState == 9) {
-            // retreating: back to idle once the units are home (or after AATM_MAX_RETREAT_TICKS)
+            // retreating: back to idle once the units are home, or at AATM_MAX_RETREAT_TICKS (if the target died, the
+            // ticks of the attack count as well)
             DAT_GameState.playerDataArray[playerID].attackTicker++;
             // reset at each exit, not after one combined test: written once, the compiler keeps 1 in a register
             // instead of 0

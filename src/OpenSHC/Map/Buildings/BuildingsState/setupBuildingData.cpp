@@ -177,7 +177,7 @@ namespace Map {
             this->buildings[buildingID].animStateCounterTracker = 0;
             this->buildings[buildingID].animStateCounter = 0;
 
-            // Buildings of AI players in multiplayer cannot be set on fire for a longer time
+            // New buildings of AI players in a skirmish or multiplayer game cannot be set on fire for a longer time
             if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
                 || DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
                 || DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
