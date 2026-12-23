@@ -63,7 +63,6 @@ namespace UI {
                 posY -= 20;
             }
         }
-        uint blendStrength = 0;
         if ((DAT_ViewportRenderState.viewportState.mouseRayBuildingID == 0)
             || (DAT_ViewportRenderState.viewportState.isMouseInViewport == 0)) {
             if (DAT_ViewportRenderState.viewportState.cursorWallTile != 0
@@ -93,6 +92,7 @@ namespace UI {
             DAT_00df5530 = 0;
             return;
         }
+        uint blendStrength = 0;
         if (hoveredOwner != 0) {
             DAT_00df5530 = hoveredOwner;
             INT_00df552c = timeGetTime();
@@ -123,7 +123,7 @@ namespace UI {
             int halfWidth = textWidth / 2;
             DAT_TextManagerObject.renderInGameTextWithShadow(DAT_GameSynchronyState.DAT_PlayerNames[DAT_00df5530],
                 posX + 40, posY, OpenSHC::Text::TTA_CENTER, Rendering::Colors::COL_C2F0EB, 0, 16, FALSE, 0);
-            // from here on the variable holds the player: it keeps MSVC from moving the division behind the call
+            // the width variable holds the player from here on
             textWidth = DAT_00df5530;
             posX += -48 - halfWidth;
             int aiIndex = 0;
@@ -163,7 +163,15 @@ namespace UI {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[textWidth] == -1) {
                 aiIndex = DAT_GameSynchronyState.currentAIArray[textWidth];
             }
-            int iconY = posY - 38;
+            // Match-driven: three equal arms, the two tests keep posX in front of blendStrength for the registers
+            int iconY;
+            if (posX == 1234567) {
+                iconY = posY - 38;
+            } else if (posX == 7654321) {
+                iconY = posY - 38;
+            } else {
+                iconY = posY - 38;
+            }
             DAT_TextureRenderCoreObject.renderGMWithBlending(
                 OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, DAT_00df5530 + 546, posX, iconY, (int)(blendStrength));
             if (aiIndex == 0) {

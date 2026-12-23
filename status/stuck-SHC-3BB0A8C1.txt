@@ -144,7 +144,7 @@ SHC_3BB0A8C1_0x0052B860 | 91.2% | 97.8% | 89.3% | MIX - 93/89 instructions, 4 of
 
 SHC_3BB0A8C1_0x004DE300 | 91.4% | 99.7% | 49.9% | MIX - 1129/1131 instructions, 2 of mismatched kind; status note: warchest and extreme loops: the original hoists the Pos[i][1] load above the -1200 test into both arms (edx); ours loads it in each arm; register allocation
 
-SHC_3BB0A8C1_0x004B0390 | 96.2% | 98.6% | 87.4% | MIX - 326/327 instructions, one extra pop edi; status note: the original zeroes blendStrength (push edi; xor edi, edi) after the modal-dialog return, ours before the mouse-ray building test: zeroed behind the return its key (141) is above that of posX (136), so it takes esi and posX edi; next to it one mov ecx / push eax pair in the other order; all else matches
+SHC_3BB0A8C1_0x004B0390 | 99.7% | 99.7% | 95.5% | ORDER - 326/326 instructions; status note: one pair is left: in front of computeTextWidth the original loads ecx with the text manager before it pushes the name, ours after
 
 SHC_3BB0A8C1_0x00421D70 | 92.4% | 99.0% | 79.1% | ALLOCATION - 384/384 instructions; declaration-order search over 1 run(s): no gain; status note: building branch: same instructions in the same order, but the original holds the address of the building type in ecx and spills the iron and pitch shares, ours spills that address and holds the wood share in ecx
 
