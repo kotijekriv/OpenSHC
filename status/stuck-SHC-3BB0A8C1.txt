@@ -28,8 +28,6 @@ SHC_3BB0A8C1_0x00527C80 | 61.9% | 91.1% | 52.6% | MIX - 2155/2125 instructions, 
 
 SHC_3BB0A8C1_0x00441270 | 62.9% | 96.8% | 57.9% | MIX - 1121/1122 instructions, 13 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 5 run(s): no gain; status note: Frame equal (map file name buffer of 1008 bytes at the original's offset); the menu view switch as two calls (the original pushes the delay in each arm), the tech level test as <= 2, the AIV keep fallback after the AIV arm, the first loop's counter declared at the top and the saves in the original's order. Left: the original keeps the constant 1 in ebx until the AI keep loop and spills the trail type to a stack slot; ours gives ebx to the trail type at the first save (re-reading the global for either test pair or dropping the early counter does not move it), and the loop pointers and constants downstream follow
 
-SHC_3BB0A8C1_0x004D1D60 | 66.9% | 100.0% | 66.9% | ALLOCATION - 132/132 instructions; status note: register names only: ebp/ebx and edi/esi swapped
-
 SHC_3BB0A8C1_0x00499DC0 | 67.1% | 73.7% | 67.1% | MIX - 144/141 instructions, 13 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: signed modulo and signed byte
 
 SHC_3BB0A8C1_0x0041F7C0 | 67.9% | 88.2% | 66.8% | MIX - 276/273 instructions, 7 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; same crew-loop shape as UpdateBatteringRamBuilding; status note: Register allocation differs
